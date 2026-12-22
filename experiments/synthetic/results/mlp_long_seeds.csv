@@ -1,0 +1,9 @@
+kind,d,M,N,model,seed,steps,test_n,acc,acc_pos_from_support
+gaussian,128,256,8,support,0,12000,2000,1.0000,1.0000
+gaussian,128,256,8,goalcond,0,12000,2000,0.8700,
+gaussian,128,256,16,support,0,12000,2000,0.9900,0.9950
+gaussian,128,256,16,goalcond,0,12000,2000,0.5830,
+gaussian,64,256,8,support,1,12000,2000,0.8565,0.9355
+gaussian,64,256,8,goalcond,1,12000,2000,0.5845,
+gaussian,64,256,16,support,1,12000,2000,0.0415,0.4235
+gaussian,64,256,16,goalcond,1,12000,2000,0.3790,

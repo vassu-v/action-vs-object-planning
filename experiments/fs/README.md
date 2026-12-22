@@ -39,6 +39,30 @@ python probe_superposition.py
 python analyze.py baseline main orig max probe
 ```
 
+### Round-1 review runs (see RESULTS.md §7)
+```bash
+# R1: step-1 dump of Variant B in the original envs (scores, goal terms, effect probs, ties)
+python r1_step1_dump.py --out logs/r1_step1_wd_bm1.jsonl --workdir work/bm1   # same dir as baseline_mixed300
+python r1_step1_dump.py --out logs/r1_step1_wd_btk.jsonl --workdir work/btk   # same dir as baseline_topk
+python r1_step1_dump.py --out logs/r1_step1.jsonl --workdir work/r1            # a third dir (path effect)
+python r1_analyze.py logs/r1_step1_wd_bm1.jsonl logs/baseline_mixed300.jsonl
+# R2: pointer-query ablation + template baseline in the original controlled world
+python fsexp/r3.py r2 --eps 50 --out logs/r2_pointer.jsonl
+# R3: named world (names embedded, target varies), selection probe only
+python fsexp/r3.py r3 --seeds 0 1 2 --eps 40 --out logs/r3_named_a.jsonl
+python fsexp/r3.py r3 --seeds 3 4 --eps 40 --out logs/r3_named_b.jsonl
+python fsexp/r3.py r3 --d 512 --seeds 0 1 2 --eps 40 --out logs/r3_named_d512.jsonl
+python fsexp/r3.py r3 --d 512 --seeds 3 4 --eps 40 --out logs/r3_named_d512b.jsonl
+python fsexp/r3.py r3data --d 64 128 256 --seeds 0 1 2 --eps 40 --n_big 100000 --steps_big 15000 --out logs/r3_named_data.jsonl
+# R5: full planner traces (d=64, seeds 0-2)
+python fsexp/r5_traces.py --out logs/r5_traces.jsonl
+# R2-R5 tables (seed-clustered bootstrap) -> results/r{2,3,4,5}_*.md
+python analyze_r.py r4; python analyze_r.py r2; python analyze_r.py r3; python analyze_r.py r5
+```
+Note: results of the original code depend on the working directory, because
+`Core/env.py::run_file` writes Python's "can't open file '<absolute path>'" error
+into `logs/*.log`, and that text is embedded (RESULTS.md §1.3).
+
 ## What `fsexp/` changes, and why
 
 * **Embedding (`fsexp/world.py`, `emb="gauss"`).** Every hashed string is mapped to
@@ -82,6 +106,9 @@ python analyze.py baseline main orig max probe
   its own training-data draws and its own evaluation-environment draws.
 
 ## Files
+
+* `fsexp/world_named.py`: R3 world (names embedded, target drawn per episode from a
+  40-name pool disjoint from the distractor pool).
 
 * `logs/*.jsonl`: raw per-run rows (baseline: per seed x env x task x variant;
   fsexp: `train`, `sel` (per episode, ranks for every head) and `plan` (per

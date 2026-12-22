@@ -1,4 +1,12 @@
-"""Analysis: N*(d) thresholds with bootstrap CIs, scaling fits, plots.
+"""Analysis: N*(d) thresholds with cluster-bootstrap CIs, scaling fits, plots.
+
+Round-1 review changes: reads results/algorithmic.csv.gz directly; CIs from a
+cluster bootstrap (codebooks, then sets within codebook, paired across N);
+thresholds below the smallest grid point are reported as "<2" (NaN with
+below_grid=True), never extrapolated; the circular R^2 is replaced by the
+relative error of the one-parameter prediction; the Donoho-Tanner comparison
+is restricted to delta = d/M <= 1/8; Thm 7.1's bound is flagged as applying to
+Rademacher rows only; noise_nstar.csv gains an ML-achievability column.
 
 Outputs (results/): nstar.csv, fits.csv, noise_nstar.csv, mlp_summary.csv
         (figures/): *.png
@@ -53,12 +61,14 @@ PAPER_REPORTED = {  # paper's d-sweep table (UNVERIFIED: no code/logs survive)
 def crossing(Ns, p, tau):
     """Largest N with p >= tau at every grid point up to N, linearly
     interpolated to the first grid point where p < tau. Returns (value,
-    censored_flag) where censored means p never dropped below tau on the grid."""
+    censored_flag) where censored means p never dropped below tau on the grid.
+    If p < tau already at the smallest grid point the threshold is below the
+    grid: returns (nan, False). (p(1) = 1 is not guaranteed, so no
+    extrapolation towards N = 1 is attempted.)"""
     Ns = np.asarray(Ns, float)
     p = np.asarray(p, float)
     if p[0] < tau:
-        # below threshold already at the smallest N: interpolate towards N=1 (p=1)
-        return (1.0 + (Ns[0] - 1.0) * (1 - tau) / max(1 - p[0], 1e-9), False)
+        return (np.nan, False)
     for i in range(1, len(Ns)):
         if p[i] < tau:
             frac = (p[i - 1] - tau) / max(p[i - 1] - p[i], 1e-12)
@@ -71,7 +81,7 @@ def full_curve(g, M, grid=None):
     `grid` = the N grid the producing script iterated over."""
     grid = N_GRID if grid is None else grid
     Ns = [n for n in grid if n < M]
-    by = {n: grp["exact"].to_numpy() for n, grp in g.groupby("N")}
+    by = {n: grp.sort_values("trial")["exact"].to_numpy() for n, grp in g.groupby("N")}
     T = max(len(v) for v in by.values())
     out = []
     for n in Ns:
@@ -79,50 +89,110 @@ def full_curve(g, M, grid=None):
     return Ns, out
 
 
+N_CB, SETS_PER_CB = 5, 8  # trial index = codebook * SETS_PER_CB + set
+
+
+def cluster_indices(T):
+    """One cluster-bootstrap resample of trial indices: draw codebooks with
+    replacement, then sets with replacement within each drawn codebook. The
+    same indices are used at every N, because the same codebooks are used
+    across N (run_algorithmic.py, run_noise.py)."""
+    assert T == N_CB * SETS_PER_CB, T
+    cb = RNG.integers(0, N_CB, N_CB)
+    st = RNG.integers(0, SETS_PER_CB, (N_CB, SETS_PER_CB))
+    return (cb[:, None] * SETS_PER_CB + st).ravel()
+
+
 def nstar_with_ci(Ns, arrs, tau):
+    """Point estimate, 95% cluster-bootstrap CI, censoring flag. Bootstrap
+    replicates whose threshold is below the grid are set to 1.0 (a placeholder
+    below the smallest grid point); a lower CI end below 2 is returned as NaN
+    (read: "<2")."""
     p = [a.mean() for a in arrs]
     val, cens = crossing(Ns, p, tau)
-    # nonparametric bootstrap of a binary-trial mean == Binomial(T, p_hat)/T
-    P = np.stack([RNG.binomial(len(a), a.mean(), size=B) / len(a) for a in arrs], axis=1)
-    boots = [crossing(Ns, pb, tau)[0] for pb in P]
+    X = np.stack(arrs, axis=0)  # (len(Ns), T)
+    boots = []
+    for _ in range(B):
+        idx = cluster_indices(X.shape[1])
+        v = crossing(Ns, X[:, idx].mean(axis=1), tau)[0]
+        boots.append(1.0 if np.isnan(v) else v)
     lo, hi = np.percentile(boots, [2.5, 97.5])
+    if lo < 2:
+        lo = np.nan
+    if hi < 2:
+        hi = np.nan
     return val, lo, hi, cens
 
 
+def load_algorithmic():
+    """The sweep writes results/algorithmic.csv; the repository stores it
+    gzipped. Read whichever exists (pandas infers compression)."""
+    for name in ("algorithmic.csv", "algorithmic.csv.gz"):
+        p = os.path.join(RES, name)
+        if os.path.exists(p):
+            return pd.read_csv(p, compression="infer")
+    raise FileNotFoundError("results/algorithmic.csv(.gz)")
+
+
 def analyse_algorithmic():
-    df = pd.read_csv(os.path.join(RES, "algorithmic.csv"))
+    df = load_algorithmic()
     rows = []
     for (kind, d, M, dec), g in df.groupby(["kind", "d", "M", "decoder"]):
         Ns, arrs = full_curve(g, M)
         for tau in (0.5, 0.9):
             v, lo, hi, cens = nstar_with_ci(Ns, arrs, tau)
             rows.append(dict(kind=kind, d=d, M=M, decoder=dec, tau=tau, nstar=v,
-                             ci_lo=lo, ci_hi=hi, censored=cens, trials=len(arrs[0])))
+                             ci_lo=lo, ci_hi=hi, censored=cens, below_grid=bool(np.isnan(v)),
+                             trials=len(arrs[0])))
     ns = pd.DataFrame(rows)
     ns.to_csv(os.path.join(RES, "nstar.csv"), index=False, float_format="%.3f")
     return df, ns
 
 
+def predict_nstar(d, M, c):
+    """Solve d = c N log(M/N) for N on (1, M/e), where N log(M/N) increases."""
+    f = lambda N: c * N * np.log(M / N) - d
+    hi = M / np.e
+    if f(hi) < 0:
+        return np.nan
+    if f(1.0 + 1e-9) > 0:
+        return 1.0
+    return brentq(f, 1.0 + 1e-9, hi)
+
+
 def fit_scaling(ns):
     """For each (kind, decoder, tau): c = d / (N* log(M/N*)) over cells with
-    d < M, uncensored, 2 < N* < M/2; also rho = N*/d vs 1/log(M/d)."""
+    d < M, uncensored, 2 < N* < M/2.
+
+    Goodness of fit (non-circular): with the single fitted constant c_med,
+    predict N* in every cell by solving d = c_med N log(M/N) for N, and report
+    the median and max relative error |pred - N*| / N*. (The earlier R^2 of
+    N* on d/log(M/N*) put N* on both sides and is dropped.)
+
+    Donoho-Tanner comparison: N*/d against the small-delta asymptotic
+    1/(2 log(1/delta)), delta = d/M, only for delta <= 1/8, where the
+    asymptotic is a reasonable approximation; the full-range ratio is kept
+    in separate columns, marked as outside the asymptotic's range."""
     rows = []
     for (kind, dec, tau), g in ns.groupby(["kind", "decoder", "tau"]):
-        g = g[(g.d < g.M) & (~g.censored) & (g.nstar > 2) & (g.nstar < g.M / 2)]
+        g = g[(g.d < g.M) & (~g.censored) & (~g.nstar.isna()) & (g.nstar > 2) & (g.nstar < g.M / 2)]
         if len(g) < 3:
             continue
         c = g.d / (g.nstar * np.log(g.M / g.nstar))
-        # least squares of N* on d/log(M/N*) through origin
-        x = g.d / np.log(g.M / g.nstar)
-        a = float((x * g.nstar).sum() / (x * x).sum())
-        resid = g.nstar - a * x
-        r2 = 1 - (resid ** 2).sum() / ((g.nstar - g.nstar.mean()) ** 2).sum()
-        # Donoho-Tanner-style: N*/d against 1/(2 log(M/d))
-        dt = (g.nstar / g.d) / (1 / (2 * np.log(g.M / g.d)))
+        cm = float(np.median(c))
+        pred = np.array([predict_nstar(d, M, cm) for d, M in zip(g.d, g.M)])
+        rel = np.abs(pred - g.nstar.to_numpy()) / g.nstar.to_numpy()
+        dt_all = (g.nstar / g.d) / (1 / (2 * np.log(g.M / g.d)))
+        small = (g.d / g.M) <= 1 / 8
+        dt = dt_all[small]
         rows.append(dict(kind=kind, decoder=dec, tau=tau, n_cells=len(g),
-                         c_median=float(np.median(c)), c_min=float(c.min()), c_max=float(c.max()),
-                         slope_a=a, r2=float(r2), dt_ratio_median=float(np.median(dt)),
-                         dt_ratio_min=float(dt.min()), dt_ratio_max=float(dt.max())))
+                         c_median=cm, c_min=float(c.min()), c_max=float(c.max()),
+                         relerr_median=float(np.nanmedian(rel)), relerr_max=float(np.nanmax(rel)),
+                         dt_cells_delta_le_1_8=int(small.sum()),
+                         dt_ratio_median=float(np.median(dt)) if len(dt) else np.nan,
+                         dt_ratio_min=float(dt.min()) if len(dt) else np.nan,
+                         dt_ratio_max=float(dt.max()) if len(dt) else np.nan,
+                         dt_ratio_allrange_median=float(np.median(dt_all))))
     fits = pd.DataFrame(rows)
     fits.to_csv(os.path.join(RES, "fits.csv"), index=False, float_format="%.3f")
     return fits
@@ -158,7 +228,8 @@ def plot_nstar(ns, kind="gaussian", tau=0.5):
             g = g0[g0.decoder == dec].sort_values("d")
             if g.empty:
                 continue
-            ax.errorbar(g.d, g.nstar, yerr=[g.nstar - g.ci_lo, g.ci_hi - g.nstar],
+            lo = g.ci_lo.fillna(2.0).clip(upper=g.nstar)
+            ax.errorbar(g.d, g.nstar, yerr=[(g.nstar - lo).fillna(0), (g.ci_hi - g.nstar).fillna(0).clip(lower=0)],
                         marker="o", ms=3, capsize=2, label=DEC_LABEL[dec])
         ax.plot(dgrid, [paper_nstar(d) for d in dgrid], "k--", lw=1,
                 label="paper Cor. 1: d/(2(N-1)) = log N")
@@ -239,7 +310,22 @@ def fano_nmax_set(d, M, ratio, eps=0.5):
     return best
 
 
-from functools import lru_cache
+@lru_cache(maxsize=None)
+def ml_ach_set(d, M, ratio, target=0.5):
+    """Largest N (scanning up) for which the union bound on the exhaustive
+    ML decoder's error (derivations.md Prop. 6.4),
+      0.5 * sum_k C(N,k) C(M-N,k) (1 + k/(2 N^2 ratio^2))^(-d/2),
+    is <= target, for an iid N(0,1) codebook and absolute noise sd = ratio.
+    A sufficient condition: ML's own N* is at least this."""
+    best = 1
+    for N in range(2, M):
+        k = np.arange(1, min(N, M - N) + 1)
+        lt = log_binom(N, k) + log_binom(M - N, k) - 0.5 * d * np.log1p(k / (2.0 * N * N * ratio ** 2))
+        if 0.5 * np.exp(lt).sum() <= target:
+            best = N
+        else:
+            break
+    return best
 
 
 @lru_cache(maxsize=None)
@@ -278,7 +364,7 @@ def analyse_noise():
     for (d, M, dec, r), g in df.groupby(["d", "M", "decoder", "noise_ratio"]):
         Ns, arrs = full_curve(g, M, noise_grid)
         posarr = []
-        by = {n: grp["pos_correct"].to_numpy() for n, grp in g.groupby("N")}
+        by = {n: grp.sort_values("trial")["pos_correct"].to_numpy() for n, grp in g.groupby("N")}
         T = len(arrs[0])
         for n in Ns:
             posarr.append(by.get(n, np.zeros(T, int)))
@@ -287,6 +373,8 @@ def analyse_noise():
         rows.append(dict(d=d, M=M, decoder=dec, noise_ratio=r, nstar_set=v, set_lo=lo, set_hi=hi, censored=c,
                          nstar_pos=vp, pos_lo=lop, pos_hi=hip,
                          fano_set=fano_nmax_set(d, M, r) if r > 0 else np.nan,
+                         ml_ach_set=ml_ach_set(d, M, r) if r > 0 else np.nan,
+                         snr_at_fano=(1.0 / (fano_nmax_set(d, M, r) * r ** 2)) if r > 0 else np.nan,
                          fano_pos=fano_nmax_pos(d, M, r) if r > 0 else np.nan))
     out = pd.DataFrame(rows)
     out.to_csv(os.path.join(RES, "noise_nstar.csv"), index=False, float_format="%.3f")
@@ -295,12 +383,14 @@ def analyse_noise():
         g = out[(out.d == d) & (out.noise_ratio > 0)]
         for dec in ["nnls_simplex", "mf"]:
             h = g[g.decoder == dec].sort_values("noise_ratio")
-            ax.errorbar(h.noise_ratio, h.nstar_set, yerr=[h.nstar_set - h.set_lo, h.set_hi - h.nstar_set],
+            ax.errorbar(h.noise_ratio, h.nstar_set, yerr=[(h.nstar_set - h.set_lo.fillna(2.0)).fillna(0).clip(lower=0),
+                                                         (h.set_hi - h.nstar_set).fillna(0).clip(lower=0)],
                         marker="o", ms=3, capsize=2, label=f"{DEC_LABEL[dec]}: set")
             if dec == "nnls_simplex":
                 ax.plot(h.noise_ratio, h.nstar_pos, marker="s", ms=3, label=f"{DEC_LABEL[dec]}: target position")
         h = g[g.decoder == "nnls_simplex"].sort_values("noise_ratio")
         ax.plot(h.noise_ratio, h.fano_set, "k--", lw=1, label="Fano upper limit (set, P_e=0.5)")
+        ax.plot(h.noise_ratio, h.ml_ach_set, "k:", lw=1, label="ML union-bound achievability (set, P_e=0.5)")
         ax.axhline(paper_nstar(d), color="r", lw=0.8, ls="-.", label="paper Cor. 1")
         ax.set_xscale("log")
         ax.set_yscale("log")
@@ -320,12 +410,12 @@ def analyse_mlp():
         return None
     df = pd.concat([pd.read_csv(os.path.join(RES, f)).assign(plan=f[4:-4]) for f in fs])
     df.to_csv(os.path.join(RES, "mlp_summary.csv"), index=False)
-    alg = pd.read_csv(os.path.join(RES, "algorithmic.csv"))
+    alg = load_algorithmic()
     fig, axes = plt.subplots(2, 3, figsize=(12, 6.4), sharey=True, sharex=True)
     for i, M in enumerate([64, 256]):
         for j, d in enumerate([32, 64, 128]):
             ax = axes[i, j]
-            g = df[(df.d == d) & (df.M == M) & (df.plan != "long")]
+            g = df[(df.d == d) & (df.M == M) & (df.plan.isin(["gauss", "hash"]))]  # seed-0 grid only
             for (kind, model), h in g.groupby(["kind", "model"]):
                 h = h.sort_values("N")
                 lab = {"support": "MLP(z) -> set", "goalcond": "MLP(z, goal) -> position",
@@ -369,8 +459,9 @@ def analyse_mlp():
 
 
 def mf_theory(ns):
-    """Compare measured matched-filter N* with (i) the rigorous Rademacher
-    bound of Thm 7.1 (largest N with M exp(-d/(8N)) <= 1/2) and (ii) the
+    """Compare measured matched-filter N* with (i) the Rademacher bound of
+    Thm 7.1 (largest N with M exp(-d/(8N)) <= 1/2), which is a theorem only
+    for the Rademacher rows (column thm71_applies), and (ii) the
     Gaussian-approximation heuristic d = 2N(sqrt(log(M-N)) + sqrt(log N))^2."""
     rows = []
     for (kind, d, M), g in ns[(ns.decoder.isin(["mf", "mf_c"])) & (ns.tau == 0.5)].groupby(["kind", "d", "M"]):
@@ -379,7 +470,8 @@ def mf_theory(ns):
             continue
         rig = d / (8 * np.log(2 * M))
         heur = max([N for N in range(1, M) if 2 * N * (np.sqrt(np.log(M - N)) + np.sqrt(np.log(max(N, 1)))) ** 2 <= d] or [1])
-        rows.append(dict(kind=kind, d=d, M=M, measured=float(g.nstar.iloc[0]), rigorous_bound=rig, heuristic=heur))
+        rows.append(dict(kind=kind, d=d, M=M, measured=float(g.nstar.iloc[0]), thm71_bound=rig,
+                         thm71_applies=(kind == "rademacher"), heuristic=heur))
     out = pd.DataFrame(rows)
     out.to_csv(os.path.join(RES, "mf_theory.csv"), index=False, float_format="%.2f")
     return out
