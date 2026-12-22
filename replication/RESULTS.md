@@ -116,6 +116,8 @@ Scene: N of K=128 keys, V=4 values each, random Gaussian codes, z = mean in R^d.
 
 ## R5. Learned encoders at equal memory
 
+**UNDER REVISION:** review found this section unfair to slots (readout, scope of the wide-pooling control). Fairness runs are in progress; do not cite yet.
+
 Task: a scene of N distinct keys out of 32, each with one of 8 values. The encoder compresses the scene to d floats before the query is known; an MLP then answers "what value does key k have?". Chance is 12.5%.
 All codes and networks are trained end to end. Mean accuracy over 3 seeds. Full tables: `src/analyze_learned.py`; every number is a lower bound, since longer training can raise it.
 

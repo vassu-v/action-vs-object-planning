@@ -2,6 +2,7 @@
   mean_frozen  mean of frozen random object embeddings in R^d (the paper's setting)
   mean_learned same, but the R^d codes are trained (starts at mean_frozen, so it can only gain)
   slot_matched slot attention with d/8 slots of 8 dims: total memory = d floats
+  slot_attn    slot_matched, but the query attends over the slots instead of an MLP reading them flattened
   slot_big     slot attention with N slots of d dims: memory grows with N (N*d floats)
   slot_split   slot attention with N slots of d/N dims: total memory = d floats, one slot per object possible
   mean_wide    mean pooling in 512 dims, then an MLP that compresses to R^d: memory d floats, no slots, but nonlinear compression like slot attention has
@@ -29,11 +30,13 @@ class Net(nn.Module):
         super().__init__(); s.enc = enc; s.qe = nn.Embedding(K, 64)
         if enc == "mean_frozen": s.register_buffer("E", torch.randn(K, V, d)); s.norm = nn.LayerNorm(d)
         elif enc == "mean_learned": s.E = nn.Parameter(torch.randn(K, V, d)); s.norm = nn.LayerNorm(d)
-        elif enc == "mean_wide": s.E = nn.Parameter(torch.randn(K, V, 512)); s.n0 = nn.LayerNorm(512); s.cmp = mlp(512, 256, d); s.norm = nn.LayerNorm(d)
+        elif enc in ("mean_wide", "mean_w80"):
+            w, hh = (512, 256) if enc == "mean_wide" else (80, 80)      # mean_w80: same parameter count as slot_matched
+            s.E = nn.Parameter(torch.randn(K, V, w)); s.n0 = nn.LayerNorm(w); s.cmp = mlp(w, hh, d); s.norm = nn.LayerNorm(d)
         else: s.E = nn.Parameter(torch.randn(K, V, 64))
         if enc == "mean_query": s.phi = mlp(128, h, d); s.norm = nn.LayerNorm(d)
         if enc.startswith("slot"):
-            n, dim = {"slot_matched": (d // 8, 8), "slot_split": (N, d // N)}.get(enc, (N, d)); flat = enc != "slot_big"; s.flat = flat
+            n, dim = {"slot_matched": (d // 8, 8), "slot_attn": (d // 8, 8), "slot_split": (N, d // N)}.get(enc, (N, d)); flat = enc not in ("slot_big", "slot_attn"); s.flat = flat
             s.slot = Slot(n, dim); s.sk, s.sq, s.sv = nn.Linear(dim, 64), nn.Linear(64, 64), nn.Linear(dim, h)
             s.dec = mlp((d if flat else h) + 64, h, V)
         else: s.dec = mlp(d + 64, h, V)
@@ -41,7 +44,7 @@ class Net(nn.Module):
         qe = s.qe(q)
         n = q.shape[1]                                             # q: (B, Q)
         if s.enc in ("mean_frozen", "mean_learned"): z = s.norm(s.E[k, v].mean(1))
-        elif s.enc == "mean_wide": z = s.norm(s.cmp(s.n0(s.E[k, v].mean(1))))
+        elif s.enc in ("mean_wide", "mean_w80"): z = s.norm(s.cmp(s.n0(s.E[k, v].mean(1))))
         else:
             x = s.E[k, v]
             if s.enc == "mean_query":
@@ -81,6 +84,9 @@ if __name__ == "__main__":
         J = [c for c in J if c["N"] == 32 and c["enc"] == "mean_query"]
     if len(sys.argv) > 4 and sys.argv[4] == "wide":   # is the slot advantage due to slots, or to nonlinear compression?
         J = [dict(enc="mean_wide", d=d, N=16, seed=s, steps=steps) for s in seeds for d in (32, 64)]
+    if len(sys.argv) > 4 and sys.argv[4] == "w80": J = [dict(enc="mean_w80", d=d, N=16, seed=s, steps=steps) for s in seeds for d in (32, 64)]
+    if len(sys.argv) > 4 and sys.argv[4] == "attn": J = [dict(enc="slot_attn", d=d, N=16, seed=s, steps=steps) for s in seeds for d in (32, 64, 128)]
+    if len(sys.argv) > 4 and sys.argv[4] == "slotlong": J = [dict(enc="slot_matched", d=d, N=16, seed=s, steps=steps) for s in seeds for d in (32, 64)]
     J = [c for c in J if key(c) not in done]
     with mp.Pool(4) as p, open(out, "a") as f:
         for r in p.imap_unordered(job, J): f.write(json.dumps(r) + "\n"); f.flush()
