@@ -1,4 +1,4 @@
-\begin{thebibliography}{27}
+\begin{thebibliography}{25}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -80,15 +80,6 @@ David~L. Donoho and Jared Tanner.
   radically lowers dimension.
 \newblock \emph{Journal of the American Mathematical Society}, 22\penalty0
   (1):\penalty0 1--53, 2009.
-
-\bibitem[Ennadir et~al.(2025)Ennadir, Z{\'o}lyomi, Smirnov, Wang, Pertoft,
-  Cornell, and Cao]{ennadir2025pool}
-Sofiane Ennadir, Levente Z{\'o}lyomi, Oleg Smirnov, Tianze Wang, John Pertoft,
-  Filip Cornell, and Lele Cao.
-\newblock Pool me wisely: On the effect of pooling in transformer-based models.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
-\newblock URL \url{https://arxiv.org/abs/2510.03339}.
-\newblock arXiv:2510.03339.
 
 \bibitem[Frady et~al.(2018)Frady, Kleyko, and Sommer]{frady2018theory}
 E.~Paxon Frady, Denis Kleyko, and Friedrich~T. Sommer.
@@ -202,16 +193,6 @@ Keyulu Xu, Weihua Hu, Jure Leskovec, and Stefanie Jegelka.
 \newblock How powerful are graph neural networks?
 \newblock In \emph{International Conference on Learning Representations}, 2019.
 \newblock URL \url{https://arxiv.org/abs/1810.00826}.
-
-\bibitem[Yehudai et~al.(2026)Yehudai, Kaplan, Dar, Rassin, Ghandeharioun, Geva,
-  and Globerson]{yehudai2026count}
-Gilad Yehudai, Haim Kaplan, Guy Dar, Royi Rassin, Asma Ghandeharioun, Mor Geva,
-  and Amir Globerson.
-\newblock When can transformers count to n?
-\newblock In \emph{Proceedings of the 42nd Conference on Uncertainty in
-  Artificial Intelligence}, volume 337 of \emph{Proceedings of Machine Learning
-  Research}, pp.\  7838--7855, 2026.
-\newblock URL \url{https://proceedings.mlr.press/v337/yehudai26a.html}.
 
 \bibitem[Zaheer et~al.(2017)Zaheer, Kottur, Ravanbakhsh, P{\'o}czos,
   Salakhutdinov, and Smola]{zaheer2017deepsets}

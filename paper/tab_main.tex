@@ -1,0 +1,19 @@
+\multicolumn{6}{l}{\emph{Explicit decoders (know the dictionary)}}\\
+\quad OMP, knows $N$ & 5 & 0.159$\pm$0.009 & 0.366$\pm$0.014 & 0.603$\pm$0.015 & +0.222$\pm$0.008\\
+\quad OMP, infers $N$ & 3 & 0.062$\pm$0.024 & 0.271$\pm$0.070 & 0.495$\pm$0.021 & +0.216$\pm$0.022\\
+\multicolumn{6}{l}{\emph{Learned set decoder, then a fixed rank step}}\\
+\quad width 512, $N$ given & 5 & 0.140$\pm$0.014 & 0.260$\pm$0.010 & 0.364$\pm$0.017 & +0.112$\pm$0.015\\
+\quad width 512, $N$ inferred & 5 & 0.077$\pm$0.022 & 0.196$\pm$0.008 & 0.290$\pm$0.019 & +0.107$\pm$0.018\\
+\quad width 256, $N$ given & 5 & 0.136$\pm$0.019 & 0.236$\pm$0.026 & 0.310$\pm$0.020 & +0.087$\pm$0.016\\
+\multicolumn{6}{l}{\emph{Set decoder, then a learned rank head (output: position)}}\\
+\quad two-stage & 5 & 0.060$\pm$0.013 & 0.132$\pm$0.034 & 0.169$\pm$0.023 & +0.054$\pm$0.015\\
+\quad rank head trained on true sets & 5 & 0.087$\pm$0.027 & 0.143$\pm$0.029 & 0.190$\pm$0.022 & +0.051$\pm$0.013\\
+\quad end to end & 5 & 0.034$\pm$0.025 & 0.059$\pm$0.024 & 0.071$\pm$0.035 & +0.019$\pm$0.015\\
+\quad rank head alone, on the true set (no $z$) & 5 & 0.356$\pm$0.035 & 0.340$\pm$0.032 & 0.340$\pm$0.022 & $-$0.008$\pm$0.008\\
+\multicolumn{6}{l}{\emph{Slot heads (output: position)}}\\
+\quad width 256 & 5 & 0.023$\pm$0.025 & 0.061$\pm$0.031 & 0.056$\pm$0.022 & +0.016$\pm$0.018\\
+\quad width 512 & 5 & 0.015$\pm$0.012 & 0.056$\pm$0.020 & 0.068$\pm$0.034 & +0.027$\pm$0.015\\
+\quad width 512, plus 640-label set loss & 5 & 0.016$\pm$0.021 & 0.051$\pm$0.036 & 0.076$\pm$0.019 & +0.030$\pm$0.016\\
+\multicolumn{6}{l}{\emph{Pointer heads (output: object; 3000 episodes)}}\\
+\quad query from $z$ & 5 & 0.434$\pm$0.033 & 0.675$\pm$0.042 & 0.856$\pm$0.013 & +0.211$\pm$0.012\\
+\quad constant learned query & 5 & 0.331$\pm$0.037 & 0.570$\pm$0.035 & 0.837$\pm$0.019 & +0.253$\pm$0.014\\

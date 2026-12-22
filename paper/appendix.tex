@@ -4,7 +4,8 @@
 
 All results below are known; we give short proofs only to keep the paper
 self-contained. Proposition~\ref{prop:blind} is an elementary Bayes-rate
-observation, included because it isolates where the goal enters. Sources:
+observation, included because it isolates where the goal enters, and
+Remark~\ref{prop:dpi} holds by definition. Sources:
 generic injectivity in exact arithmetic \citep{amir2023neural,wang2026r2k};
 Fano and union bounds for support recovery
 \citep{wainwright2009info,aldridge2019group,scarlett2017pooled}; superposition
@@ -37,6 +38,16 @@ target fixed named files, so the relevant ceiling is the per-state
 task-frequency term, which we have not measured.
 
 \subsection{Identifiability and separation}
+
+\begin{proposition}[Noiseless identifiability; cf.\ \citealp{amir2023neural,wang2026r2k}]\label{prop:ident}
+(a) If $C$ has a joint density on $\mathbb{R}^{M\times d}$, then for every
+$d\ge1$, almost surely $S\mapsto C^\top\one_S/|S|$ is injective on nonempty
+subsets of $[M]$. (b) If the entries of $C$ take $L$ equally spaced values,
+injectivity on $N$-subsets requires $d\ge\log\binom MN/\log(N(L-1)+1)$.
+\end{proposition}
+
+Part (a) is not robust to any perturbation, so a ceiling on mean pooling needs
+a noise, precision or margin assumption.
 
 \begin{proof}[Proof of Proposition~\ref{prop:ident}]
 (a) Subsets $S\neq S'$ collide iff $C^\top v=0$ for
@@ -103,6 +114,13 @@ $\mathbb E\operatorname{tr}\Sigma_C=d\sigma^2\frac{M-N}{NM}$. Only second
 moments of $C$ are used.
 \end{proof}
 
+\begin{theorem}[Fano bound; standard, cf.\ \citealp{wainwright2009info,scarlett2017pooled}]\label{thm:fano}
+Let the entries of $C$ be iid with variance $\sigma^2$, $\eta$ Gaussian with
+$\sigma_n>0$, and $S$ uniform on $N$-subsets and independent of $(C,\eta)$.
+Any decoder $\hat S(z,C)$ with $\Pr[\hat S\ne S]\le\varepsilon$ satisfies
+$\frac d2\log\bigl(1+\frac{\sigma^2(M-N)}{NM\sigma_n^2}\bigr)\ge(1-\varepsilon)\log\binom MN-\log2$.
+\end{theorem}
+
 \begin{proof}[Proof of Theorem~\ref{thm:fano}]
 Fano's inequality with $H(S)=\log\binom MN$ and Lemma~\ref{lem:cap}.
 \end{proof}
@@ -110,7 +128,8 @@ Fano's inequality with $H(S)=\log\binom MN$ and Lemma~\ref{lem:cap}.
 \begin{remark}[Two regimes]\label{rem:regimes}
 With $\log\binom MN\ge N\log(M/N)$ and $\log(1+x)\le x$, Theorem~\ref{thm:fano}
 implies $(1-\varepsilon)N^2\log(M/N)\le\frac{d\sigma^2}{2\sigma_n^2}+N\log2$.
-This is tight only when the per-object SNR $\sigma^2/(N\sigma_n^2)$ is small,
+This is tight only when the SNR of $z$, $\sigma^2/(N\sigma_n^2)$ (signal
+variance $\sigma^2/N$ over noise variance $\sigma_n^2$), is small,
 i.e.\ $N\gg\sigma^2/\sigma_n^2$, where it gives the implicit bound
 $N^\star\lesssim\sqrt{d\sigma^2/\bigl(2(1-\varepsilon)\sigma_n^2\log(M/N^\star)\bigr)}$.
 For $N\lesssim\sigma^2/\sigma_n^2$, Theorem~\ref{thm:fano} reads
@@ -127,7 +146,7 @@ $z$. For every fixed $S$,
   \Pr[\hat S_{\mathrm{ML}}\neq S]\;\le\;\frac12\sum_{k=1}^{\min(N,M-N)}
   \binom Nk\binom{M-N}k\Bigl(1+\frac{k\sigma^2}{2N^2\sigma_n^2}\Bigr)^{-d/2},
 \]
-and this is at most $\delta\le\frac12$ whenever
+and for $\delta\le\frac12$ this is at most $\delta$ whenever
 $\frac{d}{2N}\log\bigl(1+\frac{\sigma^2}{2N\sigma_n^2}\bigr)\ge\log\frac{NM}{\delta}$.
 \end{proposition}
 \begin{proof}
@@ -157,8 +176,10 @@ The $1/N$ attenuation of each object is a cost only relative to an absolute
 noise floor added after pooling, equivalently a finite absolute precision.
 With $N$ known, mean and sum pooling differ by the known scalar $N$. If the
 noise enters per object before pooling,
-$z=\frac1N\sum_{j\in S}(c_j+\eta_j)$, its variance is $\sigma_n^2/N$ and the
-per-object SNR does not decay with $N$; Fano then gives
+$z=\frac1N\sum_{j\in S}(c_j+\eta_j)$, its variance is $\sigma_n^2/N$, so the ratio of the
+signal variance $\sigma^2/N$ to the noise variance in $z$ is
+$\sigma^2/\sigma_n^2$ for every $N$ (in Remark~\ref{rem:regimes} the same ratio
+is $\sigma^2/(N\sigma_n^2)$); Fano then gives
 $N\log(M/N)\lesssim\frac d2\log(1+\sigma^2/\sigma_n^2)$, linear in $d$. If the
 noise is relative (rounding error, or a normalisation layer after pooling
 followed by a fixed-precision channel), the attenuation also disappears. The
@@ -241,18 +262,55 @@ succeeds with high probability for each fixed support when $d\ge KN\log M$
 for a moderate constant $K$ \citep{tropp2007omp}.
 \end{fact}
 
-\begin{proposition}[What post-pooling capacity can and cannot do]\label{prop:dpi}
-Let $A^\star(z)=\max_g\Pr[g(z)=\text{target}]$ be the Bayes accuracy of the
-pooled vector. Every post-pooling network, of any width or depth, has accuracy
-at most $A^\star(z)$. This is a ceiling only together with an upper bound on
-$A^\star(z)$: Proposition~\ref{prop:blind} or Theorem~\ref{thm:fano}. In the
-noiseless goal-conditioned case, in exact arithmetic with a continuous
-codebook with distinct rows, $A^\star(z)=1$ for all $N$
-(Proposition~\ref{prop:ident}); for codebooks with $L$-level entries,
-$A^\star<1$ once the condition in Proposition~\ref{prop:ident}(b) fails.
-\end{proposition}
+\begin{remark}[What post-pooling capacity can and cannot do]\label{prop:dpi}
+Let $A^\star(z)=\max_g\Pr[g(z)=r(t,S)]$ be the Bayes accuracy of the pooled
+vector for goal-blind selection, and $A^\star(z,t)$ the same with the goal as a
+second input. By definition no post-pooling network, of any width or depth,
+exceeds the Bayes accuracy of its input, and every readout that uses only that
+input and fixed constants of the world is a lower bound on it. This is a
+ceiling only together with an upper bound on $A^\star$:
+Proposition~\ref{prop:blind} or Theorem~\ref{thm:fano}. In the noiseless
+goal-conditioned case, for a codebook drawn with a joint density, almost surely
+$A^\star(z,t)=1$ for all $N$ in exact arithmetic (Proposition~\ref{prop:ident});
+for codebooks with $L$-level entries, $A^\star<1$ once the condition in
+Proposition~\ref{prop:ident}(b) fails.
+\end{remark}
 
-\section{Synthetic experiments: details}\label{app:syn}
+\section{Synthetic codebooks}\label{app:syn}
+
+We decode Gaussian, Rademacher and hash-like codebooks ($d\le256$,
+$M\le1024$) with a matched filter, OMP, and NNLS with the constraint
+$\sum_jw_j=1$ that every mean-pooled vector satisfies. This replicates the
+decoder dependence reported by \citet{kleyko2023decoding}.
+
+\paragraph{Summary.} At $d=128$, $M=256$ the three decoders reach
+$N^\star=7.5$, 22.0 and 72.8 (Fig.~\ref{fig:syn}, Table~\ref{tab:full}).
+Raising $M$ from 64 to 1024 lowers $N^\star$ by a factor of 1.25 to 3.4 where
+both ends are on the grid. NNLS follows $d=c\,N^\star\log(M/N^\star)$ with
+$c=1.11$ (1.06 to 1.40 over 11 cells). Where the Donoho--Tanner small-$\delta$
+form $N^\star\approx d/(2\log(M/d))$ applies ($d/M\le1/8$, 6 cells), the
+measured $N^\star$ is 1.17 times that value (median; range 1.09 to 1.28).
+Under absolute post-pooling noise with $\sigma_n/\sigma=0.3$, the NNLS
+thresholds are 5.3, 7.6 and 11.6 at $d=64$, 128 and 256 (factors 1.43 and 1.53
+per doubling, close to $\sqrt2$), a factor 2.1 to 2.2 below the Fano limit
+(2.1 to 4.0 over all noise levels; Table~\ref{tab:noise}). A two-layer MLP
+trained to output $S$ from $z$ reaches $N^\star=3.8$, 6.8 and 12.8 at
+$d=32$, 64 and 128, against 9.0, 24.5 and 72.8 for NNLS; six times more
+training raises it to 11.5 at $d=64$ (one seed). The MLP lacks $C$ and $N$, so
+this gap mixes side information with training budget.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig_synthetic.pdf}
+\caption{Synthetic Gaussian codebook, $M=256$, noiseless: $N^\star$, the
+largest $N$ up to which at least half of random sets are recovered exactly.
+Algorithmic decoders: 5 codebooks $\times$ 8 sets per grid point, bars are
+95\% cluster-bootstrap intervals (rough with 5 codebooks); open marker: no
+failure on the grid. The MLP sees neither $C$ nor $N$ and has one training
+seed. Dashed: the formula of \citet{gupta2026pooling}
+(Appendix~\ref{app:correction}).}
+\label{fig:syn}
+\end{figure}
 
 \paragraph{Codebooks.} \emph{Gaussian}: iid $\mathcal N(0,1)$.
 \emph{Rademacher}: iid $\pm1$. \emph{Hash}: SHA-256 bytes divided by 255 (values
@@ -302,7 +360,7 @@ both cases at $d=64$). With the agent's tiling, $d=128$ behaves like $d=64$
 \begin{table}[h]
 \centering\small
 \caption{$N^\star_{0.5}$, Gaussian codebook, noiseless, decoders know $C$ and
-$N$; 95\% cluster-bootstrap CIs. ``$<2$'': below the grid. ``+'': no failure on
+$N$; 5 codebooks $\times$ 8 sets per grid point, 95\% cluster-bootstrap CIs. ``$<2$'': below the grid. ``+'': no failure on
 the grid. Formula of \citet{gupta2026pooling}: 5.6, 8.5, 13.4, 21.8, 36.6.}
 \label{tab:full}
 \setlength{\tabcolsep}{4pt}
@@ -335,14 +393,15 @@ and 0.3 NNLS reaches or slightly exceeds the union-bound value (the bound is
 conservative); at 0.01 and 0.03 it falls short of it (42.9 against 54 at
 $d=128$, 0.03), so there NNLS leaves information in $z$ unused. The matched
 filter is nearly insensitive to noise in this range: its limit is interference
-from the other objects. The per-object SNR at the Fano limit is below 1 only in
+from the other objects. The SNR $\sigma^2/(N\sigma_n^2)$ at the Fano limit is below 1 only in
 the $\sigma_n/\sigma=0.3$ row (1.0, 0.65, 0.43), the only row in the $\sqrt d$
 regime of Remark~\ref{rem:regimes}.
 
 \begin{table}[h]
 \centering\small
 \caption{$N^\star_{0.5}$ under absolute post-pooling noise, NNLS + $\sum w=1$,
-Gaussian, $M=256$, with 95\% CIs; reference values for $d=64/128/256$.}
+Gaussian, $M=256$, 5 codebooks $\times$ 8 sets per grid point, with 95\%
+cluster-bootstrap CIs; reference values for $d=64/128/256$.}
 \label{tab:noise}
 \setlength{\tabcolsep}{4pt}
 \resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
@@ -363,7 +422,8 @@ ML achievability & -- & 57 / 138 / 255 & 29 / 54 / 82 & 12 / 18 / 26 & 4 / 6 / 9
 \centering
 \includegraphics[width=0.8\linewidth]{figures/fig_noise.pdf}
 \caption{$N^\star_{0.5}$ of NNLS with the sum row under absolute post-pooling
-noise (solid) and the Fano upper limit at $\varepsilon=\frac12$ (dotted, same
+noise (solid; 5 codebooks $\times$ 8 sets per grid point, 95\%
+cluster-bootstrap intervals) and the Fano upper limit at $\varepsilon=\frac12$ (dotted, same
 colour). Open circles: no failure on the grid. Only the $\sigma_n/\sigma=0.3$
 curve is in the $\sqrt d$ regime.}
 \label{fig:noise}
@@ -381,7 +441,7 @@ and new test sets); the seed SD is at most 0.015 in every one of these 8 cells
 $0.530\pm0.008$). Longer training (12\,000 steps): support at $d=64$, $N=8$
 goes from 0.30 to 0.86 (two seeds: 0.857, 0.862); at $d=128$ it goes from 0.89
 to 1.00 at $N=8$ and from 0.25 to 0.99 at $N=16$ (one seed). The
-$N^\star$ of 11.5 at $d=64$ quoted in Sec.~\ref{sec:syn} comes from the
+$N^\star$ of 11.5 at $d=64$ quoted above comes from the
 12\,000-step run with seed 0 only. The
 goal-conditioned head degrades slowly with $N$ instead of collapsing: at
 $d=128$, $M=256$ it is 0.70, 0.47, 0.26 at $N=8,16,48$, against 0.13, 0.06,
@@ -399,7 +459,184 @@ do not count it as evidence.
 threads for the algorithmic grid, noise and MLP runs, and about 45 minutes on
 1 thread for the extra seeds.
 
-\section{Filesystem agent: details}\label{app:fs}
+\section{Filesystem experiments: details}\label{app:fs}
+
+\subsection{Named world}
+
+\paragraph{World.} Each file vector is
+$(g(\text{content})+g(\text{meta})+g(\text{path}))/\sqrt3$ with $g$ a
+SHA-256-seeded Gaussian map. The target's name is drawn per episode from a
+pool of 40 names disjoint from a pool of 600 distractor names, and its content
+is random with the distractors' length distribution, so only the name marks
+the target. The pooled vector also contains two fixed base files and the
+directory vectors. Evaluation: $d\in\{32,64,128,256,512\}$, $N$ on the grid
+$\{2,4,6,8,10,12,15,20,25,30,40,50,60\}$, 40 worlds per $N$ and seed; the same
+evaluation worlds are used for every readout. All learned readouts of a given
+budget train on the same pool of episodes (the first 600, 20\,000 or
+100\,000 of one random stream), with $N\sim U\{2,\dots,60\}$.
+
+\paragraph{Explicit decoders.} OMP knows the dictionary of name, metadata and
+directory vectors (741 atoms), rescales $z$ by the total object count (files,
+directories and base files), selects $2N+7$ atoms, takes the best target-pool
+name as the target and the best $N-1$ distractor names as the others, and
+outputs the target's rank. OMP inferring $N$ uses $z$ at its own scale, stops
+when the best normalised atom--residual correlation drops below
+$0.75\sqrt{2\ln M/d}$ (capped at $\min(127,d-1)$ atoms), and counts as present
+every selected distractor atom whose coefficient exceeds half that of the
+target atom; the constant 0.75 was chosen from $\{0.75,1,1.25\}$ on 135
+worlds from a separate random stream. Recomputed OMP matches the logged OMP on
+520 of 520 episodes ($d=32$, seed 0).
+
+\paragraph{Learned readouts.} All MLPs have two hidden ReLU layers and are
+trained with Adam (learning rate $10^{-3}$): 600 episodes with 700 full-batch
+epochs (the original agent's recipe), 20\,000 episodes with 6000 steps of 256,
+or 100\,000 episodes with 15\,000 steps of 256.
+\begin{itemize}
+\item \emph{Set decoder}: $d\to h\to h\to640$, binary cross-entropy on the
+  indicator of the names present, $h\in\{256,512\}$. The fixed rank step takes
+  the best target-pool logit as the target and the top $N-1$ distractor logits
+  (``$N$ given'') or every distractor with probability above 0.5 (``$N$
+  inferred'') as the others, and outputs the target's rank in lexicographic
+  order.
+\item \emph{Slot head}: $d\to h\to h\to62$, cross-entropy on the target's slot,
+  $h\in\{256,512\}$; the goal-conditioned variant also receives the target's
+  path vector. With the auxiliary set loss, a shared trunk feeds two linear
+  heads (62 slot logits and 640 set logits) trained with the sum of both losses.
+\item \emph{Rank head}: $640\to256\to256\to62$, cross-entropy on the slot.
+  Two-stage: trained on the frozen set decoder's sigmoid outputs on the
+  training pool. True-set trained: trained on the true set indicator, then
+  applied either to the true set (no $z$) or to the decoded set. End to end: the
+  set decoder and the rank head are trained jointly with the sum of the
+  cross-entropy and set losses. Rank heads see the decoded set only, which
+  contains the target's identity as its one target-pool name; they are not
+  given the name order or $N$.
+\item \emph{Pointer heads} (3000 training episodes, 5 seeds): score each of
+  the $N+2$ present files' embeddings against a query computed from $z$, from
+  $z$ and a learned constant, or from a learned constant alone. The
+  per-object scorer applies an MLP to each object's embedding and a constant.
+  The constant is the same in every episode, so it carries no goal.
+\end{itemize}
+
+\paragraph{Output masks.} The round-3 controls restrict every position output
+to the $N$ document slots, the same $N$ the fixed rank step uses. The earlier
+slot heads (marked [r1] in Table~\ref{tab:named}) were scored over all $N+2$
+present files, including the two base files. Re-scoring the new slot heads
+both ways changes pooled $\kappa$ by at most 0.003, because trained heads put
+almost no mass on the base-file slots; for the two-stage rank head the
+$N$-slot mask adds 0.015 to 0.021. Since $\kappa$ uses chance $1/N$, the
+$N+2$ mask is slightly conservative against the [r1] slot heads.
+
+\paragraph{Statistics and replicates.} Pooled $\kappa$ is computed per
+training seed, and intervals are $\bar x\pm t_{n-1}s/\sqrt n$ at 95\%; slopes
+are fitted per seed on $\log_2d$ over $d=128$, 256 and 512 and summarised the
+same way. These intervals are approximate with $n=3$ to 5. The width-512 set
+decoder at 20\,000 episodes was run twice with different initialisation seeds:
+an earlier run [r2] (3 seeds) gave 0.125, 0.254 and 0.401 at $d=128$, 256 and
+512, and the controls' run [r3] (5 seeds) gave 0.140, 0.260 and 0.364. At
+$d=512$ the two differ by more than either interval, so the intervals understate
+the variation between runs. The main text uses [r3] wherever it compares with
+the controls, and [r2] only in Fig.~\ref{fig:main}a, which needs $d\le64$.
+
+\paragraph{Above chance at small $d$.} At $d=32$ and 64 every readout of $z$ has
+pooled $\kappa\le0.073$. The intervals of four exclude 0: the set decoder
+with $N$ given at $d=64$ (20\,000 episodes, 0.053; 100\,000 episodes, 0.073),
+the 100\,000-episode set decoder at $d=32$ (0.025), and the goal-conditioned
+slot head at $d=64$ (0.021). OMP knowing $N$ has interval
+$[0.000,0.033]$ at $d=64$. The 600-episode slot head is above chance at
+$d=256$ and 512 ($\kappa=0.024$ and 0.031).
+
+\begin{table}[h]
+\centering\small
+\caption{Named world: pooled $\kappa$, mean $\pm$ half-width of the 95\%
+t-interval over $n$ training seeds (largest $n$ in the row). $^\dagger$One
+seed, no interval. [r1], [r2], [r3]: runs from the first, second and third
+round of experiments; [r1] slot heads are scored over the $N+2$ present files,
+all other position outputs over the $N$ document slots. Pointers are trained
+on 3000 episodes and score objects.}
+\label{tab:named}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+readout & $n$ & $d=32$ & $d=64$ & $d=128$ & $d=256$ & $d=512$\\
+\midrule
+\csname @@input\endcsname tab_named.tex 
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Named world: $\kappa(N)$ at five values of $N$, mean over 5 training
+seeds, 20\,000 episodes (pointer: 3000).}
+\label{tab:perN}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{5}{c}{$d=256$} & \multicolumn{5}{c}{$d=512$}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+readout & 2 & 4 & 10 & 20 & 60 & 2 & 4 & 10 & 20 & 60\\
+\midrule
+\csname @@input\endcsname tab_perN.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the slot heads learn.} The 20\,000-episode slot head of width
+256 [r1] fits its training sets increasingly well with $d$ (training top-1
+0.29, 0.44, 0.61 and 0.92 for $d=32$ to 256, and 1.00 at $d=512$) while its
+held-out $\kappa$ stays at or below 0.053. The width-512 slot head reaches a
+training top-1 of about 1.00 on the first 4000 training episodes at $d=128$,
+with held-out $\kappa=0.015$. Wider heads memorise more and generalise no
+better.
+
+\paragraph{Pointer heads.} A query from $z$ alone and a query from $z$ plus
+the constant agree within 0.02 at every $d$ (Table~\ref{tab:named}). The
+constant query alone is lower at $d=128$ (0.331 against 0.434) and $d=256$
+(0.570 against 0.675) and no lower at $d=512$ and $d\le64$. So a query that
+depends on $z$ adds about 0.1 at $d=128$ and 256, presumably by matching the
+specific target name present, and nothing at $d=512$, where a fixed template
+of the 40 target-pool names already separates the target.
+
+\paragraph{Why this world is harder than a synthetic codebook.} The name
+dictionary has the coherence of an iid Gaussian matrix of the same shape (mean
+$|\cos|$ 0.1004, 0.0705, 0.0499, 0.0352 against 0.1003, 0.0707, 0.0498, 0.0353
+for $d=64$ to 512), and the full 741-atom OMP dictionary has the same maximum
+coherence as the names alone. Three features of the world matter instead,
+measured at $d=256$ over 200 worlds per $N$.
+\begin{itemize}
+\item \emph{Content acts as noise after pooling.} Content is a fresh Gaussian
+  per file with the same energy as the name. Relative to the names, it is noise
+  at $\sigma_n/\sigma=1/\sqrt N$ (measured 0.70, 0.31 and 0.13 at $N=2$, 10
+  and 60), at or beyond the noisiest synthetic setting (0.3,
+  Table~\ref{tab:noise}) for $N\le11$, the range that contains OMP's
+  $\kappa=0.5$ points at $d=128$ and 256 (4.8 and 9.8).
+\item \emph{Names are a minority of the pooled energy.} Present names carry 7
+  to 21\% of $\|z\|^2$, content 7 to 21\%, shared length-metadata atoms 7 to
+  55\% (growing with $N$, since 31 length values are reused), and the constant
+  base-file and directory vectors 79\% at $N=2$ and 7\% at $N=60$.
+\item \emph{More atoms to resolve.} OMP must recover about $N$ plus the number
+  of distinct lengths plus 7 atoms (11 at $N=2$, 26 at $N=10$, 94 at $N=60$)
+  from 741, against $N$ from 64 to 1024 in the synthetic grid, and the position
+  task needs the exact set of distractors.
+\end{itemize}
+The boundary at $d=128$ therefore reflects how this world was built. We did not
+run ablations without contents or with centred metadata.
+
+\paragraph{Compute.} CPU only, one torch thread per process, at most three
+processes: about 1 hour 15 minutes of wall time for the first-step dumps,
+ablations, named world, data scaling and traces, plus the set-decoder and
+OMP-without-$N$ runs, and about 1 hour 10 minutes (about 3 CPU-hours) for the
+round-3 controls.
+
+\subsection{The original agent}
+
+In the original agent of \citet{gupta2026pooling} the goal enters only a
+hand-written planner scorer. Over 10 training seeds its goal term is exactly 0
+for every first-step candidate in all 140 (seed, environment, task) cases, the
+first choice is the same for all seven tasks within a seed, and ties decide 91
+of 140 first steps, so outcomes follow goal-blind first choices
+(Prop.~\ref{prop:blind}). We did not measure the per-state task frequencies,
+so Prop.~\ref{prop:blind} gives a mechanism here without an effect size.
 
 \paragraph{Agent.} Objects are files and directories. Each file vector
 concatenates a SHA-256 digest of its content and one of its metadata (type,
@@ -465,8 +702,9 @@ effect model assigns to any \texttt{.log} file is 0.0000 (four decimals) in
 10/10 seeds, although two such files are in the MOVE shortlist in 10/10 seeds.
 Standard Log and Archive succeed in exactly the 7 seeds whose goal-blind first
 choice is \texttt{RUN scripts/sum.py}, and dense Config succeeds in exactly the
-8 seeds whose first choice is \texttt{MOVE config/settings.yaml}; we did not
-trace the single dense Archive and dense Refactor successes. Enlarging the
+8 seeds whose first choice is \texttt{MOVE config/settings.yaml}, and the
+single dense Refactor success is the seed whose first choice is
+\texttt{src/main.py}; we did not trace the single dense Archive success. Enlarging the
 shortlist from 10 to all objects leaves every trace unchanged (120/120).
 
 \paragraph{Encoder.} Because each digest has 32 bytes and is tiled, the object
@@ -481,14 +719,18 @@ initialisation.
 embedding by SHA-256-seeded Gaussian embeddings with $d$ independent
 coordinates, in an in-memory world with $N$ same-category files, one of them
 the target, whose sorted slot is uniform over $1,\dots,N$. Names are not
-embedded and the target is fixed, so the slot carries no information in $z$
-and the slot head is at chance at every $d$ (pooled top-1 0.089 at $d=32$,
-0.088 at $d=256$). A pointer head that scores each present object against a
-query reaches 0.94 to 0.99 for $d=32$ to 256. An ablation shows why: with a
-goal-only query it reaches 1.00, with a pooled-only query 0.28, and a
-zero-parameter template $\langle e_i,e_{\text{target}}\rangle$ reaches 1.00 at
-every $d$ and $N$. That world tests output parameterisation and goal access;
-it says nothing about the capacity of $z$.
+embedded, and names set the order, so the slot is not a function of $z$ and
+the slot head is at chance at every $d$ (pooled top-1 0.089 at $d=32$, 0.088
+at $d=256$). The target's name, content and metadata are the same in every
+episode, so its embedding is one constant vector, and its metadata is unique.
+A pointer head that scores each present object against a query reaches 0.94
+to 0.99 for $d=32$ to 256. Its query input was a constant task code, so a
+pointer with a constant query reaches 1.00, a pointer with a query from $z$
+alone 0.28, and a zero-parameter template $\langle e_i,e_{\text{target}}\rangle$
+1.00 at every $d$ and $N$. The constant query is a template of the one
+fixed target, not a goal. This world therefore tests only the output
+parameterisation; it says nothing about goal access or about the capacity of
+$z$.
 
 \paragraph{Planner level, first controlled world.} With 10 seeds and 10 draws
 per $N$, identity success of the full planner, pooled over $N$, is 0.18 to
@@ -503,96 +745,6 @@ to 82\% (per-object scorer) of failed episodes end in a loop of at least three
 identical no-op steps, and 68\% of all planner steps have a tie at the best
 score.
 
-\paragraph{Named world.} Each file vector is
-$(g(\text{content})+g(\text{meta})+g(\text{path}))/\sqrt3$ with $g$ a
-SHA-256-seeded Gaussian map. The target's name is drawn per episode from a
-pool of 40 names disjoint from a pool of 600 distractor names, and its content
-is random with the distractors' length distribution, so only the name marks
-the target. Evaluation: $d\in\{32,64,128,256,512\}$, $N$ on the grid
-$\{2,4,6,8,10,12,15,20,25,30,40,50,60\}$, 40 worlds per $N$ and seed; the same
-evaluation worlds are used for every readout.
-
-\emph{Readouts.} (i) Slot heads trained on mean-pooled snapshots with
-$N\sim U\{2,\dots,60\}$: the original argument network and recipe (600
-episodes, 700 full-batch epochs), the same network with 20\,000 episodes and
-6000 minibatch steps of 256, and with 100\,000 episodes and 15\,000 steps
-($d\in\{64,128,256\}$, 3 seeds); goal-conditioned variants also receive the
-target's path vector. (ii) OMP knows the dictionary of name, metadata and
-directory vectors and $N$, selects $2N+7$ atoms, takes the best target-pool
-name as the target and the best $N-1$ distractor names as the others, and
-outputs the target's rank. (iii) OMP without $N$ uses the pooled vector at its
-own scale, stops when the best normalised atom--residual correlation drops
-below $0.75\sqrt{2\ln M/d}$ (capped at $\min(127,d-1)$ atoms), and counts as
-present every selected distractor atom whose coefficient exceeds half that of
-the target atom; the constant 0.75 was chosen from $\{0.75,1,1.25\}$ on 135
-worlds from a separate random stream. (iv) The set decoder is an MLP
-$d\to512\to512\to640$ trained with binary cross-entropy on the indicator of
-the names present, on the same training pools and budgets as the slot heads
-(600, 20\,000 and 100\,000 episodes); the rank step takes the best target-pool
-logit as the target and the top $N-1$ distractor logits (``$N$ given'') or
-every distractor with probability above 0.5 (``$N$ inferred'') as the others.
-Recomputed OMP matches the logged OMP on 520 of 520 episodes ($d=32$, seed 0).
-
-\emph{Metric.} $\kappa(N)=(\mathrm{acc}-1/N)/(1-1/N)$, where $1/N$ is uniform
-choice among the $N$ same-category files. The $\kappa=0.5$ point is a
-log-linear interpolation of the seed-mean curve; if $\kappa(2)<0.5$ we report
-``$<2$'' and do not extrapolate. Slopes are fitted per seed on $\log_2 d$ and
-bootstrapped over seeds. Table~\ref{tab:named} gives every readout and
-Fig.~\ref{fig:named-N} the per-$N$ curves. On raw pooled top-1 the slopes are
-$+0.128$ (OMP), $+0.078$ (set decoder, 20k), $+0.011$ (slot head, 20k) and
-$+0.018$ (goal-conditioned slot head, 20k) per doubling.
-
-\begin{table}[h]
-\centering\small
-\caption{Named world: pooled $\kappa$ / $N$ at $\kappa=0.5$, mean over seeds
-(3 seeds for OMP and the set decoder, 5 for the 600 and 20k slot heads, 3 for
-the 100k slot heads). $^\dagger$One seed. Full CIs in the released tables.}
-\label{tab:named}
-\setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
-\toprule
-readout & $d=32$ & $d=64$ & $d=128$ & $d=256$ & $d=512$\\
-\midrule
-OMP, knows $N$ & $-$0.016 / $<2$ & 0.019 / $<2$ & 0.155 / 4.8 & 0.369 / 10.0 & 0.597 / 19.8\\
-OMP, no $N$ & $-$0.069 / $<2$ & $-$0.056 / $<2$ & 0.062 / 2.8 & 0.271 / 8.2 & 0.495 / 14.8\\
-set decoder + rank, 20k & $-$0.002 / $<2$ & 0.053 / $<2$ & 0.125 / 3.1 & 0.254 / 6.3 & 0.401 / 9.2\\
-set decoder + rank, 100k & 0.025 / $<2$ & 0.073 / 2.2 & 0.163 / 3.7 & 0.310 / 7.5 & 0.468$^\dagger$ / 13.2\\
-set decoder, $N$ inferred, 20k & 0.008 / $<2$ & 0.005 / $<2$ & 0.066 / 2.3 & 0.205 / 5.5 & 0.300 / 7.0\\
-set decoder + rank, 600 & 0.013 / $<2$ & 0.015 / $<2$ & 0.015 / $<2$ & 0.024 / $<2$ & 0.021 / $<2$\\
-slot head, 600 & $-$0.007 / $<2$ & $-$0.003 / $<2$ & 0.011 / $<2$ & 0.024 / $<2$ & 0.031 / $<2$\\
-slot head, 20k & 0.012 / $<2$ & 0.006 / $<2$ & 0.031 / $<2$ & 0.053 / $<2$ & 0.052 / $<2$\\
-goal-cond.\ slot head, 20k & $-$0.005 / $<2$ & 0.021 / $<2$ & 0.042 / $<2$ & 0.056 / $<2$ & 0.088 / $<2$\\
-slot head, 100k & -- & 0.021 / $<2$ & 0.032 / $<2$ & 0.087 / $<2$ & --\\
-goal-cond.\ slot head, 100k & -- & 0.023 / $<2$ & 0.044 / $<2$ & 0.098 / $<2$ & --\\
-\midrule
-slope of pooled $\kappa$ per doubling & \multicolumn{5}{l}{OMP $+0.158$; OMP, no $N$ $+0.146$; set decoder 20k $+0.101$; slot heads $+0.010$ to $+0.038$}\\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_named_kappa_vs_N.pdf}
-\caption{Named world: $\kappa(N)$ for each $d$, mean over seeds with
-seed-bootstrap bands; dotted line: chance. Legend labels: ``dict'' = the
-decoder knows the name dictionary; \texttt{slot\_big} and
-\texttt{slotg\_big} are the 20k-episode slot head and its goal-conditioned
-variant.}
-\label{fig:named-N}
-\end{figure}
-
-\paragraph{What the slot heads learn.} The 20k-episode slot head fits its
-training sets increasingly well with $d$ (training top-1 0.29, 0.44, 0.61,
-0.92 for $d=32$ to 256, and 1.00 at $d=512$) while its held-out $\kappa$ stays
-at or below 0.053, so it memorises training sets. Pointer heads also improve
-with $d$, but pooled-only, goal-only and pooled-plus-goal queries agree within
-a few points at every $d$, so they behave as learned templates on each object
-and do not decode $z$.
-
-\paragraph{Compute.} CPU only, one torch thread per process, at most three
-processes: about 1 hour 15 minutes of wall time for the first-step dumps,
-ablations, named world, data scaling and traces, plus the set-decoder and
-OMP-without-$N$ runs.
 
 \section{\texorpdfstring{Comparison with \citet{gupta2026pooling}}{Comparison with Gupta (2026)}}\label{app:correction}
 
@@ -668,21 +820,21 @@ $I(e_i;z)\approx d/(2(N-1))$ & An upper bound; the exact value is $\frac d2\log\
 Ceiling $N^\star$ from $d/(2(N-1))=\ln N$; printed $\approx12$, 22--23, 40--41 & The equation's roots are 13.4, 21.8, 36.6 at $d=64,128,256$. Measured recovery thresholds vary by a factor of about 10 across decoders and depend on $M$ (Table~\ref{tab:full}).\\
 Permutation invariance prevents naming an index & Holds for input slots. A position in a canonical order that is a function of the object vectors can be named (Sec.~\ref{sec:setting}); in the agent the order is by path name, which its encoder does not embed.\\
 ``Grounding debt'' theorem & Equates information about a continuous vector with information about a discrete index. Prop.~\ref{prop:blind} and Thm.~\ref{thm:fano} give the corresponding statements for a discrete target.\\
-Ceiling independent of capacity, depth and training & Data processing bounds a network by the Bayes accuracy of $z$ (Prop.~\ref{prop:dpi}), which is 1 noiselessly in exact arithmetic. In the synthetic runs six times more training raises the MLP's $N^\star$ from 6.8 to 11.5 at $d=64$ (one seed).\\
+Ceiling independent of capacity, depth and training & A network is bounded by the Bayes accuracy of $z$ (Remark~\ref{prop:dpi}), which is 1 almost surely in exact arithmetic without noise. In the named world, learned readouts of the same $z$ range from $\kappa\approx0.06$ to 0.36 at $d=512$ depending on the output format (Table~\ref{tab:main}). In the synthetic runs six times more training raises the MLP's $N^\star$ from 6.8 to 11.5 at $d=64$ (one seed).\\
 Filesystem agent: success on Log and Archive (standard), failure in the dense environment & Reproduces in 7/10 seeds (Table~\ref{tab:baseline}); outcomes are set by goal-blind first choices and ties, and the goal term is 0 at the first step in 140/140 cases.\\
-$d$-sweep of success rates & We found no code or logs for this sweep in the released repository; the released encoder has at most 64 informative coordinates, so rerunning the sweep with it would not test $d$.\\
-Collapse point grows with $d$ as the formula predicts & In the named world, OMP's $\kappa=0.5$ point is 4.8, 10.0 and 19.8 at $d=128$, 256 and 512, below the formula's 21.8, 36.6 and 62.8 at every $d$, and grows faster ($\times4.1$ from 128 to 512 against $\times2.9$). At $d\le64$ it is below the grid. Slot heads stay below the grid at every $d$.\\
+$d$-sweep of success rates & No code or logs for this sweep are in the public repository; the public encoder has at most 64 informative coordinates, so rerunning the sweep with it would not test $d$.\\
+Collapse point grows with $d$ as the formula predicts & In the named world, OMP's $\kappa=0.5$ point (5 seeds) is 4.8, 9.8 and 20.0 at $d=128$, 256 and 512, below the formula's 21.8, 36.6 and 62.8 at every $d$, and grows faster ($\times4.2$ from 128 to 512 against $\times2.9$). At $d\le64$ it is below the grid. Slot heads stay below the grid at every $d$.\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-We attribute OMP's level, below the formula, to the file contents: they enter $z$ as unknown
-vectors with the same energy as the name vectors and act as per-object
-noise for a decoder that knows only names and metadata.
+OMP's level, below the formula, is consistent with the file contents acting as
+noise added after pooling for a decoder that knows only names and metadata
+(Appendix~\ref{app:fs}, ``Why this world is harder'').
 
 \section{Reproducibility}\label{app:repro}
 
-Every number in this paper is read from stored result files; a claim-to-file
-map accompanies the source. The figures are regenerated by
-\texttt{paper/figures/gen\_figures.py} from those files. Code and logs will be
-released with the camera-ready version.
+Every number in this paper is read from stored result files. The named-world
+tables are written by a script from those files, and the figures are
+regenerated by another. Code, logs and a map from each claim to its source
+file will be released with the camera-ready version.

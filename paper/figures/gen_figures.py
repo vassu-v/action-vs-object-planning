@@ -7,9 +7,12 @@ Inputs (read only):
   experiments/synthetic/results/mlp_gauss.csv    (MLP(z) -> set, seed 0, 2000 steps)
   experiments/synthetic/results/mlp_long.csv     (MLP(z) -> set, seed 0, 12000 steps)
   experiments/synthetic/results/noise_nstar.csv  (absolute post-pooling noise)
-  experiments/fs/round2/n50.csv                  (named filesystem world: pooled kappa per method x d,
-                                                  seed-bootstrap CIs; written by experiments/fs/round2/analyze.py)
+  experiments/fs/round3/summary.json             (named filesystem world: pooled kappa per method x d,
+                                                  95% t-intervals over training seeds; written by
+                                                  experiments/fs/round3/analyze.py)
+Outputs: fig_main (named world, two panels), fig_synthetic (synthetic codebooks), fig_noise.
 """
+import json
 import os, re
 import numpy as np
 import pandas as pd
@@ -20,7 +23,7 @@ from matplotlib.ticker import FixedLocator, NullLocator, FixedFormatter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SYN = os.path.join(ROOT, "experiments", "synthetic", "results")
-FS2 = os.path.join(ROOT, "experiments", "fs", "round2")
+FS3 = os.path.join(ROOT, "experiments", "fs", "round3")
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 plt.rcParams.update({
@@ -96,67 +99,97 @@ def panel_synthetic(ax):
     ax.plot([64 * 1.12], [v12], color=C["mlp"], marker="D", mfc="white", ls="none", label=r"MLP$(z)$, 12k steps")
     dd = np.array([16, 32, 64, 128, 256])
     ax.plot(dd, [old_formula(d) for d in dd], color=C["old"], ls="--", lw=1.0,
-            label=r"earlier $N^\star$")
+            label=r"formula of Gupta (2026)")
     log2_axis(ax, [16, 32, 64, 128, 256], [2, 4, 8, 16, 32, 64, 128, 256])
     ax.set_xlim(13, 300); ax.set_ylim(1.8, 300)
     ax.set_xlabel(r"embedding dimension $d$")
     ax.set_ylabel(r"$N^\star$ (50% exact set recovery)")
-    ax.set_title(r"(b) synthetic codebook, $M=256$", loc="left")
     return {"mlp_2k": dict(zip(ds, vals)), "mlp_12k_d64": v12}
 
 
-def panel_named(ax):
-    """Pooled chance-normalised accuracy kappa = (top-1 - 1/N)/(1 - 1/N), mean over the 13-point N grid."""
-    # method labels contain unquoted commas, so split each row from the right
-    lines = open(os.path.join(FS2, "n50.csv")).read().strip().splitlines()
-    cols = lines[0].split(",")
-    recs = [l.rsplit(",", len(cols) - 1) for l in lines[1:]]
-    t = pd.DataFrame(recs, columns=cols)
-    for c in cols[1:]:
-        t[c] = pd.to_numeric(t[c])
-    spec = [("OMP (dict + N)", "OMP, knows $N$", "s", C["omp"], "-"),
-            ("OMP (dict, no N)", "OMP, no $N$", "s", C["omp"], ":"),
-            ("set dec. 20k + rank (N given)", "set decoder + rank, 20k", "o", C["nnls"], "-"),
-            ("set dec. 100k + rank (N given)", "set decoder + rank, 100k", "o", C["nnls"], ":"),
-            ("slot head 20k (slot_big)", "slot head, 20k", "v", C["slot"], "-"),
-            ("goal-cond. slot head 20k (slotg_big)", "goal-cond. slot head, 20k", ">", C["slotg"], "-"),
-            ("slot head 100k (slot_big5x)", "slot head, 100k", "v", C["slot"], ":"),
-            ("slot head 600 (slot_orig)", "slot head, 600", "v", "#999999", "-")]
-    for m, lab, mk, col, ls in spec:
-        r = t[t.method == m].sort_values("d")
-        if m == "set dec. 100k + rank (N given)":
-            r = r[r.n_seeds >= 3]   # d = 512 has one seed only
-        mfc = "white" if ls == ":" else col
-        ax.errorbar(r.d, r.pooled_kappa, yerr=[r.pooled_kappa - r.pk_lo, r.pk_hi - r.pooled_kappa],
-                    color=col, marker=mk, mfc=mfc, ls=ls, label=lab, capsize=1.5, elinewidth=0.7)
+def load_named():
+    S = json.load(open(os.path.join(FS3, "summary.json")))
+    return {(r["method"], r["d"]): r for r in S["rows"]}
+
+
+def kappa_axis(ax, xt, xlim, ylim):
     ax.axhline(0, color="black", lw=0.7, ls="--")
-    ax.text(560, -0.012, r"chance ($\kappa=0$)", fontsize=6.5, va="top", ha="right")
     ax.set_xscale("log", base=2)
-    xt = [32, 64, 128, 256, 512]
     ax.xaxis.set_major_locator(FixedLocator(xt)); ax.xaxis.set_major_formatter(FixedFormatter([str(x) for x in xt]))
     ax.xaxis.set_minor_locator(NullLocator())
     ax.grid(True, which="major", alpha=0.15, linewidth=0.5)
-    ax.set_xlim(26, 620); ax.set_ylim(-0.09, 0.66)
+    ax.set_xlim(*xlim); ax.set_ylim(*ylim)
     ax.set_xlabel(r"embedding dimension $d$")
+
+
+def plot_rows(ax, R, spec, ds, dx=1.0):
+    for i, (key, lab, mk, col, ls, mfc) in enumerate(spec):
+        pts = [R[(key, d)] for d in ds if (key, d) in R and R[(key, d)]["n"] >= 3]
+        x = np.array([p["d"] for p in pts], float) * dx ** (i - len(spec) / 2)
+        y = np.array([p["pk"] for p in pts])
+        lo = np.array([p["lo"] for p in pts]); hi = np.array([p["hi"] for p in pts])
+        ax.errorbar(x, y, yerr=[y - lo, hi - y], color=col, marker=mk, mfc=col if mfc else "white",
+                    ls=ls, label=lab, capsize=1.5, elinewidth=0.7)
+
+
+def panel_readouts(ax, R):
+    """Readouts of the same pooled z, d = 32..512 (seed counts in the paper's caption)."""
+    spec = [("OMP (dict + N)", "OMP, knows $N$", "s", C["omp"], "-", True),
+            ("OMP (dict, no N)", "OMP, infers $N$", "s", C["omp"], ":", False),
+            ("set dec. h512 20k + fixed rank, N given [r2]", "set decoder + fixed rank", "o", C["nnls"], "-", True),
+            ("set dec. h512 20k + fixed rank, N inferred [r2]", "same, $N$ inferred", "o", C["nnls"], ":", False),
+            ("slot head h256 20k, mask N+2 [r1]", "slot head", "v", C["slot"], "-", True),
+            ("goal-cond. slot head h256 20k, mask N+2 [r1]", "goal-cond. slot head", ">", C["slotg"], "-", True),
+            ("pointer, pooled-only query (ptr_p)", "pointer, query from $z$", "D", C["mlp"], "--", False)]
+    plot_rows(ax, R, spec, [32, 64, 128, 256, 512], dx=1.015)
+    kappa_axis(ax, [32, 64, 128, 256, 512], (26, 620), (-0.09, 0.92))
     ax.set_ylabel(r"pooled $\kappa$ (0 = chance, 1 = perfect)")
-    ax.set_title("(a) filesystem world, same pooled $z$", loc="left")
-    ax.legend(loc="upper left", fontsize=6.0, handlelength=1.8, labelspacing=0.25)
-    return t
+    ax.set_title("(a) readouts of the same pooled $z$", loc="left")
+    ax.legend(loc="upper left", fontsize=5.8, handlelength=1.8, labelspacing=0.22)
+
+
+def panel_controls(ax, R):
+    """Output-format controls, d = 128..512, 20k episodes, 5 seeds each."""
+    spec = [("set dec. h512 b20k + fixed rank, N given", "set dec. + fixed rank", "o", C["nnls"], "-", True),
+            ("learned rank trained on true set, input = decoded set b20k, mask mN",
+             "set dec. + rank head\n(trained on true sets)", "o", C["omp"], "-", False),
+            ("set dec. h512 + learned rank, two-stage b20k, mask mN", "set dec. + rank head\n(two-stage)", "o",
+             C["mf"], "-", False),
+            ("set dec. + learned rank, end-to-end (CE+BCE) b20k, mask mN", "set dec. + rank head\n(end to end)", "o",
+             C["slotg"], ":", False),
+            ("slot head h512 b20k, mask mN", "slot head, width 512", "v", C["slot"], "-", True),
+            ("slot head h512 + aux set loss b20k, mask mN", "slot head + set loss", "v", C["slot"], ":", False),
+            ("learned rank trained on true set, input = true set b20k, mask mN", "rank head on the\ntrue set (no $z$)",
+             "x", C["old"], "--", True)]
+    plot_rows(ax, R, spec, [128, 256, 512], dx=1.02)
+    kappa_axis(ax, [128, 256, 512], (110, 600), (-0.03, 0.40))
+    ax.set_title("(b) learning the position step", loc="left")
+    ax.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=5.8, handlelength=1.8, labelspacing=0.5)
 
 
 def fig_main():
-    fig, axes = plt.subplots(1, 2, figsize=(5.6, 2.55))
-    panel_named(axes[0])
-    info = panel_synthetic(axes[1])
-    h, l = axes[1].get_legend_handles_labels()
+    R = load_named()
+    fig, axes = plt.subplots(1, 2, figsize=(6.0, 2.35), gridspec_kw=dict(width_ratios=[1.15, 1]))
+    panel_readouts(axes[0], R)
+    panel_controls(axes[1], R)
+    fig.tight_layout(w_pad=1.0)
+    fig.savefig(os.path.join(OUT, "fig_main.pdf"))
+    fig.savefig(os.path.join(OUT, "fig_main.png"), dpi=300)
+    plt.close(fig)
+
+
+def fig_synthetic():
+    fig, ax = plt.subplots(figsize=(3.4, 2.5))
+    info = panel_synthetic(ax)
+    ax.set_title(r"synthetic Gaussian codebook, $M=256$", loc="left")
+    h, l = ax.get_legend_handles_labels()
     order = ["matched filter", "OMP", r"NNLS + $\Sigma w{=}1$", r"MLP$(z)$, 2k steps", r"MLP$(z)$, 12k steps",
-             r"earlier $N^\star$"]
+             r"formula of Gupta (2026)"]
     hl = dict(zip(l, h))
-    axes[1].legend([hl[k] for k in order], order, loc="upper left", fontsize=6.0, handlelength=1.8,
-                   labelspacing=0.25)
-    fig.tight_layout(w_pad=1.2)
-    fig.savefig(os.path.join(OUT, "fig_thresholds.pdf"))
-    fig.savefig(os.path.join(OUT, "fig_thresholds.png"), dpi=300)
+    ax.legend([hl[k] for k in order], order, loc="upper left", fontsize=6.0, handlelength=1.8, labelspacing=0.25)
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "fig_synthetic.pdf"))
+    fig.savefig(os.path.join(OUT, "fig_synthetic.png"), dpi=300)
     plt.close(fig)
     return info
 
@@ -192,7 +225,8 @@ def fig_noise():
 
 
 if __name__ == "__main__":
-    info = fig_main()
+    fig_main()
+    info = fig_synthetic()
     fig_noise()
     print("MLP 2k-step N* (M=256):", {k: round(v, 2) for k, v in info["mlp_2k"].items()})
     print("MLP 12k-step N* (d=64, M=256):", round(info["mlp_12k_d64"], 2))

@@ -1,133 +1,148 @@
-# Claims → evidence (round 3 draft)
+# Claims → evidence (round 4 draft)
 
-Every number in `main.tex` (abstract, main text, figure captions) and in the main appendix
+Every number in `main.tex` (abstract, main text, captions, Table 1) and in the main appendix
 tables, with the file it comes from. Paths are relative to the repository root.
 
 Abbreviations:
-`R2` = `experiments/fs/round2/RESULTS.md`, `T2` = `experiments/fs/round2/tables.md`,
-`n50` = `experiments/fs/round2/n50.csv`, `sl` = `experiments/fs/round2/slopes.csv`,
-`S` = `experiments/synthetic/RESULTS.md`, `F` = `experiments/fs/RESULTS.md`,
-`D` = `theory/derivations.md`.
-Figures: `paper/figures/gen_figures.py` regenerates `fig_thresholds` (panel a from `n50`,
-panel b from `experiments/synthetic/results/{nstar,mlp_gauss,mlp_long}.csv`) and `fig_noise`
-(from `experiments/synthetic/results/noise_nstar.csv`). `fig_named_kappa_vs_N` is a copy of
-`experiments/fs/round2/plots/named_kappa_vs_N.pdf`, written by `experiments/fs/round2/analyze.py`.
+`R3` = `experiments/fs/round3/RESULTS.md`, `SJ` = `experiments/fs/round3/summary.json`
+(rows and slopes, 95% t-intervals over training seeds, written by `experiments/fs/round3/analyze.py`),
+`X` = `paper/figures/extra_rows.json` (written by `paper/figures/extra_rows.py`: 600-episode rows and
+OMP κ = 0.5 points, same method as `analyze.py`), `COH` = `experiments/fs/round3/coherence.txt`,
+`R2` = `experiments/fs/round2/RESULTS.md`, `S` = `experiments/synthetic/RESULTS.md`,
+`F` = `experiments/fs/RESULTS.md`, `D` = `theory/derivations.md`.
 
-## Abstract and introduction
+Generated, not typed: Table 1 (`paper/tab_main.tex`), Table 4 (`paper/tab_named.tex`) and Table 5
+(`paper/tab_perN.tex`) are written by `paper/figures/gen_tables.py` from SJ and X. Figures:
+`paper/figures/gen_figures.py` writes `fig_main` (both panels from SJ), `fig_synthetic` (from
+`experiments/synthetic/results/{nstar,mlp_gauss,mlp_long}.csv`) and `fig_noise`
+(`experiments/synthetic/results/noise_nstar.csv`). Rebuild order:
+`python paper/figures/extra_rows.py && python paper/figures/gen_tables.py && python paper/figures/gen_figures.py`.
+
+Run labels used in the appendix: [r1] = round-1 logs (`experiments/fs/logs/r3_named_*.jsonl`),
+[r2] = `experiments/fs/round2/logs/setdec_s*.jsonl`, [r3] = `experiments/fs/round3/logs/ctl*.jsonl`.
+
+## Criterion for "above chance"
+
+One criterion everywhere: the 95% t-interval of pooled κ over training seeds excludes 0
+(SJ `lo` > 0). Applied to the statements:
+
+| Statement | Check |
+|---|---|
+| OMP "clearly above chance from d = 128" | SJ OMP (dict + N) lo 0.150 / 0.352 / 0.588 at d = 128 / 256 / 512 |
+| OMP "at most on the boundary of chance" at d = 64 | SJ OMP d = 64: 0.017 [0.0001, 0.033] (lower bound rounds to 0.000) |
+| "every readout of z has κ ≤ 0.073" below d = 128 | SJ rows d = 32, 64 (max: set dec. 100k [r2] d = 64, 0.073); X 600-episode rows ≤ 0.015. Pointers are excluded: they read objects, not z |
+| "A few intervals exclude 0 (the set decoders at d = 64)" | SJ: set dec. 20k [r2] d = 64 [0.010, 0.097]; 100k [r2] d = 64 [0.030, 0.117]; 100k [r2] d = 32 [0.009, 0.041]; goal-cond. slot 20k d = 64 [0.010, 0.032] (all four listed in App. C) |
+| 600-episode slot head above chance at d = 256, 512 (App. C) | X: 0.024 [0.003, 0.044], 0.031 [0.012, 0.050] |
+
+## Abstract
 
 | Claim | Source |
 |---|---|
-| κ = (acc − 1/N)/(1 − 1/N); pooled over N = 2…60 (13-point grid) | R2 "Metric" (l.37–43); R2 l.29 (grid) |
-| OMP slope +0.158 per doubling; set decoder 20k +0.101 | sl rows `OMP (dict + N),kappa,all d` (0.1576) and `set dec. 20k + rank (N given),kappa,all d` (0.1007); R2 l.67, l.69 |
-| κ 0.60 (OMP) and 0.40 (set decoder) at d = 512 | n50 rows (0.5972, 0.4006); R2 l.49 |
-| Slot heads +0.01 to +0.04 per doubling | sl: slot_orig 0.0101, slot_big 0.0127, slotg_big 0.0220, slot_big5x 0.0330, slotg_big5x 0.0376 |
-| Slot heads κ ≤ 0.10 | n50: largest slot-head value 0.0978 (goal-cond. 100k, d = 256) |
-| Every readout near chance for d ≤ 64 | n50 rows d = 32, 64 (largest: set dec. 100k 0.073 at d = 64; OMP 0.019); R2 finding 3 (l.94–97) |
-| Formula of Gupta (2026), d/(2(N−1)) = ln N; roots 8.5/13.4/21.8/36.6/62.8 | `gen_figures.py` prints the roots; D §0 table |
-| Goal-blind cap, support recovery, √d under absolute noise | theorems.tex `prop:blind`, `prop:ident`, `thm:fano`; D §3, §5, §6 |
-| Gupta (2026) bibliographic data | Research Square article page rs-10086987, opened 2026-12-22 (title, author, v1, DOI) |
+| 0.60 (OMP) and 0.36 (set decoder + fixed rank) at d = 512, five training seeds | SJ `OMP (dict + N)` d=512 0.603 (n=5); `set dec. h512 b20k + fixed rank, N given` d=512 0.364 (n=5) |
+| Slot heads ≤ 0.09 | SJ, all 20k slot-head rows at d ≤ 512: max 0.088 (`goal-cond. slot head h256 20k`, d = 512) |
+| Width and set supervision do not explain it | R3 §A, §C; SJ (see Sec. 3.3 rows below) |
+| Learned rank step keeps under half | SJ two-stage / fixed: 0.060/0.140 = 0.43, 0.132/0.260 = 0.51, 0.169/0.364 = 0.46 |
+| Rank head given the true set is weak | SJ `learned rank trained on true set, input = true set` 0.356 / 0.340 / 0.340 |
 
-## Sections 2–3 (setting, scope, known limits)
+## Section 1 (introduction)
 
 | Claim | Source |
 |---|---|
-| Prop. 1, Prop. 2, Thm. 3 statements and proofs | theorems.tex; D §3, §5, §6; appendix A |
-| Thm. 3 needs S uniform on N-subsets, independent of (C, η) | D §6 (Lemma uses H(S) = log C(M,N) and the without-replacement trace) |
-| NNLS N* ≈ d/(2 log(M/d)); no ceiling for d ≥ M; OMP d ≳ KN log M | D §8 (cited results; Fact in appendix A) |
-| Matched filter d ≥ 8N log(M/δ) per fixed S; d ≳ N² log M for all S | D §7 Thm 7.1, Prop. 7.2 |
-| Garg et al.: Ω̃(N² log(M/N)) necessary for per-feature linear readout | `related/related_work.md` §0 item 1 and §2; reviews/round2_full.md m2 |
-| ML union bound agrees with Fano up to constants and log(NM) vs log(M/N) | D §6 Prop. 6.4; appendix paragraph after `prop:ml` |
-| Agent adds no noise to z | D §6.4; theorems.tex `rem:noise-model` |
+| Wang et al. 2026: dimension 2k suffices in exact arithmetic; limits from learnability | `related/related_work.md` l.87–90 (arXiv 2601.20844 v2 HTML) |
+| Five seeds per readout, three for two reference readouts | SJ n: OMP no N and [r2] set decoders n = 3, all others used in the main text n = 5 |
+| Gupta (2026) proposed a readout-independent ceiling | Research Square rs-10086987 (bib entry `gupta2026pooling`); App. D |
 
-## Section 4.1 (learnability gap, named world)
+## Section 2 (setting and known limits)
 
 | Claim | Source |
 |---|---|
-| World design: names embedded, (g(content)+g(meta)+g(path))/√3, 40 target names, 600 distractors, N ~ U{2..60}, d 32–512 | F:331–347; R2 l.11–20 |
-| Pooled chance top-1 0.114 | T2 l.67–75 (pooled chance column) |
-| Set decoder d → 512 → 512 → 640, BCE, rank step, same budgets and pools as slot heads | R2 l.11–22; `experiments/fs/round2/setdec.py` docstring |
-| OMP without N: stopping rule 0.75·sqrt(2 ln M/d), constant tuned on 135 separate worlds | R2 l.24–28 |
-| OMP κ −0.016 [−0.030, 0.010] (d=32), 0.019 (d=64), 0.155/0.369/0.597 (d=128/256/512) | R2 l.49; n50 |
-| OMP slope +0.158 [0.154, 0.160] | sl `OMP (dict + N),kappa,all d` |
-| OMP κ=0.5 point 4.8 / 10.0 / 19.8 | n50 (4.7764, 10.0000, 19.7607); R2 l.49 |
-| OMP without N loses 0.09–0.10 at d ≥ 128; slope +0.146 | n50 (0.062/0.271/0.495 vs 0.155/0.369/0.597); sl 0.1455; R2 l.98–101 |
-| Set decoder 20k 0.125/0.254/0.401, slope +0.101 [0.099, 0.104]; 81/69/67% of OMP | n50; sl; R2 l.104–106 |
-| Set decoder 100k 0.163/0.310 (d=128/256) | n50; R2 l.107–108 |
-| Set decoder with N inferred 0.205/0.300 (d=256/512) | n50; T2 l.33–34 |
-| Slot head 20k 0.031/0.053/0.052; goal-cond. 20k 0.042/0.056/0.088; 100k 0.087 and 0.098 (d=256) | n50; R2 l.55–59 |
-| Slot heads slightly above chance at d ≥ 128 (CIs exclude 0) | n50 pk_lo > 0 for every slot head at d ≥ 128 (smallest: slot_orig d=128, 0.0014) |
-| Raw top-1 1.4–1.7× pooled chance at d ≥ 256 | T2 l.114 (1.37×), l.120 (1.66×), l.123 (1.60×), l.126 (1.68×) |
-| κ(2) < 0.5 at every d and budget for slot heads, so "<2" | T2 slot-head rows, N=2 column (max 0.35); R2 finding 1 (l.84–87) |
-| 600 episodes: every learned readout κ ≤ 0.031 | n50: max set dec. 600 0.024, slot_orig 0.031 (d=512) |
-| Residual gap: κ(10) at d=512 0.44 (20k) and 0.69 (100k, one seed) vs 1.00 | T2 l.24, l.29, l.9 |
-| Set decoder width 512 exceeds the slot head's | R2 l.132–133 |
+| Prop. 1, Prop. 2 (now App. A), Thm. 3 (now App. A) statements and proofs | theorems.tex; D §3, §5, §6; appendix A |
+| NNLS N* ≈ d/(2 log(M/d)); OMP d ≳ KN log M; matched filter 8N log(M/δ) per fixed S, N² log M for all S | D §7, §8; appendix A (Fact, Thm. `thm:mf`, Prop. `prop:mf-unif`) |
+| √d only with absolute post-pooling noise, N ≫ σ²/σn²; agent adds no noise | D §6; Remark `rem:regimes`, `rem:noise-model` |
+| Remark `prop:dpi`: readouts using only z and world constants lower-bound the Bayes accuracy | definition of Bayes accuracy |
 
-## Section 4.2 (synthetic)
+## Section 3 (filesystem world)
 
 | Claim | Source |
 |---|---|
-| Codebooks Gaussian/Rademacher/hash; d ≤ 256; M ≤ 1024 | S:41–48 |
-| d = 128, M = 256: matched filter 7.5, OMP 22.0, NNLS + Σw=1 72.8 | S:100, S:103, S:106 |
-| M = 64 → 1024 lowers N* by ×1.25–3.4 (uncensored); ≥ 4.2 for NNLS at d = 64 (56+ vs 13.3) | S:272; Table `tab:full` (S:97–107) |
-| c = 1.11 (1.06–1.40, 11 cells) | S:132–135; `experiments/synthetic/results/fits.csv` |
-| 1.17 × Donoho–Tanner small-δ value, d/M ≤ 1/8 | S:137–139 |
-| σ_n/σ = 0.3: 5.3, 7.6, 11.6; ×1.43, ×1.53 | S:188–190, S:200 |
-| NNLS 2.1–4.0 below Fano | S:197 |
-| MLP N* 3.8 / 6.8 / 12.8 vs NNLS 9.0 / 24.5 / 72.8 | S:233–236; `gen_figures.py` output (3.78, 6.83, 12.80) |
-| 12k steps: N* 11.5 at d = 64, seed 0 only | S:109, S:237; `results/mlp_long.csv` (11.46) |
+| World: (g(content)+g(meta)+g(path))/√3, 40 target names, 600 distractors, N ~ U{2..60}, d 32–512 | F:331–347; R2 l.11–20; R3 "Setup" |
+| Pooled chance top-1 0.114 | `experiments/fs/round2/tables.md` pooled chance column (0.1136) |
+| Learned readouts 20 000 episodes, 6000 steps of 256; pointers 3000 episodes | R3 "Setup"; R3 §E heading |
+| Position outputs restricted to the N document slots | R3 §D ("mask mN"); `experiments/fs/round3/ctl.py` docstring |
+| Two set-decoder runs differ at d = 512 by more than either interval | SJ: [r2] 0.401 [0.389, 0.413] (n=3) vs [r3] 0.364 [0.347, 0.382] (n=5); different initialisation seeds (`setdec.py` seed 1000·d+seed+31 vs `ctl.py` seed) |
+| OMP κ 0.60 at d = 512; set decoder 0.36 | SJ (above) |
+| Set decoder, N inferred: 0.20 (d=256), 0.29 (d=512); "three to five times every slot head" | SJ `set dec. h512 b20k + fixed rank, N inferred` 0.196 / 0.290; slot-head maxima at d=256 0.061, d=512 0.088 → ratios 3.2–5.2 |
+| d = 128: 0.077 vs at most 0.042 | SJ N-inferred d=128 0.077; max slot head d=128 0.042 (goal-cond. 20k [r1]) |
+| Width: slot head h512 vs h256 changes κ by ≤ 0.012 | SJ mN rows: 0.015 vs 0.023, 0.056 vs 0.061, 0.068 vs 0.056 |
+| Set decoder h256 costs ≤ 0.054; about 4–6× slot heads | SJ 0.136/0.236/0.310 vs 0.140/0.260/0.364; ratios vs max slot head (h256/h512 mN): 0.136/0.023 = 5.9, 0.236/0.061 = 3.9, 0.310/0.068 = 4.6 |
+| Aux 640-label loss changes κ by ≤ 0.012 | SJ aux256 vs slot256: −0.002, −0.012, +0.012; aux512 vs slot512: +0.001, −0.005, +0.008 |
+| Learned rank keeps 43–51% | SJ (see Abstract) |
+| End to end falls to slot-head level | SJ e2e 0.034 / 0.059 / 0.071 vs slot heads 0.015–0.068 |
+| Rank head on true set κ ≈ 0.35; ≈ 0.1 at N = 60 | SJ 0.356/0.340/0.340; cells N=60: 0.11 (d=256), 0.13 (d=512); R3 §B |
+| Slot heads fit training sets almost perfectly at width 512, d = 128 | R3 §A last bullet (training top-1 ≈ 1.00 on first 4000 episodes, held-out κ 0.015) |
+| 100k, one seed: order unchanged, slot heads ≤ 0.12 | SJ b100k rows: fixed rank 0.316/0.464, two-stage 0.191/0.286, slot h512 0.084/0.109, aux 0.098/0.123 |
+| Pointer, query from z: 0.43 / 0.68 / 0.86 | SJ `pointer, pooled-only query (ptr_p)` 0.434 / 0.675 / 0.856 |
+| Constant query does almost as well; z-query adds about 0.1 at d = 128, 256 | SJ `ptr_g` 0.331 / 0.570 / 0.837; differences 0.103, 0.105, 0.019 |
+| Constant query = learned constant (`Gl = torch.ones`), not a goal | R3 §E; reviews/round3_full.md M4 |
+| NNLS N* = 24.5 at d = 64, M = 256 | S table l.104 (NNLS + Σw=1, M=256, d=64) |
+| Name dictionary coherence matches iid Gaussian | COH (mean |cos| 0.0499 vs 0.0498 at d=256; all d in App. C) |
+| Content acts as noise at σn/σ = 1/√N; beyond 0.3 for N ≤ 11 | COH effective σn/σ (0.70, 0.50, 0.31, 0.22, 0.16, 0.13 at N = 2…60); synthetic noise grid max 0.3 (S:186–193); 1/√11 = 0.302 |
+| Names carry 7–21% of ‖z‖² | COH energy shares |
+| No content-free ablation | R3 "Cut for time" |
 
-## Section 4.3 (original agent)
+## Section 4 (related work, limitations)
 
 | Claim | Source |
 |---|---|
-| 10 training seeds | F:73–76 |
-| Goal term 0 for every first-step candidate, 140/140 | F:124–126 |
-| Same first choice across the seven tasks, 10/10 seeds | F:127–128 |
-| 91/140 first steps decided by ties | F:135–139 |
-
-## Section 5 (limitations)
-
-| Claim | Source |
-|---|---|
-| Script-runner bug writes "can't open file" into a hashed log | F:157–165 |
-| Per-state task frequencies not measured | "Not supported" list below |
+| Weller et al.: bound on top-k sets by dimension | `related/related_work.md` l.82–85 |
+| Bangachev et al.: d = Θ(k log(n/k)) at margin Θ(k^{-1/2}) | `related/related_work.md` l.92–95; round-3 blind review citation check |
+| Garg et al.: linear readout lower bound | `related/related_work.md` §0; round-3 blind review citation check (Ω((k²/log k) log(m/k))) |
+| Talhi et al.: bottleneck at the sum/mean readout | round-3 blind review citation check |
+| Seeds 3–5; 1 for 100k controls | SJ n columns |
 
 ## Appendix tables and paragraphs
 
 | Table / paragraph | Source |
 |---|---|
-| Table `tab:full` (Gaussian N*) | S:97–107 |
+| Table `tab:full` (Gaussian N*), synthetic summary (7.5/22.0/72.8; ×1.25–3.4; c = 1.11, 1.06–1.40, 11 cells) | S:97–107, S:132–135, S:272; `results/fits.csv` |
+| Donoho–Tanner comparison: measured/predicted 1.17 (1.09–1.28), 6 cells with d/M ≤ 1/8 | S:137–139 |
+| Noise: 5.3/7.6/11.6; ×1.43, ×1.53; 2.1–2.2 below Fano at σn/σ = 0.3 (11/5.3, 17/7.6, 26/11.6); 2.1–4.0 over all levels (77/19.3 = 4.0 at 0.03) | S:186–200; Table `tab:noise` |
+| MLP N* 3.8 / 6.8 / 12.8; 11.5 at 12k steps (one seed) | S:233–237; `gen_figures.py` output (3.78, 6.83, 12.80; 11.46) |
 | Table `tab:noise` + Fano / ML rows; separate run (23.8 vs 24.5) | S:186–193 |
-| MF vs Thm bound: 2.4–4.1×, 11.5 vs 4.2 | S:144–148 |
-| Uncentred / centred hash; tiling | S:153–175 |
-| Exact-LP check 24.5 → 24.7, 5.5 → 6.0 | S:325–331 |
-| 144 560 trials | S:355 |
+| MF vs Thm bound: 2.4–4.1×, 11.5 vs 4.2; centred/uncentred hash; tiling | S:144–175 |
+| Exact-LP check 24.5 → 24.7, 5.5 → 6.0; 144 560 trials | S:325–331, S:355 |
 | MLP goal-conditioned 0.70 / 0.47 / 0.26; seeds; 12k-step values | S:241–258 |
-| Baseline table (the "resolver agent" is "Variant A" in the code) | F:79–90 |
-| Working-directory reproducibility (90/140, 140/140) | F:149–166 |
-| First-step dump details (242/530 candidates; .log prob 0.0000; 7 and 8 seeds; 120/120) | F:118–147, F:168–173 |
-| Encoder ≤ 64 informative coordinates; cosine 0.70–0.75 | F:177–184; D §11 |
-| First controlled world: slot .089/.088; pointer 0.94–0.99 (.989/.989/.973/.936); ablation 1.00/.28/template 1.00 | F:222–223, F:238–244 |
-| Planner level: .18–.24; slope +0.007 [−0.003, +0.017], 6/10; 7.3 [6.1, 9.1] … 11.4 [8.3, 24.4]; p(2) 0.39–0.56 | F:258, F:276–298 |
-| No-op loops 48–82%; 68% ties | F:308–322 |
-| Named-world readout details, 520/520 identity check | R2 l.11–33 |
-| Table `tab:named` (all cells) | n50 (pooled_kappa and n50 columns, printed by a one-off script from n50) |
-| Slope row of `tab:named` | sl kappa rows (0.1576, 0.1455, 0.1007, 0.0101–0.0376) |
-| Raw top-1 slopes +0.128 / +0.078 / +0.011 / +0.018 | sl top1 rows (0.1282, 0.0780, 0.0111, 0.0179) |
+| Named world: OMP 741 atoms, rescaling by total object count, 2N+7 atoms; OMP without N stopping rule; 520/520 identity check | R2 l.11–33; COH ("full dict M 741"); reviews/round3_full.md m13 |
+| Learned-readout architectures (set, slot, aux, rank heads; budgets) | R3 "Setup" table; `experiments/fs/round3/ctl.py` docstring |
+| Output masks: ≤ 0.003 change for slot heads; +0.015–0.021 for two-stage rank | R3 §D; SJ mN vs mF rows |
+| Replicate discrepancy [r2] vs [r3] | SJ (see Sec. 3 row) |
+| "Above chance at small d" paragraph | SJ, X (see criterion table) |
+| Table `tab:named` (every cell) | generated from SJ and X by `gen_tables.py` |
+| Table `tab:perN` | SJ `cells` (N = 2, 4, 10, 20, 60) |
 | Slot head training top-1 0.29 / 0.44 / 0.61 / 0.92; 1.00 at d = 512 | F:425–431 |
+| Pointer paragraph (within 0.02; 0.331 vs 0.434; 0.570 vs 0.675) | SJ ptr rows; R3 §E |
+| Coherence table values, energy shares, atoms 11/26/94, σn/σ measured 0.70/0.31/0.13 | COH |
+| Compute: round-3 controls ≈ 1 h 10 min wall, ≈ 3 CPU-hours | `experiments/fs/round3/logs/*.out` (15 runs of 579–761 s at 20k, 844 + 1026 s at 100k, three processes) |
+| Original agent: 140/140 zero goal term, 10/10 same first choice, 91/140 ties | F:123–139 |
+| Dense Refactor success traced (first choice `src/main.py`) | F:133–134 |
+| Baseline table; working-directory reproducibility (90/140, 140/140) | F:79–90, F:149–166 |
+| First controlled world: slot .089/.088; pointer 0.94–0.99; constant query 1.00; z-only query 0.28; template 1.00; target embedding constant, metadata unique | F §3a/3b, F:222–244; reviews/round3_full.md M4(a) |
+| Planner level; no-op loops; ties | F:258–322 |
+| Encoder ≤ 64 informative coordinates; cosine 0.70–0.75 | F:177–184; D §11 |
+| App. D: OMP κ = 0.5 point 4.8 / 9.8 / 20.0 (5 seeds), ×4.2 vs formula ×2.9 | X `omp_n50` (4.79, 9.79, 20.00); `gen_figures.py` roots (21.77 → 62.83) |
+| App. D: learned readouts span κ ≈ 0.06–0.36 at d = 512 | SJ d=512 rows (slot h256 0.056 … set dec. fixed rank 0.364) |
 | Superposition probe 12.5 / 18.7 / 30.2 / 50.8; ×4.1 vs ×4.3; 1.4–1.5× | F:455–459; `probe_superposition_Nstar.csv` |
-| Prop. `prop:gauss`, Remark `rem:gauss` (exact limit (d/2) log((2N−1)/(N−1))) | D §1; reviews/round2_full.md m10, round2_blind.md m3 |
-| Comparison table: OMP κ=0.5 point ×4.1 from d=128 to 512 (4.78 → 19.76) vs formula ×2.9 (21.77 → 62.83) | n50; `gen_figures.py` roots |
-| OMP below formula: content vectors act as per-object noise | F:415 |
-| Compute | S:81–87; F:480–487 |
-| Counting example 277.7 nats / 400.6 bits; d ≥ 64, d ≥ 28 | D:279–281 |
+| Prop. `prop:gauss`, Remark `rem:gauss` | D §1 |
 
 ## Not supported / deliberately not claimed
 
-- The per-state task-frequency ceiling of the original agent was never measured, so the paper does not claim Prop. 1 explains the agent's collapse (stated as a limitation).
-- No claim for d ≤ 64 in the named world: OMP is not clearly above chance there.
-- No claim that width is irrelevant: the set decoder (width 512) is wider than the slot head.
+- No claim for d ≤ 64 in the named world: OMP's interval touches 0 there.
+- No claim that the fixed rank step's advantage transfers to a world where the order is unknown:
+  the step is hand-coded with the name order and N.
 - No claim about continuous open-set objects or image encoders (Sec. 2, Scope).
+- The per-state task-frequency ceiling of the original agent was never measured (App. C).
+- The contents-free and centred-metadata ablations were not run (Sec. 3.5, App. C).
+- The rank heads were not given the name order or noise-augmented training sets.
+- The 3600/3600 "pointer with z zeroed" figure from a parallel session (REVIEW_LOG round 2) has no
+  result file in this repository and is not used.
 - The synthetic per-object scorer (100%) is trivial by construction and is not used as evidence.
-- Position-Fano bound (Prop. 6.3 in D) is vacuous and is not used.
-- The d-sweep reported by Gupta (2026) has no code or logs in the released repository; the paper says only that the released encoder cannot test d.
