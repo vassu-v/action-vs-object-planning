@@ -14,3 +14,10 @@ creature_world/
 *.log
 .DS_Store
 .ipynb_checkpoints
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.fls
+paper/**/*.fdb_latexmk
+paper/**/*.out
+paper/**/*.blg
+__pycache__/

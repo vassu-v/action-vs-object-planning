@@ -1,0 +1,102 @@
+{
+  "hash_to_vec_len": 64,
+  "hash_to_vec_unique_values": 32,
+  "hash_to_vec_is_tiled_32": true,
+  "hash_value_range": [
+    0.01568627543747425,
+    0.9490196108818054
+  ],
+  "standard_D32": {
+    "n_objects": 9,
+    "matrix_rank": 9,
+    "nonzero_dims": 32,
+    "distinct_dims": 32,
+    "mean_unique_values_per_obj": 29.444444444444443,
+    "file_pair_cosine_mean": 0.70194411277771,
+    "file_pair_cosine_min": 0.6207962036132812
+  },
+  "standard_D64": {
+    "n_objects": 9,
+    "matrix_rank": 9,
+    "nonzero_dims": 64,
+    "distinct_dims": 32,
+    "mean_unique_values_per_obj": 29.444444444444443,
+    "file_pair_cosine_mean": 0.7019440531730652,
+    "file_pair_cosine_min": 0.6207961440086365
+  },
+  "standard_D128": {
+    "n_objects": 9,
+    "matrix_rank": 9,
+    "nonzero_dims": 128,
+    "distinct_dims": 64,
+    "mean_unique_values_per_obj": 41.77777777777778,
+    "file_pair_cosine_mean": 0.7326346039772034,
+    "file_pair_cosine_min": 0.687325119972229
+  },
+  "standard_D256": {
+    "n_objects": 9,
+    "matrix_rank": 9,
+    "nonzero_dims": 128,
+    "distinct_dims": 65,
+    "mean_unique_values_per_obj": 42.22222222222222,
+    "file_pair_cosine_mean": 0.732634503906115,
+    "file_pair_cosine_min": 0.6873251449213356
+  },
+  "dense_D32": {
+    "n_objects": 41,
+    "matrix_rank": 32,
+    "nonzero_dims": 32,
+    "distinct_dims": 32,
+    "mean_unique_values_per_obj": 30.4390243902439,
+    "file_pair_cosine_mean": 0.7451932430267334,
+    "file_pair_cosine_min": 0.5711115598678589
+  },
+  "dense_D64": {
+    "n_objects": 41,
+    "matrix_rank": 32,
+    "nonzero_dims": 64,
+    "distinct_dims": 32,
+    "mean_unique_values_per_obj": 30.4390243902439,
+    "file_pair_cosine_mean": 0.7451932430267334,
+    "file_pair_cosine_min": 0.5711115002632141
+  },
+  "dense_D128": {
+    "n_objects": 41,
+    "matrix_rank": 41,
+    "nonzero_dims": 128,
+    "distinct_dims": 64,
+    "mean_unique_values_per_obj": 49.5609756097561,
+    "file_pair_cosine_mean": 0.7476000785827637,
+    "file_pair_cosine_min": 0.6145709156990051
+  },
+  "dense_D256": {
+    "n_objects": 41,
+    "matrix_rank": 41,
+    "nonzero_dims": 128,
+    "distinct_dims": 65,
+    "mean_unique_values_per_obj": 50.09756097560975,
+    "file_pair_cosine_mean": 0.7476000066570023,
+    "file_pair_cosine_min": 0.6145709372012681
+  },
+  "argnet_inputs": "FileArgNet/DirArgNet input = snapshot['global'] only (Models/VariantB.py candidate_objects_for_action); goal enters only in score_transition over the top_objects slate (default 10). PolicyNet, WorldModel, ObjectEffectModel are also goal-blind.",
+  "variantB_reachable": {
+    "standard": {
+      "summary(docs/summary_day1.txt)": false,
+      "log(logs/sum.log via RUN scripts/sum.py)": true,
+      "archive(any .log -> tmp)": true,
+      "config(config/settings.yaml -> tmp)": false,
+      "deploy(bin/app.exe -> web)": false,
+      "refactor(src/main.py -> tests)": false,
+      "test(RUN tests/test_main.py)": false
+    },
+    "dense": {
+      "summary(docs/summary_day1.txt)": false,
+      "log(logs/sum.log via RUN scripts/sum.py)": true,
+      "archive(any .log -> tmp)": true,
+      "config(config/settings.yaml -> tmp)": true,
+      "deploy(bin/app.exe -> web)": true,
+      "refactor(src/main.py -> tests)": true,
+      "test(RUN tests/test_main.py)": true
+    }
+  }
+}

@@ -1,0 +1,224 @@
+% ---------------------------------------------------------------------------
+% Theory snippets for the revised paper. Paste into the body; requires
+%   \usepackage{amsmath,amssymb,amsthm}
+% and theorem environments, e.g.
+%   \newtheorem{theorem}{Theorem}  \newtheorem{proposition}{Proposition}
+%   \newtheorem{lemma}{Lemma}      \newtheorem{corollary}{Corollary}
+%   \theoremstyle{remark}\newtheorem{remark}{Remark}
+% All logarithms are natural. Notation: [M]=\{1,\dots,M\}; \binom{M}{N}.
+% ---------------------------------------------------------------------------
+
+\paragraph{Setting.}
+A \emph{codebook} $C=\{c_1,\dots,c_M\}\subset\mathbb{R}^d$ (the embeddings of
+all objects the agent can encounter) is known to the decoder; we also write
+$C$ for the $M\times d$ matrix with rows $c_j$. A snapshot contains a set
+$S\subset[M]$ with $|S|=N$, drawn uniformly. The agent observes the mean-pooled
+vector
+\begin{equation}\label{eq:pool}
+  z \;=\; \frac{1}{N}\sum_{j\in S} c_j + \eta \;=\; C^\top w_S + \eta,
+  \qquad w_S=\tfrac{1}{N}\mathbf{1}_S,\quad \eta\sim\mathcal{N}(0,\sigma_n^2 I_d),
+\end{equation}
+with $\sigma_n=0$ allowed. Objects are indexed in a canonical order
+(increasing codebook index; sorted paths in our agent), and the position of a
+target $t\in S$ is $r(t,S)=|\{k\in S: k<t\}|$. We distinguish
+(T1) recovering $S$ from $z$;
+(T2) recovering $r(t,S)$ from $(z,t)$, i.e.\ goal-conditioned selection; and
+(T3) recovering $r(t,S)$ from $z$ alone, i.e.\ goal-blind selection.
+
+% ---------------------------------------------------------------------------
+\begin{proposition}[Per-object information under a Gaussian object model]\label{prop:gauss}
+Let $e_1,\dots,e_N\stackrel{\text{iid}}{\sim}\mathcal{N}(\mu,\sigma^2 I_d)$,
+$\eta\sim\mathcal{N}(0,\sigma_n^2 I_d)$ independent, and
+$z=\frac1N\sum_j e_j+\eta$. Then for every $i$,
+\begin{equation}\label{eq:gauss-mi}
+  I(e_i;z) \;=\; \frac d2\log\!\Bigl(1+\frac{\sigma^2}{(N-1)\sigma^2+N^2\sigma_n^2}\Bigr).
+\end{equation}
+In particular, for $\sigma_n=0$,
+$I(e_i;z)=\frac d2\log\frac{N}{N-1}$ and
+$\frac{d}{2N}\le I(e_i;z)\le\frac{d}{2(N-1)}$.
+\end{proposition}
+\begin{proof}
+Conditionally on $e_i$, $z$ is Gaussian with covariance
+$\bigl(\frac{N-1}{N^2}\sigma^2+\sigma_n^2\bigr)I_d$; marginally its covariance is
+$\bigl(\frac{\sigma^2}{N}+\sigma_n^2\bigr)I_d$. Hence
+$I(e_i;z)=h(z)-h(z\mid e_i)=\frac d2\log\frac{N\sigma^2+N^2\sigma_n^2}{(N-1)\sigma^2+N^2\sigma_n^2}$,
+which is \eqref{eq:gauss-mi}. The bounds follow from
+$\frac{x}{1+x}\le\log(1+x)\le x$ with $x=\frac1{N-1}$.
+\end{proof}
+
+\begin{remark}\label{rem:gauss}
+Proposition~\ref{prop:gauss} quantifies how much a single, previously unseen,
+continuous object vector can be recovered when the other $N-1$ objects are
+treated as noise (for $\sigma_n=0$ the MMSE estimate is $z$ itself, with
+per-coordinate error $\sigma^2(N-1)/N$). It is not a bound on grounding: with
+$\sigma_n=0$ the joint information $I(e_1,\dots,e_N;z)$ is infinite, and when
+objects come from a known finite vocabulary the other objects are decodable
+rather than noise (Proposition~\ref{prop:ident}).
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\begin{proposition}[Goal-blind selection ceiling]\label{prop:blind}
+Suppose the target $t$ is conditionally uniform on $S$ given $(S,z)$, i.e.\ the
+task that determines $t$ is not encoded in $z$. Then every decoder $g$
+satisfies $\Pr[g(z)=r(t,S)]\le 1/N$, and every list decoder $g_k$ returning $k$
+positions satisfies $\Pr[r(t,S)\in g_k(z)]\le k/N$, for all $d$, $M$, $\sigma_n$.
+\end{proposition}
+\begin{proof}
+Given $(S,z)$, $r(t,S)$ is uniform on $\{0,\dots,N-1\}$ and independent of
+$z$; a fixed guess (list of $k$ guesses) is correct with probability $1/N$
+($k/N$). Average over $(S,z)$.
+\end{proof}
+
+\begin{remark}
+More generally a goal-blind selector can do no better than predicting, for
+each state, the most frequent target in that state. The ceiling depends on $N$
+and on the task distribution but not on $d$: it is a property of where the goal
+enters the architecture, not of pooling.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\begin{proposition}[Noiseless identifiability]\label{prop:ident}
+(a) If the rows of $C$ have a joint density on $\mathbb{R}^{M\times d}$ (e.g.\ iid
+Gaussian entries), then for every $d\ge1$ and every $N$, almost surely the map
+$S\mapsto C^\top\mathbf 1_S/N$ is injective on $N$-subsets; hence with
+$\sigma_n=0$ both $S$ and $r(t,S)$ are functions of $z$.
+(b) If the entries of $C$ take $L$ equally spaced values, injectivity requires
+\begin{equation}\label{eq:count}
+  d \;\ge\; \frac{\log\binom{M}{N}}{\log\bigl(N(L-1)+1\bigr)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+(a) Two sets collide iff $C^\top v=0$ for some nonzero
+$v=\mathbf 1_S-\mathbf 1_{S'}$. For fixed $v\neq0$, $C^\top v=\sum_j v_jc_j$ has
+a density on $\mathbb{R}^d$, so $\Pr[C^\top v=0]=0$; there are finitely many
+such $v$. (b) $Nz$ has integer-spaced coordinates taking at most $N(L-1)+1$
+values each, so at most $(N(L-1)+1)^d$ distinct pooled vectors exist.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\begin{lemma}\label{lem:cap}
+If the entries of $C$ are iid with variance $\sigma^2$ and $\sigma_n>0$, then
+\[
+  I(S;z\mid C)\;\le\;\frac d2\log\Bigl(1+\frac{\sigma^2(M-N)}{NM\sigma_n^2}\Bigr)
+  \;\le\;\frac d2\log\Bigl(1+\frac{\sigma^2}{N\sigma_n^2}\Bigr),
+\]
+and the same bound (with $\sigma^2/N$ replaced by the smaller conditional
+variance) holds for $I(S;z\mid t,C)$.
+\end{lemma}
+\begin{proof}
+$h(z\mid S,C)=\frac d2\log(2\pi e\sigma_n^2)$ and, with
+$\Sigma_C=\operatorname{Cov}(C^\top w_S\mid C)$,
+$h(z\mid C)\le\frac12\log\bigl((2\pi e)^d\det(\Sigma_C+\sigma_n^2I)\bigr)
+\le\frac d2\log\bigl(2\pi e(\operatorname{tr}\Sigma_C/d+\sigma_n^2)\bigr)$
+by the AM--GM inequality. Average over $C$ and apply Jensen. For a sample of
+$N$ out of $M$ values drawn without replacement the sample mean has variance
+$\frac{\sigma_{\mathrm{pop}}^2}{N}\frac{M-N}{M-1}$ and
+$\mathbb E\sigma_{\mathrm{pop}}^2=\sigma^2\frac{M-1}{M}$, so
+$\mathbb E\operatorname{tr}\Sigma_C=d\sigma^2\frac{M-N}{NM}$.
+\end{proof}
+
+\begin{theorem}[Fano limits under an absolute noise floor]\label{thm:fano}
+Under the assumptions of Lemma~\ref{lem:cap}, any decoder with
+$\Pr[\hat S\neq S]\le\varepsilon$ satisfies
+\begin{equation}\label{eq:fano-set}
+  \frac d2\log\Bigl(1+\frac{\sigma^2(M-N)}{NM\sigma_n^2}\Bigr)\;\ge\;
+  (1-\varepsilon)\log\binom MN-\log2 .
+\end{equation}
+When $\sigma^2\ll N\sigma_n^2$ this forces
+$N^2\log(M/N)\lesssim d\sigma^2/\bigl(2(1-\varepsilon)\sigma_n^2\bigr)$,
+i.e.\ $N^\star=O\bigl(\sqrt{d\,\sigma^2/(\sigma_n^2\log(M/N))}\bigr)$.
+For goal-conditioned selection (T2), any decoder has error probability
+\begin{equation}\label{eq:fano-pos}
+  P_e\;\ge\;\frac{H(r\mid t)-\frac d2\log\bigl(1+\sigma^2/(N\sigma_n^2)\bigr)-\log2}{\log N},
+\end{equation}
+where $H(r\mid t)\le\log N$ is the entropy of the (hypergeometric) rank of the
+target given the target.
+\end{theorem}
+\begin{proof}
+Fano's inequality with $H(S)=\log\binom MN$ (respectively $H(r\mid t)$ and at
+most $N$ values of $r$) and Lemma~\ref{lem:cap}; the scaling uses
+$\log\binom MN\ge N\log(M/N)$ and $\log(1+x)\le x$.
+\end{proof}
+
+\begin{remark}
+The $1/N$ attenuation of each object under \emph{mean} pooling is what makes
+the absolute noise floor bite: per-object SNR decays like $1/N$, so $N^\star$
+grows only like $\sqrt d$. This is the one regime in which mean pooling incurs
+a genuine, decoder-independent ceiling; it depends on $\sigma_n/\sigma$ and on
+$M$, not on $d$ and $N$ alone.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\begin{theorem}[Correlate-and-select succeeds for $d\gtrsim N\log M$]\label{thm:mf}
+Let the entries of $C$ be iid uniform on $\{-1,+1\}$, $\sigma_n=0$, and let
+$\hat S$ be the $N$ indices with the largest scores $s_j=\langle c_j,Nz\rangle$.
+Then
+\[
+  \Pr[\hat S\neq S]\;\le\;(M-N)\,e^{-d/(8N)}+N\,e^{-d/(8(N-1))}\;\le\;M\,e^{-d/(8N)} .
+\]
+Consequently $d\ge 8N\log(M/\delta)$ guarantees exact recovery with
+probability at least $1-\delta$.
+\end{theorem}
+\begin{proof}
+Let $y=Nz=\sum_{k\in S}c_k$. For $j\notin S$,
+$s_j=\sum_{m\le d}\sum_{k\in S}c_{jm}c_{km}$; conditionally on $c_j$ the $dN$
+products are iid uniform signs, so Hoeffding gives
+$\Pr[s_j\ge d/2]\le e^{-d/(8N)}$. For $j\in S$,
+$s_j=d+\sum_{m}\sum_{k\in S\setminus\{j\}}c_{jm}c_{km}$ and likewise
+$\Pr[s_j\le d/2]\le e^{-d/(8(N-1))}$. If none of these $M$ events occurs, the
+top-$N$ set is $S$; apply the union bound.
+\end{proof}
+
+\begin{remark}[Mean offset]
+For a codebook $c_j=\mu\mathbf 1+u_j$ with $\mu\neq0$ (e.g.\ hashed bytes in
+$[0,1]$), $s_j$ contains the term $N\mu\langle u_j,\mathbf 1\rangle$, whose
+spread $N|\mu|\sigma\sqrt d$ exceeds the signal $\sigma^2 d$ unless
+$d\gtrsim(\mu/\sigma)^2N^2\log M$. Subtracting the known codebook mean from
+both $C$ and $z$ (exact, since $z-\bar c=\frac1N\sum_{j\in S}(c_j-\bar c)$)
+removes it.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\begin{proposition}[Convex decoders; cited]\label{prop:convex}
+The pooled vector is $z=C^\top w_S$ with $w_S\ge0$, $N$-sparse and
+$\mathbf 1^\top w_S=1$. When the row space of the system contains a strictly
+positive vector (e.g.\ after appending the constraint $\mathbf 1^\top w=1$),
+a sufficiently sparse nonnegative solution is the unique feasible nonnegative
+solution, so nonnegative least squares returns it
+\cite{donoho2005nonneg,bruckstein2008uniqueness}. For Gaussian $C$ this holds
+for most supports when $N/d<\rho_W(d/M)$, the weak simplex threshold, with
+$\rho_W(\delta)\sim 1/(2\log(1/\delta))$ as $\delta\to0$
+\cite{donoho2009counting}, i.e.\
+$N^\star\approx d/\bigl(2\log(M/d)\bigr)$ for $d\ll M$; and there is no
+$N$-ceiling when $d\ge M$ and $C$ has full rank. Orthogonal matching pursuit
+succeeds with high probability when $d\ge KN\log M$ for a moderate constant $K$
+\cite{tropp2007omp}.
+\end{proposition}
+
+% ---------------------------------------------------------------------------
+\begin{proposition}[What post-pooling capacity can and cannot do]\label{prop:dpi}
+Let $A^\star(z)=\max_g\Pr[g(z)=\text{target}]$ be the Bayes accuracy of the
+pooled vector. Every post-pooling network, of any width or depth, has accuracy
+at most $A^\star(z)$. This is a ceiling only together with an upper bound on
+$A^\star(z)$: Proposition~\ref{prop:blind} ($A^\star\le1/N$ for goal-blind
+selection) or Theorem~\ref{thm:fano} (absolute noise floor). In the noiseless
+goal-conditioned case $A^\star(z)=1$ for all $N$
+(Proposition~\ref{prop:ident}), and any shortfall of a trained network is a
+learning problem, not a representational one.
+\end{proposition}
+
+% ---------------------------------------------------------------------------
+% BibTeX entries for the citations above:
+% @article{donoho2005nonneg, author={Donoho, David L. and Tanner, Jared},
+%   title={Sparse nonnegative solution of underdetermined linear equations by linear programming},
+%   journal={Proc. Natl. Acad. Sci. USA}, volume={102}, number={27}, pages={9446--9451}, year={2005}}
+% @article{bruckstein2008uniqueness, author={Bruckstein, Alfred M. and Elad, Michael and Zibulevsky, Michael},
+%   title={On the uniqueness of nonnegative sparse solutions to underdetermined systems of equations},
+%   journal={IEEE Trans. Inf. Theory}, volume={54}, number={11}, pages={4813--4820}, year={2008}}
+% @article{donoho2009counting, author={Donoho, David L. and Tanner, Jared},
+%   title={Counting faces of randomly projected polytopes when the projection radically lowers dimension},
+%   journal={J. Amer. Math. Soc.}, volume={22}, number={1}, pages={1--53}, year={2009}}
+% @article{tropp2007omp, author={Tropp, Joel A. and Gilbert, Anna C.},
+%   title={Signal recovery from random measurements via orthogonal matching pursuit},
+%   journal={IEEE Trans. Inf. Theory}, volume={53}, number={12}, pages={4655--4666}, year={2007}}
+% (Page numbers are from memory; verify before submission.)
