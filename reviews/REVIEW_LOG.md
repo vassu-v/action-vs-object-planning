@@ -20,3 +20,8 @@ Each round: who reviewed, what they found, what changed.
 
 ### Round 2 fixes (experiments)
 - Learned set decoder (z → names, then fixed rank) vs OMP vs slot heads, chance-normalised κ = (acc − 1/N)/(1 − 1/N) pooled over N=2..60, d=128/256/512: OMP 0.155/0.369/0.597; OMP without N 0.062/0.271/0.495; set decoder 20k 0.125/0.254/0.401; slot head 20k 0.031/0.053/0.052; goal-conditioned slot head 0.042/0.056/0.088. Slopes per doubling: OMP +0.158, set decoder +0.101, slot heads +0.01 to +0.04. OMP above chance clearly only from d=128. Slot head N50 now "<2" at every d. See experiments/fs/round2/RESULTS.md.
+
+## Round 3 (Dec 22): revised draft
+- Full reviewer: 6/10 (weak accept for a workshop). 30 numbers checked, 3 minor errors. Round-2 MAJORs: 8 resolved, 5 partly. Remaining: AI statement vs F3ML authorship rule (author only); "a set decoder reads it" overstated (640 labels per episode vs 1, 2x width, fixed rank step given N and order); "near chance for d ≤ 64" false for 100k set decoder; pointer descriptions inaccurate in both worlds.
+- Blind reviewer: 4/10 (weak reject). Main claim confounded by output format; Wang et al. 2026 already argue learnability; narrow setting; reads like a rebuttal; CIs over 3 seeds; unexplained gap between filesystem and synthetic difficulty.
+- Second opinion: mostly fixed; worth submitting to F3ML (2-page short track preferred) once the author rewrites it; call it output parameterisation, not learnability; width-matched slot head ~1 h CPU.
