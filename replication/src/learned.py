@@ -74,6 +74,8 @@ if __name__ == "__main__":
         J = [dict(enc="slot_split", d=d, N=N, seed=s, steps=steps) for s in seeds for N in (4, 8, 16, 32) for d in (32, 64, 128) if d // N >= 2]
     if len(sys.argv) > 4 and sys.argv[4] == "long":   # undertraining check on the contested cells
         J = [c for c in J if c["d"] in (32, 64) and c["N"] == 16 and c["enc"] in ("mean_frozen", "mean_learned", "slot_matched")]
+    if len(sys.argv) > 4 and sys.argv[4] == "longq":  # is mean_query's failure at N=32 a training failure?
+        J = [c for c in J if c["N"] == 32 and c["enc"] == "mean_query"]
     J = [c for c in J if key(c) not in done]
     with mp.Pool(4) as p, open(out, "a") as f:
         for r in p.imap_unordered(job, J): f.write(json.dumps(r) + "\n"); f.flush()
