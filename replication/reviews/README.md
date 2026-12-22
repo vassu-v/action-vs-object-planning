@@ -1,11 +1,12 @@
 # Review log
 
-Reviewers were subagents with no write access. "Full" saw everything, "blind" saw only result tables, "second opinion" saw theory and results.
+Reviewers were subagents told not to edit anything. "Full" read code, theory and results. "Blind" saw only result tables with neutral labels.
+"Second opinion" argued for the original paper. Written from their reports.
 
-| Round | Reviewer | Target | Main findings | Outcome |
-|---|---|---|---|---|
-| 1 | second opinion | THEORY 1-4 | Designed code is ambiguous unless N is given | Decoder takes N; text says so |
-| 1 | full | R1-R4 | Rebuild refused file overwrites; unpooled arm confounded by the score scale; cause of dense failure over-attributed | Fixed; every filesystem arm rerun. Reviewer's cross-run of the original planner: 42/42 outcomes agree |
-| 1 | blind | R1-R4 | Dip at d=256 under noise unexplained; success metric can be met by luck | Interpolation peak shown (`nnls_peak.py`); first-pick metric added |
-| 1 | second opinion | R1-R4 | V=4 data compared with a ln N threshold; "only cause" too strong | V=4 bound column added; wording withdrawn |
-| 2 | second opinion | THEORY 5-9, R2-R4 | Props. 4 and 5 verified. First-pick metric ignored the action type; 9.3 false at nonzero error; Gaussian noise not stated; N* comparison selective; several overclaims | Metric recomputed (both columns shown); all wording fixed |
+| Round | Reviewer | Main findings | Outcome |
+|---|---|---|---|
+| 1 | theory (THEORY 1-4, first draft) | Designed code cannot be decoded without N; Prop. 1 holds only for a finite dictionary; "same ceiling" does not mean same performance; linear-in-d does not identify the matched filter. Proposed the d >= N affine-reader limit | All fixed; proposal became Prop. 4 |
+| 1 | full (R1-R4) | R3 blamed the missing goal as the only cause; the unpooled arm was confounded by a score term; rebuild refused file overwrites; ridge undisclosed as post hoc; "0%" false for d=256 | Fixed; all filesystem arms rerun. It also ran the original planner on rebuilt networks: 42/42 outcomes agree |
+| 1 | blind (R1-R4 tables) | A state-blind agent matches the pooled one, so the tasks need little state; deploy behaves oddly; pooled does worse at N=20 than at 41 and above. Asked for state-blind and unpooled controls at every N, and a trained reader | State-blind added at N=20 and 441; deploy traced to placeholder text. Not done: goal-conditioned unpooled agent at N=20 or 441, trained reader on the same vectors |
+| 1 | second opinion (all) | The threshold is true when distractor codes are unknown; R4 compared V=4 data with ln N; additive codes missing; slot baseline handicapped with d/8 slots | Prop. 5, V=4 bound column, THEORY 8 and `slot_split` added |
+| 2 | second opinion (THEORY 5-9, R2-R4) | Props. 4 and 5 verified. First-pick metric ignored the action type; 9.3 false at nonzero error; Gaussian noise not stated; N* comparison selective; overclaims in R3 and R4 | Metric recomputed, both columns shown; wording fixed |
