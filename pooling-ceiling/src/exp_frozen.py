@@ -19,7 +19,12 @@ def run(a):
     b = T.make("pool_linear", D, 100.); fit(b, list(b.parameters()), None, 4000, seed, 6e-3); E0 = b.E.detach().clone(); out = []
     b2 = T.make("pool_linear", D, 100.); b2.E = nn.Parameter(E0.clone(), requires_grad=False); fit(b2, [b2.W, b2.bias], None, 4000, seed+50, 6e-3)
     it = Iter(E0, D, 100.); fit(it, [p for p in it.parameters()], None, 2000, seed+50, 3e-3)
-    for n, m in (("joint_linear", b), ("frozen_linear", b2), ("frozen_iter", it)):
+    import exp_controls as C
+    class NoN(C.IterNoN):                 # frozen states, own trainable codebook copy, N estimated from the state
+        def __init__(s): super().__init__(D, 100.); s.E0 = E0; s.E = nn.Parameter(E0.clone())
+        def forward(s, keys, x, goal): z = T.noisy(s.E0[keys, x].mean(1), s.rho); return C.decode(s, z, 1+47*s.est(z).sigmoid(), s.E, goal)
+    nn_ = NoN(); fit(nn_, list(nn_.parameters()), None, 2000, seed+50, 3e-3)
+    for n, m in (("joint_linear", b), ("frozen_linear", b2), ("frozen_iter", it), ("frozen_iter_noN", nn_)):
         A = [acc(m, seed, N) for N in NS]; print(D, seed, n, [round(q, 2) for q in A], flush=True); out += [dict(D=D, seed=seed, model=n, N=N, acc=q) for N, q in zip(NS, A)]
     return out
 if __name__ == "__main__":

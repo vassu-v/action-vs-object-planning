@@ -14,6 +14,7 @@ def cross(N, a, lvl):                       # log-interpolated N at which accura
         if a[i] < lvl <= a[i-1]: return math.exp(np.interp(-lvl, [-a[i-1], -a[i]], [math.log(N[i-1]), math.log(N[i])]))
     return float("nan")
 
+q = pd.read_csv(D+"codes_vn.csv").groupby("N")[["mf", "amp"]].mean(); M.update({"VNmf"+w: f"{100*q.mf[n]:.0f}" for n, w in ((22, "a"), (36, "b"))} | {"VNamp"+w: f"{100*q.amp[n]:.0f}" for n, w in ((22, "a"), (36, "b"), (40, "c"))})
 n70f = lambda d, rho, V=16, a=.7: d*np.log1p(rho)/2/(np.log(V)+a*np.log(a)+(1-a)*np.log(1-a)-(1-a)*np.log(V-1))   # largest N at which the converse allows accuracy a
 # ---------- Fig 1: codes
 A = pd.read_csv(D+"codes.csv"); g = A.groupby(["d", "V", "rho", "N"])[["mf", "amp", "mf_theory", "fano"]].mean().reset_index()
@@ -122,7 +123,7 @@ if have("repair.csv") and have("agent.csv"):
         k_, r_ = ab.loc[(h_, "state kept")], ab.loc[(h_, "state removed")]; M["AbKept"+w], M["AbBlind"+w], M["AbDiff"+w], M["AbDiffCI"+w] = (f"{100*x:.0f}" for x in (k_.mean(), r_.mean(), (k_-r_).mean(), ci(k_-r_)))
     z_ = AB[(AB.hard == 0) & (AB.cond == "state removed")].groupby("task").success.mean(); M.update({"AbT"+t: f"{100*v:.0f}" for t, v in z_.items()}); M["AbNh"] = f"{AB[AB.hard == 1].N.mean():.0f}"
     ax[0].barh(range(6), [100*s.loc[c].mean() for c in cs], xerr=[100*ci(s.loc[c]) for c in cs], color=["#999999", "#999999", "#999999", C["joint"], "#56B4E9", "#56B4E9"], height=.6, error_kw=dict(lw=.7))
-    ax[0].set_yticks(range(6), ["no repair", "+ file name", "+ goal input", "both", "no state", "counts only"]); ax[0].invert_yaxis(); ax[0].set(xlabel="task success (%)", title="(a) Interface repairs", xlim=(0, 100))
+    ax[0].set_yticks(range(6), ["no repair", "+ file name", "+ goal input", "both", "no state", "dir. counts"]); ax[0].invert_yaxis(); ax[0].set(xlabel="task success (%)", title="(a) Interface repairs", xlim=(0, 100))
     for c, n in zip(cs, ("Rel", "Name", "Goal", "Both", "Blind")): M["Rep"+n] = f"{100*s.loc[c].mean():.0f}"; M["Rep"+n+"CI"] = f"{100*ci(s.loc[c]):.0f}"
     pt = R[R.cond == "both"].groupby("task").success.mean(); M["RepN"] = f"{R.N.mean():.0f}"
     for t, v in pt.items(): M["RepT"+t] = f"{100*v:.0f}"
@@ -132,7 +133,7 @@ if have("repair.csv") and have("agent.csv"):
         ax[1].plot(q.index, q.plan, mk+":", color=c, mfc="none", lw=.8); ax[1].plot(q.index, q.ground, mk+"-", color=c, label=l, lw=1); ax[2].plot(q.index, q.success, mk+"-", color=c, label=l, lw=1)
         for n, w in ((2, "two"), (8, "eight"), (12, "twelve"), (16, "sixteen"), (24, "twentyfour"), (32, "thirtytwo"), (48, "fortyeight")): 
             for m_ in ("plan", "ground", "success"): M[f"A{ar.replace('_','').replace('16','')}{m_}{w}"] = f"{100*q.loc[n, m_]:.0f}"
-    MR = G.groupby("N").move_rate.mean(); M.update({"MR"+w: f"{100*MR[n]:.0f}" for n, w in ((2, "two"), (8, "eight"), (16, "sixteen"), (48, "fortyeight"))}); PB = G.groupby(["arch", "N"]).plan_bal0.mean(); M["PlanBalMin"] = f"{100*PB.min():.0f}"
+    MR = G.groupby("N").move_rate.mean(); mr = G.groupby(["arch", "N"]).move_rate.mean(); M["MRlo"], M["MRhi"] = f"{100*mr.min():.0f}", f"{100*mr.max():.0f}"; M.update({"MR"+w: f"{100*MR[n]:.0f}" for n, w in ((2, "two"), (8, "eight"), (16, "sixteen"), (48, "fortyeight"))}); PB = G.groupby(["arch", "N"]).plan_bal0.mean(); M["PlanBalMin"] = f"{100*PB.min():.0f}"
     ax[1].plot(MR.index, MR.values, "k--", lw=.8, label="always move")
     M["PlanMin"] = f"{100*G.groupby(['arch','N']).plan.mean().min():.0f}"
     ax[1].set(title="(b) Plan (dotted), ground (solid)", ylabel="step accuracy"); ax[2].set(title="(c) Closed-loop task success", ylabel="success"); 
@@ -164,7 +165,7 @@ if have("words.csv"):
 if have("frozen.csv"):
     Z = pd.read_csv(D+"frozen.csv")
     for d_, w in ((64, "a"), (128, "b")):
-        for m_, n_ in (("frozen_linear", "Lin"), ("frozen_iter", "Iter")):
+        for m_, n_ in (("frozen_linear", "Lin"), ("frozen_iter", "Iter"), ("frozen_iter_noN", "NoN")):
             q = [cross(z.N.values, z.acc.values, .7) for _, z in Z[(Z.D == d_) & (Z.model == m_)].groupby("seed")]; M[f"Fz{n_}{w}"] = f"{np.mean(q):.1f}"
 
 # ---------- audit tables
@@ -186,6 +187,7 @@ if have("audit.json"):
     for cf, n in (("std100", "a"), ("std300", "b"), ("std500", "c"), ("std700", "d"), ("mixed300", "m")):
         for en, e2 in (("standard", "S"), ("dense", "D")):
             for t in ("archive", "log"): M[f"Au{t}{e2}{n}"] = f"{100*E[(E.env==en)&(E.config==cf)&(E.variant=='B')&(E.task==t)].success.mean():.0f}"
+M = {k: v for k, v in M.items() if v != "nan"}
 with open(P+"numbers.tex", "w") as f:
     for k, v in M.items(): f.write(f"\\newcommand{{\\n{k}}}{{{v}}}\n")
 print(len(M), "macros"); print({k: v for k, v in M.items() if not k.startswith(("T", "A", "W"))})

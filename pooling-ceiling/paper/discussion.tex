@@ -11,14 +11,14 @@
 \item Theorems~\ref{thm:achieve}, \ref{thm:readout} and~\ref{thm:sic} assume i.i.d.\ Gaussian codes. Learned codes can be better (orthogonal when $KV\le d$) or worse. Theorem~\ref{thm:converse} and Proposition~\ref{prop:additive} do not need this assumption.
 \item Handles are independent and uniform. Correlated or skewed handles lower the information required and would raise the information ceiling.
 \item The joint decoder of Theorem~\ref{thm:achieve} searches exponentially many scenes. The efficient decoder of Theorem~\ref{thm:sic} loses a constant factor or more, depending on how $NV$ compares with $V$, and needs the object set and order to be known.
-\item All agents are small, synthetic and trained on CPU with three seeds, and the closed-loop agent is run at one width and one SNR. We test no pretrained world model or vision-language-action policy. Whether production agents sit between the two ceilings is open.
+\item All agents are small, synthetic and trained on CPU with three seeds, and the closed-loop agent is run at one width and one SNR. We test no pretrained world model or vision-language-action policy. Whether production agents sit between the matched-filter threshold and the information ceiling is open.
 \item Our Slot Attention input is a list of separate object vectors, so the experiment tests memory layout and says nothing about perceptual grouping.
 \item The iterative readout holds an explicit codebook over all names. This suits closed vocabularies of files or tools and would need a generative code for open ones.
 \item Our repair experiment uses a new policy, not the released agent, on the earlier preprint's single-step tasks with fixed target names. One held-out world in seven has had no random operation applied and so equals a training world. The experiment shows that the interface faults are enough to cause failures there. It leaves pooling's share in the released agent's failures undetermined.
 \end{itemize}
 
 \section{Conclusion}
-Mean pooling does not erase object identity. It superposes objects in a code of finite capacity, a capacity that any noisy state of the same size shares. A matched filter gives out well before that capacity when the state is clean, and that is the scale the earlier $N^*$ measures. Efficient decoders recover part of the gap, and encoders designed for decoding recover more. Deciding how to change an architecture starts with finding out which limit it has hit.
+Mean pooling does not erase object identity. It superposes objects in a code of finite capacity, a capacity that any noisy state of the same size shares. A matched filter gives out well before that capacity when the state is clean, and that is the scale the earlier $N^*$ measures. Efficient decoders recover part of the gap, and encoders designed for decoding can, asymptotically, recover more. Deciding how to change an architecture starts with finding out which limit it has hit.
 
 \paragraph{Reproducibility.} Code, raw results and the script that generates every number, table and figure are in \texttt{pooling-ceiling/} of the project repository.
 \paragraph{AI assistance.} An AI agent (Claude) carried out the literature search, derivations, experiments and drafting of this version under the author's direction. The author is responsible for its content.

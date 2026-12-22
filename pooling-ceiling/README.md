@@ -6,7 +6,7 @@ An independent rework of the "pooling ceiling" paper. The paper is [`paper/main.
 |---|---|
 | `src/theory.py` | the formulas in the paper (information ceiling, exact matched-filter accuracy, solver for the published equation) |
 | `src/audit.py`, `src/exp_repair.py` | audit and rerun of the released `paperv2` code; interface-repair experiment |
-| `src/exp_codes.py`, `exp_lmmse.py`, `exp_sic.py` | random-code simulations |
+| `src/exp_codes.py`, `exp_vn.py`, `exp_lmmse.py`, `exp_sic.py` | random-code simulations |
 | `src/exp_trained.py`, `exp_frozen.py`, `exp_agent.py` | trained agents, frozen-encoder control, closed-loop agent |
 | `src/exp_controls.py` | iterative readout in slots, without `N`, and told which objects are present; learning-rate check |
 | `src/exp_words.py` | word-vector embeddings (needs spaCy `en_core_web_md`) |

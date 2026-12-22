@@ -42,3 +42,27 @@ Scores 7 (full), 6 (second opinion), 5 (blind). The full reviewer found no major
 | N at 70% compared with a zero-error ceiling | Table and Fig. 1b use the bound inverted at 70% |
 | Graded norms oversold; not better at tested sizes | Said in the abstract and text |
 | Mixed protocols, run counts, log N given to the action head, balanced routing, implicit N in the graded-norm theorem | Disclosed or corrected |
+
+## Round 4
+
+Scores 7 (full), 7 (second opinion), 5 (blind). None of the three raised a major issue. The full reviewer re-derived the theory, reran the counts control on a new seed and rebuilt every number from the data.
+
+| Raised | Action |
+|---|---|
+| The comparison with the published threshold used V=16, not V=N | Run at V=N without noise: at N=36 (threshold 22) message passing is right for every object, the matched filter for 41% |
+| The frozen-state readout is told N | Repeated with N estimated from the state |
+| "Two to three" times mixed two references | "A little over two", against the matched filter's own capacity |
+| Why slots led at width 64 | Explanation narrowed to what the runs show |
+| Repair: which fault matters | The missing goal input does most of the work; stated |
+| Always-move baseline averages over models | Per-model range given |
+| Graded norms overstated in the conclusion | Now asymptotic only |
+
+## What the reviewers still object to
+
+Editing cannot fix these:
+
+- The information-theoretic tools are standard. The new parts are the application, the finite-size formula and the correction.
+- Much of the paper corrects one unrefereed preprint, which narrows its audience.
+- Agents are small and synthetic (16 handles, 64 names, at most 48 objects, added Gaussian noise). No pretrained world model is tested.
+- Trained agents stay far below the information ceiling, so the experiments test readouts and not the ceiling.
+- The iterative readout needs a closed list of names.
