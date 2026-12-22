@@ -29,3 +29,16 @@ Scores 6, 6, 6. No errors found in theorems, proofs, tables or number macros.
 | The corrected preprint has the same author | Disclosed, with a list of what stands |
 | Normal intervals with 3-5 seeds | Student-t intervals |
 | Identical Log and Archive rates in the audit table | Explained: Archive needs the log that the first task creates |
+
+## Round 3: revised paper
+
+Scores 7 (full), 6 (second opinion), 5 (blind). The full reviewer found no major issues; no reviewer found an error in the theory.
+
+| Raised | Action |
+|---|---|
+| The state's 20 points in the repair experiment could come from aggregate counts (second opinion) | Tested. A policy given only files per directory scores 96%, above the pooled state's 79%. The paper now says this benchmark cannot test loss of object identity |
+| "The interface, not pooling, produced the failures" is too broad: new policy, not the released agent (all three) | Claim limited to Summary Generation and to the replacement policy; pooling's share is stated as undetermined |
+| Slots are given the goal's slot, the pool is not told which objects are present (blind) | Both readouts told the set. The pool then wins at widths 64 and 128, so the earlier width-64 reversal was a side-information effect; abstract and Section 5.2 changed |
+| N at 70% compared with a zero-error ceiling | Table and Fig. 1b use the bound inverted at 70% |
+| Graded norms oversold; not better at tested sizes | Said in the abstract and text |
+| Mixed protocols, run counts, log N given to the action head, balanced routing, implicit N in the graded-norm theorem | Disclosed or corrected |

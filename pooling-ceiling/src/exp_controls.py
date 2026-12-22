@@ -4,12 +4,13 @@ import sys, os, math, time, torch, torch.nn as nn, torch.nn.functional as F, pan
 from torch.multiprocessing import get_context
 import exp_trained as T
 K, V = T.K, T.V
-def decode(m, z, n, C, goal):
+def decode(m, z, n, C, goal, here=None):
     """same soft cancellation as exp_trained.Pool('iter'), with a per-sample load n (B x 1)"""
     D = C.shape[-1]; A = F.normalize(C, dim=-1).reshape(K*V, D); y = z*(n/D).sqrt()*m.scale.exp(); r = y; b = y.new_zeros(len(y), K*V)
     for t in range(m.T):
         u = b + r@A.T; tau = r.pow(2).mean(1, keepdim=True)*m.lt[t].exp()+1e-4
         lg = (u/tau-.5/tau).view(-1, K, V); nul = (((K-n)/n*V+1e-3).log()+m.null[t])[:, None].expand(-1, K, 1)
+        if here is not None: lg = lg.masked_fill(~here[..., None], -1e4); nul = nul.masked_fill(here[..., None], -1e4)   # told which names are present
         p = torch.cat([lg, nul], -1).softmax(-1)[..., :V].reshape(-1, K*V); ons = r/D/tau*(p*(1-p)).sum(1, keepdim=True)*m.ons[t].exp()
         b = p; r = y-b@A+ons
     return (b+r@A.T).view(-1, K, V)[torch.arange(len(y)), goal]/(r.pow(2).mean(1, keepdim=True)+1e-4)
@@ -28,7 +29,19 @@ class IterNoN(Base):
     def __init__(s, D, rho): super().__init__(D, rho); s.est = nn.Sequential(nn.Linear(D, 256), nn.GELU(), nn.Linear(256, 256), nn.GELU(), nn.Linear(256, 1))
     def forward(s, keys, x, goal):
         z = T.noisy(s.E[keys, x].mean(1), s.rho); return decode(s, z, 1+47*s.est(z).sigmoid(), s.E, goal)
+def present(keys, member=None):
+    h = torch.zeros(len(keys), K, dtype=torch.long); return h.scatter_add(1, keys, torch.ones_like(keys) if member is None else member.long()) > 0
+class IterA(Base):                        # pooled state; decoder told the set A
+    def forward(s, keys, x, goal):
+        B, N = keys.shape; return decode(s, T.noisy(s.E[keys, x].mean(1), s.rho), torch.full((B, 1), float(N)), s.E, goal, present(keys))
+class SlotIterA(SlotIter):                # routed slots; decoder told which names share the goal's slot
+    def forward(s, keys, x, goal):
+        B, N = keys.shape; slot = torch.arange(N) % s.S; load = torch.bincount(slot, minlength=s.S).float()
+        z = torch.zeros(B, s.S, s.ds).index_add(1, slot, s.E[keys, x]); z = z/z.pow(2).mean(-1, keepdim=True).add(1e-8).sqrt(); z = z+torch.randn_like(z)/math.sqrt(s.rho)
+        q = slot[(keys == goal[:, None]).float().argmax(1)]; return decode(s, z[torch.arange(B), q], load[q][:, None], s.E, goal, present(keys, slot[None] == q[:, None]))
 def make(arch, D, rho):
+    if arch == "iterA": return IterA(D, rho)
+    if arch == "slotiterA16": return SlotIterA(D, rho, 16)
     if arch.startswith("slotiter"): return SlotIter(D, rho, int(arch[8:]))
     if arch == "iter_noN": return IterNoN(D, rho)
     return T.make(arch, D, rho)
@@ -46,6 +59,7 @@ def run(a):
 if __name__ == "__main__":
     J = [(ar, D, s, 1e-2) for s in range(3) for D in (64, 128) for ar in ("slotiter16", "slotiter4", "iter_noN")]
     J += [(ar, 64, 0, lr) for ar, L in (("pool_mlp", (3e-4, 1e-3, 3e-3)), ("pool_linear", (2e-3, 2e-2, 5e-2)), ("pool_iter", (3e-3, 3e-2))) for lr in L]
+    J += [(ar, D, s, 1e-2) for s in range(3) for D in (64, 128) for ar in ("iterA", "slotiterA16")]
     f = sys.argv[1]; rows = pd.read_csv(f).to_dict("records") if os.path.exists(f) else []; done = {(r["arch"], r["D"], r["seed"], r["lr"]) for r in rows}
     with get_context("spawn").Pool(int(os.environ.get("P", "3"))) as p:
         for r in p.imap_unordered(run, [j for j in J if j not in done]): rows += r; pd.DataFrame(rows).to_csv(f, index=False)

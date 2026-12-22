@@ -16,6 +16,7 @@ EXPERT = dict(log=("RUN", "scripts/sum.py", None), summary=("CREATE", None, "doc
               test=("RUN", "tests/test_main.py", None), archive=("MOVE", "logs/error.log", "tmp"))
 PROT = {v[1] for v in EXPERT.values() if v[1]}
 def goalvec(t): return np.array([TASKS[t]["goal"].get(k, 0.) for k in GK], np.float32)
+FEAT = lambda s: s["global"]          # what the policy sees in place of the scene
 HARD = 0                                  # 1: up to 24 random actions instead of 6, so target indices move much more
 def world(r):
     quiet(env.create_world, "dense")
@@ -29,7 +30,7 @@ def data(n, seed):
     for i in range(n):
         s = world(r); fi, di = index_world_objects(s)
         for t, (a, f, d) in EXPERT.items():
-            Z.append(s["global"]); G.append(goalvec(t)); A.append(ACTS.index(a)); Fi.append(fi[f] if f else -100); D.append(di[d] if d else -100)
+            Z.append(FEAT(s)); G.append(goalvec(t)); A.append(ACTS.index(a)); Fi.append(fi[f] if f else -100); D.append(di[d] if d else -100)
     return [torch.tensor(np.array(q)) for q in (Z, G, A, Fi, D)]
 class Net(nn.Module):
     def __init__(s, usegoal):
@@ -52,7 +53,7 @@ def evaluate(m, name_from_goal, seed, n=60):
             s = world(r)
             if TASKS[t]["success"](s): continue
             fi, di = index_world_objects(s); fs, ds = list(fi), list(di)
-            with torch.no_grad(): a, f, d = [q[0].argmax().item() for q in m((torch.tensor(s["global"]).float()[None]-m.mu)/m.sd, torch.tensor(goalvec(t))[None])]
+            with torch.no_grad(): a, f, d = [q[0].argmax().item() for q in m((torch.tensor(FEAT(s)).float()[None]-m.mu)/m.sd, torch.tensor(goalvec(t))[None])]
             F_ = fs[f] if f < len(fs) else ""; D_ = ds[d] if d < len(ds) else "tmp"; a = ACTS[a]
             args = {"RUN": (F_,), "MOVE": (F_, D_), "CREATE": (D_, "summary_day1.txt" if name_from_goal else "new_file.txt", "x")}[a]
             if F_ or a == "CREATE": env.apply_action(env.Action(a, args))
@@ -66,7 +67,29 @@ def ablate(a):   # both repairs, with and without the state; "removed" learns th
         if name == "state removed": m.mu, m.sd = m.mu*0, m.sd*0+1e9
         out += [dict(cond=name, hard=HARD, seed=seed, **q) for q in evaluate(m, 1, seed)]
     return out
-if __name__ == "__main__" and "--ablate" in sys.argv:
+DIRS = []   # filled on first use
+def counts(s, per_dir):
+    """aggregate statistics only: number of files (and, if per_dir, files in each top-level directory), padded to 128"""
+    fi, di = index_world_objects(s); v = np.zeros(128, np.float32); v[0] = len(fi)
+    if per_dir:
+        if not DIRS: DIRS.extend(sorted(di))
+        for f in fi:
+            p = f.rsplit("/", 1)[0] if "/" in f else ""
+            v[1+(DIRS.index(p) if p in DIRS else len(DIRS))] += 1
+    return v
+def count_ablate(a):   # both repairs; the state is replaced by counts
+    global HARD, FEAT; HARD, seed = a; os.chdir(tempfile.mkdtemp()); out = []
+    for name, pd_ in (("file count only", 0), ("files per directory", 1)):
+        FEAT = lambda s, p=pd_: counts(s, p); m = train(data(1500, seed), 1, seed); out += [dict(cond=name, hard=HARD, seed=seed, **q) for q in evaluate(m, 1, seed)]
+    return out
+if __name__ == "__main__" and "--counts" in sys.argv:
+    from multiprocessing import get_context
+    out = []
+    with get_context("spawn").Pool(int(os.environ.get("P", "3"))) as p:
+        for q in p.imap_unordered(count_ablate, [(h, s) for s in range(5) for h in (0, 1)]):
+            out += q; df = pd.DataFrame(out); df.to_csv(ROOT/"pooling-ceiling/data/repair_counts.csv", index=False); print(df.groupby(["hard", "cond"]).success.mean().round(3).to_dict(), flush=True)
+    print(df.pivot_table(index=["hard", "cond"], columns="task", values="success").round(2).to_string())
+elif __name__ == "__main__" and "--ablate" in sys.argv:
     from multiprocessing import get_context
     out = []
     with get_context("spawn").Pool(int(os.environ.get("P", "2"))) as p:

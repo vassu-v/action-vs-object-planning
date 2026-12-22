@@ -107,7 +107,7 @@ Fix $A$, known to the decoder, and order its objects $1,\dots,N$. Pool $\sum_j\s
 \begin{equation}
  N(V-1)\Bigl(1+\frac s2\Bigr)^{-d/2}.
 \end{equation}
-Hence block error $\delta$ is achieved with $N=\Bigl\lfloor\log(1+\rho)\big/\log(1+s_\delta)\Bigr\rfloor$, where $s_\delta=2\bigl((NV/\delta)^{2/d}-1\bigr)$. For $\log(NV/\delta)\ll d$ this is $N\approx d\log(1+\rho)/(4\log(NV/\delta))$.
+Hence block error $\delta$ is achieved by every $N$ with $N\log(1+s_\delta)\le\log(1+\rho)$, where $s_\delta=2\bigl((NV/\delta)^{2/d}-1\bigr)$ itself depends on $N$. For $\log(NV/\delta)\ll d$ the largest such $N$ is about $d\log(1+\rho)/(4\log(NV/\delta))$.
 \end{theorem}
 \begin{proof}
 The recursion gives $1+\sum_{i\ge j}P_i=(1+s)\bigl(1+\sum_{i>j}P_i\bigr)$, hence $1+\rho=(1+s)^N$. Suppose objects before $j$ are correct. The residual is $\sqrt{P_j}\phi(j,x_j)$ plus Gaussian noise of variance $P_j/s$ per coordinate that is independent of the codes of $j$. As in Theorem~\ref{thm:achieve} with one object and SNR $s$, each rival wins with probability at most $(1+s/2)^{-d/2}$. Apply a union bound over $V-1$ rivals and over the first object decoded wrongly.
@@ -128,7 +128,7 @@ This regime is the least favourable to pooling: capacity grows only as $\sqrt d$
 Split a state of total width $D$ into $S$ slots of width $D/S$.
 \begin{enumerate}[label=(\alph*)]
 \item If the concatenated state satisfies the conditions of Theorem~\ref{thm:converse}, then \eqref{eq:converse} holds with $d=D$ for any routing rule, learned or not.
-\item Let each slot pool $N/S$ objects at SNR $\rho$ and let the slot of $g$ be known. Matched-filter accuracy is \eqref{eq:exact} with $R\sim\chi_{D/S}$ and $\kappa$ replaced by $S\kappa$. The scale \eqref{eq:nlin} is unchanged.
+\item Let $S$ divide $N$, let each slot pool $N/S$ objects at SNR $\rho$ and let the slot of $g$ be known. Matched-filter accuracy is \eqref{eq:exact} with $R\sim\chi_{D/S}$ and $\kappa$ replaced by $S\kappa$. The scale \eqref{eq:nlin} is unchanged.
 \item Compare nearest-code decoding, $\arg\max_v\langle\phi(g,v),y\rangle-\frac12\norm{\phi(g,v)}^2$, in both architectures, with other objects treated as noise. Its error is at most $(V-1)(1+\frac12\mathrm{SINR})^{-d'/2}$, where $\mathrm{SINR}=(N-1+N/\rho)^{-1}<1/(N-1)$ and $d'=D$ for one pool, and $\mathrm{SINR}=\rho$ and $d'=D/N$ for one object per slot.
 \end{enumerate}
 \end{proposition}
@@ -136,7 +136,7 @@ Split a state of total width $D$ into $S$ slots of width $D/S$.
 (a) is immediate. (b) Apply Theorem~\ref{thm:readout} with $N/S$ objects in dimension $D/S$, noting $(S\kappa)(D/S)=\kappa D$. (c) Repeat the one-object case of Theorem~\ref{thm:achieve} with the stated SNR.
 \end{proof}
 
-In (c), with a norm-aware readout, the exponent for the pool saturates as $\rho$ grows, while for one object per slot it is $\frac{D}{2N}\log(1+\frac\rho2)$ and keeps growing. Slots do not raise the information ceiling. They remove interference between objects, and combined with a norm-aware (or normalised-code) readout this gives cheap access to the $\log(1+\rho)$ scaling. The benefit requires a slot per object, so memory must grow with $N$. With $N\gg S$, objects are pooled within slots and the scale is again \eqref{eq:nlin}. If the slot of $g$ must be found, the search costs $O(NV)$ and $V$ becomes $NV$ in the bound.
+In (c), with a norm-aware readout, the exponent of the bound for the pool saturates as $\rho$ grows, while the exponent for one object per slot is $\frac{D}{2N}\log(1+\frac\rho2)$ and keeps growing. Slots do not raise the information ceiling. They remove interference between objects, and combined with a norm-aware (or normalised-code) readout this gives cheap access to the $\log(1+\rho)$ scaling. The benefit requires a slot per object, so memory must grow with $N$. With $N\gg S$, objects are pooled within slots and the scale is again \eqref{eq:nlin}. If the slot of $g$ must be found, the search costs $O(NV)$ and $V$ becomes $NV$ in the bound.
 
 \subsection{A cap that no dimension lifts}
 

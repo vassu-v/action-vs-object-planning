@@ -14,6 +14,7 @@ def cross(N, a, lvl):                       # log-interpolated N at which accura
         if a[i] < lvl <= a[i-1]: return math.exp(np.interp(-lvl, [-a[i-1], -a[i]], [math.log(N[i-1]), math.log(N[i])]))
     return float("nan")
 
+n70f = lambda d, rho, V=16, a=.7: d*np.log1p(rho)/2/(np.log(V)+a*np.log(a)+(1-a)*np.log(1-a)-(1-a)*np.log(V-1))   # largest N at which the converse allows accuracy a
 # ---------- Fig 1: codes
 A = pd.read_csv(D+"codes.csv"); g = A.groupby(["d", "V", "rho", "N"])[["mf", "amp", "mf_theory", "fano"]].mean().reset_index()
 M["MFrms"] = f"{((g.mf-g.mf_theory)**2).mean()**.5:.3f}"; M["MFmax"] = f"{(g.mf-g.mf_theory).abs().max():.3f}"; M["CodesCells"] = len(g)
@@ -31,7 +32,7 @@ for n, c in (("mf", C["lin"]), ("amp", C["joint"])):
     for V, mk in zip((16,), "o"):
         z = [(d, cross(q.N.values, q[n].values, .7)) for d, q in g[(g.V == V) & (g.rho == 100)].groupby("d")]
         ax[1].plot(*zip(*z), mk+"-", color=c, lw=.8, mfc="none" if n == "mf" else c, label="matched filter" if n == "mf" else "AMP")
-ds = np.array([16, 1024]); ax[1].plot(ds, [th.n_ch(d, 16, 100) for d in ds], "k--", lw=.8, label=r"$N_{\rm info}$")
+ds = np.array([16, 1024]); ax[1].plot(ds, [n70f(d, 100) for d in ds], "k--", lw=.8, label="information ceiling")
 ax[1].set_xscale("log", base=2); ax[1].set_yscale("log"); ax[1].set(xlabel="state width $d$", ylabel=r"$N$ at 70% accuracy", title="(b) Linear in $d$ ($V=16$)"); ax[1].legend(fontsize=5.8, labelspacing=.25, loc="upper left"); ax[1].set_ylim(1.5, 4000)
 r = np.geomspace(.1, 1e4, 60); ax[2].plot(r, (1+1/r)*np.log1p(r), "k--", lw=1, label=r"$N_{\rm info}/N_{\rm mf}$")
 for V, mk in zip((4, 16, 64), "^os"):
@@ -82,21 +83,23 @@ if os.path.exists(D+"trained.csv"):
         cs = [cross(z.sort_values("N").N.values, z.sort_values("N").acc.values, .7) for _, z in q.groupby("seed")]; rows.append(dict(arch=ar, D=dd, rho=rho, N70=np.nanmean(cs), lo=np.nanmin(cs), hi=np.nanmax(cs), n=len(cs)))
     R = pd.DataFrame(rows); R.to_csv(D+"trained_N70.csv", index=False); pv = R.pivot_table(index="arch", columns=["rho", "D"], values="N70")
     CT = pd.read_csv(D+"controls.csv"); n70 = lambda ar, dd, lr=.01: [cross(z.N.values, z.acc.values, .7) for _, z in CT[(CT.arch == ar) & (CT.D == dd) & (CT.lr == lr)].groupby("seed")]
-    for ar in ("iter_noN", "slotiter4", "slotiter16"):
-        for dd, w in ((64, "a"), (128, "b")): pv.loc[ar, (100., dd)] = np.mean(n70(ar, dd)); M[{"iter_noN": "NoN", "slotiter4": "SlItF", "slotiter16": "SlItS"}[ar]+w] = f"{np.mean(n70(ar, dd)):.1f}"
+    for ar in ("iter_noN", "iterA", "slotiter4", "slotiter16", "slotiterA16"):
+        for dd, w in ((64, "a"), (128, "b")): pv.loc[ar, (100., dd)] = 99. if CT[(CT.arch == ar) & (CT.D == dd) & (CT.N == 48)].acc.mean() >= .7 else np.mean(n70(ar, dd)); M[{"iter_noN": "NoN", "slotiter4": "SlItF", "slotiter16": "SlItS", "iterA": "ItA", "slotiterA16": "SlA"}[ar]+w] = f"{np.mean(n70(ar, dd)):.1f}"
     for ar, dd, n in (("slotiter16", 64, 32), ("slotiter16", 128, 16), ("slotiter16", 128, 32), ("slotiter16", 64, 16)): M["SI"+{64: "a", 128: "b"}[dd]+{16: "sixteen", 32: "thirtytwo"}[n]] = f"{100*CT[(CT.arch==ar)&(CT.D==dd)&(CT.N==n)&(CT.lr==.01)].acc.mean():.0f}"
+    for ar, n in (("iterA", "IA"), ("slotiterA16", "SA")): M[n+"end"] = f"{100*CT[(CT.arch==ar)&(CT.D==128)&(CT.N==48)].acc.mean():.0f}"; M[n+"mid"] = f"{100*CT[(CT.arch==ar)&(CT.D==64)&(CT.N==24)].acc.mean():.0f}"
     lrn = dict(pool_mlp="Mlp", pool_linear="Lin", pool_iter="Iter")
     for ar, n in lrn.items():
         v = [n70(ar, 64, l_)[0] for l_ in sorted(CT[CT.arch == ar].lr.unique())]; M["Lr"+n] = ", ".join(f"{x:.1f}" for x in v)
+    M["NsF"], M["NsI"] = (f"{pv.loc[a_, (100., 32)]:.1f}" for a_ in ("slots4", "pool_iter")); M["Plat"] = f"{100*T[(T.arch=='slots16')&(T.D==32)&(T.rho==100)&(T.N<=16)].acc.mean():.0f}"
     M["SeedSpread"] = f"{((R.hi-R.lo)/2/R.N70)[~R.arch.str.startswith('sa')].max()*100:.0f}"; M["SeedSpreadSA"] = f"{((R.hi-R.lo)/2/R.N70)[R.arch.str.startswith('sa')].max()*100:.0f}"
-    lab |= dict(iter_noN=("pooled, iterative, not told $N$",), slotiter4=("4 slots, given routing, iterative",), slotiter16=("16 slots, given routing, iterative",), sa4=("Slot Attention, 4 slots",), sa16=("Slot Attention, 16 slots",))
+    lab |= dict(iter_noN=("pooled, iterative, not told $N$",), iterA=("pooled, iterative, told the set $A$",), slotiterA16=("16 slots, iterative, told the set",), slotiter4=("4 slots, given routing, iterative",), slotiter16=("16 slots, given routing, iterative",), sa4=("Slot Attention, 4 slots",), sa16=("Slot Attention, 16 slots",))
     lab["slots4"], lab["slots16"] = ("4 slots, given routing, linear",)+lab["slots4"][1:], ("16 slots, given routing, linear",)+lab["slots16"][1:]
-    order = [a for a in ("pool_linear", "pool_mlp", "pool_iter", "iter_noN", "slots4", "slotiter4", "slots16", "slotiter16", "sa4", "sa16", "max_mlp", "add_mlp") if a in pv.index]
+    order = [a for a in ("pool_linear", "pool_mlp", "pool_iter", "iter_noN", "iterA", "slots4", "slotiter4", "slots16", "slotiter16", "slotiterA16", "sa4", "sa16", "max_mlp", "add_mlp") if a in pv.index]
     with open(P+"tab_trained.tex", "w") as f:
         cols = [(r_, d_) for r_ in (10., 100.) for d_ in (32, 64, 128)]
         f.write("\\begin{tabular}{l"+"r"*6+"}\\toprule & \\multicolumn{3}{c}{$\\rho=10$} & \\multicolumn{3}{c}{$\\rho=100$}\\\\ \\cmidrule(lr){2-4}\\cmidrule(lr){5-7} Model & $D{=}32$ & 64 & 128 & 32 & 64 & 128\\\\\\midrule\n")
-        for a in order: f.write(lab[a][0]+" & "+" & ".join("--" if c not in pv.columns or np.isnan(pv.loc[a, c]) else f"{pv.loc[a, c]:.1f}" for c in cols)+"\\\\\n")
-        f.write("\\midrule $\\Nlin$ (random codes) & "+" & ".join(f"{th.n_lin(d_, 16, r_):.1f}" for r_, d_ in cols)+"\\\\\n$\\Nch$ & "+" & ".join(f"{th.n_ch(d_, 16, r_):.1f}" for r_, d_ in cols)+"\\\\\\bottomrule\\end{tabular}\n")
+        for a in order: f.write(lab[a][0]+" & "+" & ".join("--" if c not in pv.columns or np.isnan(pv.loc[a, c]) else "$>48$" if pv.loc[a, c] > 48 else f"{pv.loc[a, c]:.1f}" for c in cols)+"\\\\\n")
+        f.write("\\midrule $\\Nlin$ (random codes) & "+" & ".join(f"{th.n_lin(d_, 16, r_):.1f}" for r_, d_ in cols)+"\\\\\nceiling \\eqref{eq:converse} at 70\\% & "+" & ".join(f"{n70f(d_, r_):.1f}" for r_, d_ in cols)+"\\\\\\bottomrule\\end{tabular}\n")
     e = pv.loc["pool_iter"]/pv.loc["pool_linear"]; e = e[[c for c in e.index if c[0] == 100. and c[1] in (32, 64, 128)]]; M["IterGainMin"], M["IterGainMax"] = f"{np.nanmin(e):.1f}", f"{np.nanmax(e):.1f}"
     for a_ in ("pool_linear", "pool_iter", "slots16"): M["Nsev"+a_.replace("_", "").replace("16", "")] = f"{pv.loc[a_, (100., 128)]:.0f}"
     z = T.copy(); z.loc[z.arch == "saw16", "D"] *= 16; z["fano"] = [th.fano_accuracy(a_, b_, 16, c_) for a_, b_, c_ in zip(z.D, z.N, z.rho)]; M["TrainViol"] = f"{(z.acc-z.fano).max():.3f}"; M["TrainRuns"] = len(T.groupby(["arch", "D", "rho", "seed"]))
@@ -112,12 +115,14 @@ def have(f): return os.path.exists(D+f)
 if have("repair.csv") and have("agent.csv"):
     R = pd.read_csv(D+"repair.csv"); G = pd.read_csv(D+"agent.csv"); fig, ax = plt.subplots(1, 3, figsize=(6.6, 2.15))
     cs = ["released interface", "+file name from goal", "+goal to argument net", "both"]; s = R.groupby(["cond", "seed"]).success.mean().unstack()
-    AB = pd.read_csv(D+"repair_ablate.csv"); ab = AB.groupby(["hard", "cond", "seed"]).success.mean().unstack(); s.loc["blind"] = ab.loc[(0, "state removed")]; cs.append("blind")
+    AB = pd.read_csv(D+"repair_ablate.csv"); ab = AB.groupby(["hard", "cond", "seed"]).success.mean().unstack(); s.loc["blind"] = ab.loc[(0, "state removed")]
+    CO = pd.read_csv(D+"repair_counts.csv").groupby(["hard", "cond", "seed"]).success.mean().unstack(); s.loc["dirs"] = CO.loc[(0, "files per directory")]; cs += ["blind", "dirs"]
+    for h_, w in ((0, "e"), (1, "h")): M["CtN"+w], M["CtD"+w] = (f"{100*CO.loc[(h_, c_)].mean():.0f}" for c_ in ("file count only", "files per directory"))
     for h_, w in ((0, "e"), (1, "h")):
         k_, r_ = ab.loc[(h_, "state kept")], ab.loc[(h_, "state removed")]; M["AbKept"+w], M["AbBlind"+w], M["AbDiff"+w], M["AbDiffCI"+w] = (f"{100*x:.0f}" for x in (k_.mean(), r_.mean(), (k_-r_).mean(), ci(k_-r_)))
     z_ = AB[(AB.hard == 0) & (AB.cond == "state removed")].groupby("task").success.mean(); M.update({"AbT"+t: f"{100*v:.0f}" for t, v in z_.items()}); M["AbNh"] = f"{AB[AB.hard == 1].N.mean():.0f}"
-    ax[0].barh(range(5), [100*s.loc[c].mean() for c in cs], xerr=[100*ci(s.loc[c]) for c in cs], color=["#999999", "#999999", "#999999", C["joint"], "#56B4E9"], height=.6, error_kw=dict(lw=.7))
-    ax[0].set_yticks(range(5), ["no repair", "+ file name", "+ goal input", "both", "both,\nno state"]); ax[0].invert_yaxis(); ax[0].set(xlabel="task success (%)", title="(a) Interface repairs", xlim=(0, 100))
+    ax[0].barh(range(6), [100*s.loc[c].mean() for c in cs], xerr=[100*ci(s.loc[c]) for c in cs], color=["#999999", "#999999", "#999999", C["joint"], "#56B4E9", "#56B4E9"], height=.6, error_kw=dict(lw=.7))
+    ax[0].set_yticks(range(6), ["no repair", "+ file name", "+ goal input", "both", "no state", "counts only"]); ax[0].invert_yaxis(); ax[0].set(xlabel="task success (%)", title="(a) Interface repairs", xlim=(0, 100))
     for c, n in zip(cs, ("Rel", "Name", "Goal", "Both", "Blind")): M["Rep"+n] = f"{100*s.loc[c].mean():.0f}"; M["Rep"+n+"CI"] = f"{100*ci(s.loc[c]):.0f}"
     pt = R[R.cond == "both"].groupby("task").success.mean(); M["RepN"] = f"{R.N.mean():.0f}"
     for t, v in pt.items(): M["RepT"+t] = f"{100*v:.0f}"
