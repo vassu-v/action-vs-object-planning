@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Seed-clustered t-intervals for the 600-episode readouts of the named world, computed exactly
 as experiments/fs/round3/analyze.py does for every other row (that script does not list them).
-Reads only the stored logs; writes paper/figures/extra_rows.json.
-Run from the repository root:  python paper/figures/extra_rows.py
+Reads only the stored logs; writes drafts/v2-paper/figures/extra_rows.json.
+Run from the repository root:  python drafts/v2-paper/figures/extra_rows.py
 """
 import glob, json, os
 from collections import defaultdict
 import numpy as np
 from scipy import stats
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 FS = os.path.join(ROOT, "experiments", "fs")
 
 

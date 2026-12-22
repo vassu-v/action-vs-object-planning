@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the paper's figures from the stored result files.
 
-Run from the repository root:  python paper/figures/gen_figures.py
+Run from the repository root:  python drafts/v2-paper/figures/gen_figures.py
 Inputs (read only):
   experiments/synthetic/results/nstar.csv        (algorithmic decoders, cluster-bootstrap CIs)
   experiments/synthetic/results/mlp_gauss.csv    (MLP(z) -> set, seed 0, 2000 steps)
@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, NullLocator, FixedFormatter
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 SYN = os.path.join(ROOT, "experiments", "synthetic", "results")
 FS3 = os.path.join(ROOT, "experiments", "fs", "round3")
 OUT = os.path.dirname(os.path.abspath(__file__))

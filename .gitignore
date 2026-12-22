@@ -21,3 +21,7 @@ paper/**/*.fdb_latexmk
 paper/**/*.out
 paper/**/*.blg
 __pycache__/
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out

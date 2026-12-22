@@ -1,300 +1,110 @@
-\documentclass{article} % For LaTeX2e
+\documentclass{article}
 \usepackage{iclr2027_conference,times}
-
 \input{math_commands.tex}
-
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\usepackage{url}
-
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,enumitem,caption}
+\usepackage{hyperref,url}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{fact}[theorem]{Fact}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Nch}{N_{\rm info}}
+\newcommand{\Nlin}{N_{\rm mf}}
 \newcommand{\one}{\mathbf{1}}
+% Single sources of truth: numbers, figures and tables are generated on the three source branches' folders.
+\input{../pooling-ceiling/paper/numbers}
+\graphicspath{{../pooling-ceiling/figs/}{../drafts/v2-paper/figures/}}
 
-\title{What Limits Naming an Object\\from a Mean-Pooled Agent State?}
-
-% Anonymous submission: author block is replaced by "Anonymous authors" while
-% \iclrfinalcopy stays commented out.
+\title{Pooling Is a Code with a Capacity:\\Information Limits and Readout Limits\\in Naming an Object from a Pooled State}
 \author{Anonymous authors}
 
 \begin{document}
-
 \maketitle
 \lhead{Under review at the F3ML workshop, ICLR 2027}
 
 \begin{abstract}
-An agent that mean-pools the embeddings of its $N$ objects into one vector
-$z\in\mathbb{R}^d$ must still name one of them as the argument of an action,
-here by outputting the object's position in a fixed order. We study this in a
-filesystem world of our own construction, in which file names are embedded and
-the target is the one file whose name comes from a fixed pool of 40. For small
-$N$ the target's position can be recovered from $z$: orthogonal matching
-pursuit (OMP) over the known name embeddings reaches chance-corrected accuracy
-$\kappa=0.5$ at about 5, 10 and 20 objects for $d=128$, 256 and 512 (pooled
-$\kappa$ 0.60 at $d=512$), and a learned set decoder followed by a hand-coded
-rank step reaches 0.36. MLP slot heads that map $z$ directly to the position
-stay at or below 0.09 with 20\,000 training episodes, and neither width nor
-set-valued supervision changes this. What fails is learning the position in a
-name order that the embeddings do not encode: a learned rank step keeps 43 to
-51\% of the set decoder's $\kappa$, and an MLP rank head given the true set and
-no $z$ reaches only 0.35. Pointer heads, which read each object's own embedding
-as well as $z$, reach 0.86 at $d=512$. Structured or pairwise rank heads remain untested.
+Agents that average object embeddings into one state vector often choose the right kind of action on the wrong object. A recent preprint explained this with a threshold $N^*$, set by width $d$ and object count $N$, that no downstream network could pass. Treating the pooled state as a superposition code whose codebook the agent knows, we separate two limits: an information ceiling, $d\log(1+\rho)/(2\log V)$ objects for $V$ candidate handles at signal-to-noise ratio $\rho$, which holds for every encoder of the same width, pooled or not; and the threshold of a matched filter, for which we give an exact finite-size accuracy formula. The published equation coincides with the matched filter's scale, and it is a valid bound only when the reader does not know the other objects' codes. In three settings the readout, not the state, decides where grounding fails at practical sizes. On random codes, decoders that explain away other objects read about twice as many objects. On frozen pooled states of width 128, replacing a linear readout by an iterative one raises the objects grounded at 70\% accuracy from \nFzLinb{} to \nFzIterb. In a filesystem world, orthogonal matching pursuit recovers a target's position from the pooled state at chance-corrected accuracy 0.60 ($d=512$), while MLP heads that must output the position stay at or below 0.09; controls trace this to learning a position in an arbitrary name order, not to reading the state. An audit of the preprint's released code, run independently three times, finds that its main grounding task was unsolvable for the tested agent and that its benchmark can be solved from file counts. Held-out objects and pretrained agents remain untested.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-Set-function architectures pool per-element embeddings by a sum or a mean
-\citep{zaheer2017deepsets}, and an agent can form its state the same way, as
-the mean of per-object embeddings. Such an agent still has to name the object
-an action acts on. In the agent we study, naming means outputting the target's
-position in a canonical order of the present objects. We ask what limits this
-when the argument head sees only the pooled vector.
+Set architectures pool per-element embeddings by a sum or mean \citep{zaheer2017deepsets}, and many planning agents form their state the same way. Such an agent must still name the object an action acts on. A recent preprint \citep{gupta2026pooling} argued that averaging $N$ embeddings of width $d$ leaves so little information about each that identity is lost once $N$ exceeds $N^*$ solving $d/(2(N^*-1))=\log N^*$, for every downstream network, and that slot attention escapes this. We show that this threshold describes one decoder rather than the pooled state, and we test where grounding actually fails.
 
-Known bounds (Sec.~\ref{sec:setting}) cap selectors that never see the goal,
-give support-recovery thresholds that depend on the vocabulary and the decoder,
-and give a $\sqrt d$ law only under absolute noise added after pooling. As
-upper bounds, they cannot say why a trained head reads less from $z$ than an
-explicit decoder. For embedding-based
-retrieval, \citet{wang2026r2k} show that dimension $2k$ suffices in exact
-arithmetic and attribute observed limits to learnability. We study one
-concrete case and use controls to find which part of the learning fails.
+Our contributions are: (i) a separation of an \emph{information ceiling}, which holds for any noisy state of fixed width and does not involve pooling, from a \emph{matched-filter threshold}, with an exact finite-size accuracy formula; the published equation coincides with the latter, and it bounds every reader only when the other objects' codes are unknown to it (Sec.~\ref{sec:theory}); (ii) evidence from random codes, trained agents and a filesystem world that, at practical sizes, the readout sets the limit: the same pooled states yield more objects to better readers, and MLP heads fail on a learning problem that explicit decoders do not have (Sec.~\ref{sec:exp}); (iii) an audit of the released code behind the preprint (Sec.~\ref{sec:audit}). The information-theoretic tools are standard \citep{plate1995hrr,frady2018sequence,joseph2012least,barbier2017amp,zhou2026impossibility}; what is new is their application to goal-conditioned grounding, the finite-size formula, the controls and the correction. Related work is discussed in Appendix~\ref{app:related}.
 
-In a filesystem world with embedded file names (Sec.~\ref{sec:exp}), explicit
-decoders and a learned set decoder with a hand-coded rank step recover the
-target's position from $z$ well above chance for small $N$ from $d=256$, and modestly at $d=128$. MLP
-heads that must output the position fail. Width and richer labels do not
-explain this. Learning the rank step does: an MLP fails to learn the position
-in an arbitrary name order even from the true set. Pointer heads, which score
-each object's own embedding, avoid the position output and do well. Pointer outputs over entities are standard
-\citep{vinyals2015pointer,vinyals2019grandmaster}. The claims rest on one constructed world and
-five seeds per readout (three for two reference readouts).
-\citet{gupta2026pooling} proposed a ceiling for this setting that holds for any
-readout; Appendix~\ref{app:correction} compares it with our measurements.
+\section{Setup and two limits}\label{sec:theory}
 
-\section{Setting and known limits}\label{sec:setting}
-
-A codebook $C=\{c_1,\dots,c_M\}\subset\mathbb{R}^d$ (also the $M\times d$
-matrix with rows $c_j$) holds the embeddings of all objects. A state contains
-a set $S\subset[M]$, $|S|=N$, and the agent observes
-\begin{equation}\label{eq:pool}
-  z=\frac1N\sum_{j\in S}c_j+\eta=C^\top w_S+\eta,\qquad w_S=\tfrac1N\one_S,
-  \quad \eta\sim\mathcal N(0,\sigma_n^2I_d),
+A scene holds a set $A$ of $N$ objects from $K$ names. Object $a$ carries a \emph{handle} $x_a\in[V]$, the argument an action needs, independent and uniform given $A$. The encoder writes a code $\phi(a,v)\in\R^d$ per (name, handle) pair and pools,
+\begin{equation}\label{eq:state}
+ z=\gamma\textstyle\sum_{a\in A}\phi(a,x_a)+w,\qquad w\sim\mathcal N(0,\sigma_w^2 I_d),
 \end{equation}
-with $\sigma_n=0$ allowed. Objects carry a canonical order, and the target
-$t\in S$ has position $r(t,S)\in\{1,\dots,N\}$. Goal-conditioned selection
-outputs $r(t,S)$ from $(z,t)$, goal-blind selection from $z$ alone. If the
-order is a known function of the codebook indices, recovering $S$ suffices.
-Statements and proofs are in Appendix~\ref{app:proofs}.
+with $\gamma=1/N$ for mean pooling. A goal names $g\in A$, uniform and independent of the handles, and the agent outputs $x_g$ from $(z,g)$. $\rho$ is the state's signal-to-noise ratio; the decoder knows $\phi$, as a trained agent stores its encoder in its weights. Two boundary facts frame the problem (Appendix~\ref{app:proofs}): a label not written into the embeddings, such as a random ordering of the objects, is recovered with probability exactly $1/N$ at every $d$, by any architecture; and without noise $z$ almost surely determines every handle for every $d$, so any ceiling must involve $\rho$, precision, or the decoder.
 
-\begin{proposition}[Goal-blind ceiling]\label{prop:blind}
-Assume $t\perp z\mid S$. Every decoder $g$, possibly randomised, satisfies
-$\Pr[g(z)=r(t,S)]\le\mathbb E_S\bigl[\max_r\Pr(r(t,S)=r\mid S)\bigr]$ for all
-$d$, $M$ and $\sigma_n$; for $t$ uniform on $S$ the bound is $\mathbb E[1/N]$.
-\end{proposition}
+\begin{theorem}[Information ceiling]\label{thm:converse}
+Let $z=s(A,x)+w$ for any codebook and map $s$ into $\R^d$, pooled or not, with $\operatorname{tr}\operatorname{Cov}(s\mid A)\le d\rho\sigma_w^2$. Every decoder of $x_g$ from $(z,g,A)$ has error $\eps$ with
+$\log V-h(\eps)-\eps\log(V-1)\le\frac{d}{2N}\log(1+\rho)$. If $z$ takes at most $2^B$ values the right side is $B\log2/N$.
+\end{theorem}
 
-\paragraph{Information in $z$.} With $\sigma_n=0$, $z$ determines $S$ for
-almost every codebook in exact arithmetic (Prop.~\ref{prop:ident};
-\citealp{amir2023neural,wang2026r2k}), so a ceiling needs a noise, precision
-or margin assumption. The known thresholds then depend on $M$ and on the
-decoder: for Gaussian $C$, NNLS recovers most supports up to
-$N^\star\approx d/(2\log(M/d))$
-\citep{donoho2005nonneg,bruckstein2008uniqueness,donoho2009counting}, OMP needs
-$d\gtrsim KN\log M$ \citep{tropp2007omp}, and the matched filter needs
-$d\gtrsim N\log M$ per set and $N^2\log M$ for all sets (Thm.~\ref{thm:mf};
-\citealp{plate1995hrr,clarkson2026capacity}). Our synthetic runs replicate
-this \citep[Appendix~\ref{app:syn};][]{kleyko2023decoding}. Pooling scales
-each object by $1/N$, which matters only against absolute noise added after
-pooling; then Fano's inequality gives $N^\star=O(\sqrt d)$ up to a logarithm
-(Thm.~\ref{thm:fano}, Remark~\ref{rem:noise-model}). The agent adds no noise.
+Reliable grounding thus needs $N\le\Nch:=d\log(1+\rho)/(2\log V)$. The proof never uses permutation invariance, and slots of the same total width obey the same bound. Joint decoding of a pooled state reaches the same order when $NK$ is polynomial in $V$ (Theorem~\ref{thm:achieve}).
 
-\paragraph{Learned readouts.} A post-pooling network is bounded by the Bayes
-accuracy of its input, and any readout that uses only $z$ and fixed constants
-of the world lower-bounds that accuracy (Remark~\ref{prop:dpi}). A trained head
-that falls below such a readout has a learning problem (for unseen continuous
-objects see Prop.~\ref{prop:gauss}).
+\begin{theorem}[Exact matched-filter accuracy]\label{thm:readout}
+For i.i.d.\ Gaussian codes and $\kappa=(N(1+1/\rho))^{-1}$, the matched filter $\hat v=\arg\max_v\langle\phi(g,v),z\rangle$ is correct with probability $\E[\Phi(\sqrt\kappa R+\sqrt{1-\kappa}G)^{V-1}]$, $R\sim\chi_d$, $G\sim\mathcal N(0,1)$ independent. As $V\to\infty$ with $N/\Nlin$ fixed, accuracy tends to 1 below and 0 above $\Nlin:=\frac{d}{2\log V}\frac{\rho}{1+\rho}$.
+\end{theorem}
 
-\section{Experiments in a filesystem world}\label{sec:exp}
+At $V=N$ and $\rho=\infty$, $N=\Nlin$ reads $d/(2N)=\log N$, the published equation up to $N-1$ for $N$ (Corollary~\ref{cor:old}). The two meet because the published derivation bounds the information about an embedding when the other embeddings are unknown and act as noise, which is how a matched filter treats them. Indeed, if every scene draws fresh Gaussian codes and the reader knows only the goal's codes, every reader obeys $\log V-h(\eps)-\eps\log(V-1)\le\frac d2\log(1+\frac1{N-1})\le\frac{d}{2(N-1)}$ (Proposition~\ref{prop:unknown}). The equation is right for unseen distractors and wrong for a fixed, learnable dictionary. Between the two limits, $\Nch/\Nlin=(1+1/\rho)\log(1+\rho)$. Message passing gains a little over a factor two at practical $V$, a gain that vanishes as $V\to\infty$ \citep{barbier2017amp}; graded code norms or one slot per object can reach the order of $\Nch$ cheaply; and additive codes $\phi(a,v)=\alpha(a)+\beta(v)$ cap accuracy at every $d$, because the state then holds only handle counts (Appendix~\ref{app:proofs}).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_main.pdf}
-\vspace{-1.6em}
-\caption{Pooled $\kappa$ against $d$; dashed: chance; bars: 95\% t-intervals
-over seeds (approximate). (a) Readouts of $z$; 5 seeds (OMP inferring $N$: 3),
-learned readouts 20\,000 episodes. Grey unconnected circles at $d\le64$: an earlier run of the
-set decoder (3 seeds, App.~\ref{app:fs}). The pointer also reads each object's
-embedding and trains on 3000 episodes; it is shown for reference. (b) Controls,
-20\,000 episodes, 5 seeds; every readout except the fixed rank step learns the
-position.}
-\label{fig:main}
-\vspace{-0.8em}
+\section{Experiments: the readout decides}\label{sec:exp}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{codes}
+\vspace{-1.5em}
+\caption{\textbf{Random Gaussian codes}, $V=16$. (a) Accuracy of three decoders on the same kind of pooled state, $\rho=100$; solid line: Theorem~\ref{thm:readout} at $d=256$; verticals: $\Nlin$ and $\Nch$. (b) $N$ at 70\% accuracy ($N_{70}$) against $d$; dashed: largest $N$ at which Theorem~\ref{thm:converse} allows 70\%. (c) $N_{70}$ relative to the matched filter (details in Appendix~\ref{app:codes}).}\label{fig:codes}
+\vspace{-1em}
 \end{figure}
 
-\subsection{World, readouts and statistics}\label{sec:world}
+\paragraph{Random codes.} Over \nCodesCells{} settings ($d$ from 16 to 1024, $V\in\{4,16,64\}$, $\rho\in\{1,10,100,\infty\}$) the formula of Theorem~\ref{thm:readout}, which has no free parameters, matches the simulated matched filter with RMSE \nMFrms. At $V=16$, $d=256$ and $N=\Nlin$, the matched filter is right for \nLMmf\% of objects, the best linear estimator for \nLMl\%, and approximate message passing (AMP) for \nLMa\% (Fig.~\ref{fig:codes}). In the published setting, $V=N$ without noise at $d=128$ ($N^*\approx22$), at $N=36$ AMP is right for every object and the matched filter for \nVNmfb\%. No decoder exceeds Theorem~\ref{thm:converse} in any setting. An independent replication finds the same on identical pooled vectors: a joint reader goes 2 to 4 times past the matched filter at $d\ge128$ when noise is low (Appendix~\ref{app:replication}).
 
-\paragraph{World.} A filesystem agent embeds each file's content and
-metadata, mean-pools, and maps $z$ to logits over files sorted by path
-(Appendix~\ref{app:fs}). Its encoder omits file names, so we add a name term,
-$(g(\text{content})+g(\text{meta})+g(\text{path}))/\sqrt3$ with $g$ a
-hash-seeded Gaussian map. Each episode has $N\sim U\{2,\dots,60\}$ files of one
-category; one target name is drawn from a fixed pool of 40 names and the others
-from 600 distractor names. The ``goal'' is therefore the identity of that one
-pool name, which $S$ determines; it is not an external instruction. The order
-is lexicographic by name and carries no information in the hashed embeddings.
-$d\in\{32,\dots,512\}$.
+\paragraph{Trained agents, same states, two readouts.} Codebook and decoder are learned jointly by cross-entropy ($K=64$, $V=16$, $\rho=100$, 3 seeds; Appendix~\ref{app:trained}). As a control on the state, we train the encoder with a linear readout, freeze it, and fit new readouts to its states. A fresh linear readout grounds $N_{70}=\nFzLinb$ objects at width 128; an iterative readout that attends over the codebook and subtracts what it has explained grounds \nFzIterb{} (\nFzNoNb{} when it must estimate $N$ from the state), close to its end-to-end value though the encoder was trained for its competitor. An MLP readout with far more parameters does worse than the linear one (Table~\ref{tab:trained}). The objects the linear readout loses are in the state.
 
-\paragraph{Readouts.} \emph{OMP} knows the name, metadata and directory
-embeddings and the object count; \emph{OMP inferring $N$} stops on a
-correlation threshold. The \emph{set decoder} is an MLP trained to output which
-of the 640 names are present, followed by a parameter-free rank step that knows
-the target pool, the lexicographic order of all 640 names, and $N$ (or infers
-$N$ from the decoded set). \emph{Slot heads} are MLPs from $z$ (and, if
-goal-conditioned, the target's name vector) to 62 position logits; \emph{rank
-heads} are MLPs from a decoded or true name set to position logits. Every
-position output is restricted to the $N$ files of the target's category, so $N$
-reaches these heads only through this mask. \emph{Pointer heads} score each
-present object's embedding against a query; they read more than $z$. Learned
-readouts train on 20\,000 episodes unless stated (Appendix~\ref{app:fs}).
-
-\paragraph{Statistics.} We score accuracy by $\kappa(N)=(\mathrm{acc}-1/N)/
-(1-1/N)$ and report pooled $\kappa$, its mean over a 13-point grid of $N$ from
-2 to 60 (pooled chance top-1 0.114). Pooled $\kappa$ is computed per seed (training seed;
-for OMP, evaluation worlds) and summarised by a 95\% t-interval. We call a readout \emph{above
-chance} when the interval excludes 0. With 3 to 5 seeds the intervals are
-approximate: two runs of one set decoder with different initialisation seeds
-differ at $d=512$ by more than either interval (Appendix~\ref{app:fs}).
-
-\begin{table}[t]
-\centering\footnotesize
-\caption{Pooled $\kappa$, mean $\pm$ half-width of the 95\% t-interval over $n$
-seeds; 20\,000 episodes (pointers 3000). Slope: per doubling of $d$ over
-$d=128$ to 512.}
-\label{tab:main}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccccc}
-\toprule
-readout & $n$ & $d=128$ & $d=256$ & $d=512$ & slope\\
-\midrule
-\csname @@input\endcsname tab_main.tex 
-\bottomrule
+\begin{table}[t]\centering\footnotesize
+\caption{$N_{70}$ for trained agents at $\rho=100$, mean of 3 seeds (half-range $\le$\nSeedSpread\% of the mean); $D$ is total state width. Full table: Appendix~\ref{app:trained}.}\label{tab:trained}
+\begin{tabular}{lrrr}\toprule
+Model & $D{=}32$ & 64 & 128\\\midrule
+pooled, MLP readout & 5.9 & 10.3 & 16.6\\
+pooled, linear readout & 7.0 & 13.3 & 25.5\\
+pooled, iterative readout & 7.9 & 17.6 & 44.4\\
+pooled, iterative, told the set $A$ & -- & 25.6 & $>48$\\
+16 slots, given routing, linear & 16.4 & 21.7 & 37.3\\
+16 slots, iterative, told the set & -- & 22.0 & 42.7\\
+\midrule $\Nlin$ (random codes) / ceiling at 70\% & 5.7 / 54.7 & 11.4 / 109.5 & 22.9 / 218.9\\\bottomrule
 \end{tabular}
-\vspace{-0.6em}
+\vspace{-1em}
 \end{table}
 
-\subsection{The target is in \texorpdfstring{$z$}{z} for small \texorpdfstring{$N$}{N}}\label{sec:info}
+\paragraph{Slots.} Whether slots beat a pool of the same total width depends on the readout. With narrow slots and given routing, sixteen slots beat every pooled readout that is not told the set, at $D=32$ and $D=64$. When both readers are told which objects are present, the pool matches or beats sixteen slots at $D=64$ and $128$ once objects outnumber slots. An independent run with learned encoders and MLP readers finds slot attention ahead of mean pooling at equal memory (0.82 against 0.62 at $d=32$, $N=16$), level from $d=64$ for $N\le16$, and ahead at $N=32$ (Appendix~\ref{app:replication}); there the pooled reader is an MLP, the weakest readout in Table~\ref{tab:trained}. Slot Attention trained end to end is already imperfect at $N=2$ (\nTSAstwo\%), a training failure rather than a capacity limit.
 
-OMP is above chance from $d=128$ and reaches pooled $\kappa=0.60$ at $d=512$
-(Fig.~\ref{fig:main}a). Per $N$, its $\kappa$ falls to 0.5 at about 4.8, 9.8
-and 20 objects for $d=128$, 256 and 512, and is near 0 at $N=60$
-(Table~\ref{tab:perN}, Appendix~\ref{app:correction}). The learned set decoder with the fixed rank step
-reaches 0.36 at $d=512$. When it infers $N$ from its own output it uses only
-$z$ and fixed constants of the world, and it still reaches 0.20 at $d=256$ and
-0.29 at $d=512$, three to five times every slot head at 20\,000 episodes. By
-Remark~\ref{prop:dpi} the Bayes accuracy of $z$ is at least that high. At
-$d=128$ the margin is modest: 0.077 against at most 0.042 for the slot heads.
+\paragraph{A filesystem world: the target is in $z$, the position is not learned.} We embed file names into a filesystem agent's mean-pooled state (Appendix~\ref{app:fs}). Each episode has $N\sim U\{2,\dots,60\}$ files; one target name comes from a fixed pool of 40, the rest from 600 distractors, and the agent must output the target's position in lexicographic name order, which the hashed embeddings do not encode. We score chance-corrected accuracy $\kappa=(\mathrm{acc}-1/N)/(1-1/N)$, averaged over $N$ (5 seeds, 20\,000 training episodes). Orthogonal matching pursuit (OMP) over the known name embeddings reaches $\kappa=0.16$, 0.37 and 0.60 at $d=128$, 256 and 512 (per $N$, $\kappa=0.5$ at about 5, 10 and 20 objects). A learned set decoder followed by a hand-coded rank step reaches 0.36 at $d=512$, and 0.29 when it infers $N$ from its own output. MLP slot heads that map $z$ to the position stay at or below 0.09; doubling their width or adding a 640-label set loss changes $\kappa$ by at most 0.012. Replacing the fixed rank step with a learned MLP rank head keeps 43 to 51\% of the set decoder's $\kappa$, and that head given the \emph{true} name set and no $z$ reaches only 0.35. What fails is learning a position in an order the embeddings do not encode, not reading $z$. Pointer heads, which read each object's own embedding, reach 0.86 at $d=512$. Structured or pairwise rank heads were not tested.
 
-Below $d=128$ every readout of $z$ has $\kappa\le0.073$. Five intervals
-exclude 0, OMP's at $d=64$ among them (lower bound 0.0001), but given effects
-this small we make no claim for $d\le64$ (Appendix~\ref{app:fs}).
+\section{Auditing the earlier evidence}\label{sec:audit}
 
-\subsection{What fails is learning the position}\label{sec:format}
+Three independent reruns of the preprint's released code agree on the following (Appendix~\ref{app:audit}). (1) Its main grounding task, Summary Generation, is unsolvable for the agent that must ground objects: that agent can only create files named \texttt{new\_file.txt}, so its reported 0\% is a property of the interface. (2) Its argument networks never see the goal; in the dense world the first pick is the same for all seven goals. Giving them the goal fixes the dense archive task with pooling unchanged (10/10 seeds against 2/10), and so does an agent that sees no state at all. (3) Embedding width is not a real variable: 32 hash bytes are tiled, so $d=256$ is $d=128$ padded with zeros. (4) A $d$--$N$ table in the repository consists of literals in its script; run for real, that script scores 0\% in all 17 cells. We could not link the preprint's dimension sweep to any released code. (5) The published $N^*$ table does not solve its own equation for most $d$ (228 against 350.5 at $d=4096$). (6) The reported fall from 100\% to 0\% between 300 and 500 training trajectories did not replicate; seed variation dominates. (7) In a replacement policy with both interface faults repaired, success rises from \nRepRel\% to \nRepBoth\%, but the same policy scores \nRepBlind\% with no state and \nCtDe\% given only the number of files in each directory, so the benchmark cannot test whether identity survives pooling. The archive gap between the standard and dense worlds does replicate (8/10 against 2/10 seeds), for the reasons in (2).
 
-Slot heads differ from the set decoder in width, in getting one label per
-episode instead of 640, and in having to learn the rank step. Three controls
-separate these (Fig.~\ref{fig:main}b,
-Table~\ref{tab:main}).
+\section{Discussion and limitations}\label{sec:discussion}
 
-\emph{Width and labels.} Doubling the slot head to width 512 changes its
-$\kappa$ by at most 0.012. Halving the set decoder to width 256 costs it at most
-0.055, and it still scores four to six times the slot heads. Adding the
-640-label set loss to a slot head on a shared trunk changes its $\kappa$ by at
-most 0.012.
+\paragraph{A diagnostic.} If Theorem~\ref{thm:converse} rules out a target accuracy, no decoder or routing of that width meets it. If it allows it but the matched-filter accuracy falls short, the readout may be the limit, and a decoder that explains away other objects is worth about a factor of two. If the matched filter already suffices and grounding fails, look at the interface, the goal pathway, the output format, the training data, or an additive code.
 
-\emph{Rank step.} Replacing the fixed rank step with a learned MLP rank head
-on top of the trained set decoder keeps 43 to 51\% of the set decoder's
-$\kappa$ (0.17 at $d=512$). Training the two jointly falls to slot-head level.
-The rank function is itself hard for this head: given the \emph{true} name set
-and no $z$, it reaches only $\kappa\approx0.35$ (about 0.1 at $N=60$), although
-it fits its training set. The target's position is a count,
-$1+\sum_j x_j[\text{name}_j<\text{name}_t]$, over an order of 640 hashed names
-that the embeddings do not encode, and an MLP classifier over 62 slots learns it
-poorly from 20\,000 episodes.
+\paragraph{What stands from the preprint.} Planning and grounding can dissociate, and some grounding failures are not trained away. The claims that $N^*$ bounds every downstream network, that slot attention escapes a ceiling that pooling has, and that the filesystem benchmark measures loss of identity do not stand.
 
-So, at these budgets, $z$ to the set of names is learnable, and an MLP that
-learns the position in this order loses half or more of the accuracy, whether
-it reads $z$, a decoded set or the true set. Slot heads of width 512 fit their training episodes almost perfectly at $d=128$,
-yet stay at or below 0.09 at 20\,000 episodes; with 100\,000 (one seed) they reach 0.11 to 0.12 and
-the order of the readouts is unchanged. We did not test structured rank
-heads (a learned pairwise comparison summed over present names) or a world in
-which the order is a function of the embeddings; either could remove the gap.
-
-\subsection{Pointer heads avoid the position output}\label{sec:pointer}
-
-A pointer outputs an object and reads each object's own embedding. With a query computed from $z$ it reaches $\kappa=0.43$, 0.68 and
-0.86 at $d=128$, 256 and 512 from 3000 training episodes. A learned constant
-query does almost as well, because one template separates the 40 pool names
-from the distractors. The query from $z$ adds about 0.1 at $d=128$ and 256.
-Since the pointer changes both input and output, it shows that the task is
-easy with per-object access, not which change matters.
-
-\subsection{Why this world is harder than a synthetic codebook}\label{sec:harder}
-
-On synthetic Gaussian codebooks NNLS recovers the full set up to $N^\star=24.5$
-at $d=64$, $M=256$ (Appendix~\ref{app:syn}); here OMP is near chance at $d=64$.
-Name coherence matches an iid Gaussian matrix. Our hypothesis, supported by
-measurement but not tested by ablation, is that file contents are the cause:
-they are per-object noise with the names' energy, equivalent for a name-only
-decoder to post-pooling noise at $\sigma_n/\sigma=1/\sqrt N$, beyond the
-noisiest synthetic setting for $N\le11$, and names carry only 7 to 21\% of
-$\|z\|^2$ (Appendix~\ref{app:fs}).
-
-\section{Related work and limitations}\label{sec:related}
-
-Sums of embeddings have been read as compressed-sensing measurements
-\citep{arora2018compressed,summersstay2018sets}. For single-vector retrieval,
-\citet{weller2026limitations} bound the number of top-$k$ sets by the
-dimension, \citet{bangachev2026dimensionality} show that $d=\Theta(k\log(n/k))$
-suffices at margin $\Theta(k^{-1/2})$, and \citet{wang2026r2k} attribute
-observed limits to learnability. Our set decoders agree with the last two; the
-linear-readout lower bound of \citet{garg2026linear} does not explain our gap,
-since every learned readout here is nonlinear. Limits of set functions concern
-exact representation \citep{wagstaff2019limitations,amir2023neural}.
-\citet{talhi2026breaking} show that sum and mean readouts of graph networks
-discard the non-invariant part of the node embeddings however expressive the
-encoder; there the readout is the pooling itself, while our failure is in a
-learned head after pooling. A pooled-only
-argument head is a real constraint when the state must pass through one vector,
-as in a memory, a message or a retrieval key.
-
-\emph{Limitations.} One constructed world and task family, with an arbitrary
-order and a target marked by pool membership; 3 to 5 seeds (one for the
-100\,000-episode controls); explicit decoders that know $C$; and unstructured
-MLP rank heads given neither the name order nor noise-augmented training sets.
+\paragraph{Limitations.} No experiment uses held-out objects. Proposition~\ref{prop:unknown} says that is where a pooling limit at the published scale could still appear, and it is the most important missing test. No pretrained world model or language-model agent is tested; all agents are small, synthetic and trained on CPU with 3 to 5 seeds. Theorems~\ref{thm:readout} and~\ref{thm:achieve} assume Gaussian codes. The iterative readout needs a closed list of names. The filesystem result rests on one constructed world with an arbitrary order, and only unstructured MLP rank heads were tried. For a deterministic floating-point state the information ceiling lies far above practical $N$, so we make no prediction for production systems.
 
 \section*{AI usage disclosure}
-This statement does not count toward the page limit. AI assistants (Anthropic
-Claude models, run as autonomous coding and research agents) were used
-extensively in every stage of this work: drafting and checking the proofs,
-including adversarial review of the derivations; writing, running and
-analysing all experiment code (synthetic decoders, MLP training, set-decoder,
-rank-head and slot-head training, retraining and instrumenting the filesystem
-agent); literature search and bibliography checking; and drafting this
-manuscript, its figures and its tables. The authors are responsible for every
-claim, number and citation in this paper.
+This statement does not count toward the page limit. AI assistants (Anthropic Claude models run as autonomous research and coding agents) were used extensively in every stage: deriving and checking the proofs, writing and running all experiment code, auditing the released code, literature search, merging three parallel drafts, and drafting this manuscript, its figures and tables. Machine reviewers were used to critique drafts. The authors are responsible for every claim, number and citation.
 
 \bibliography{references}
 \bibliographystyle{iclr2027_conference}
 
 \newpage
 \appendix
-\input{appendix.tex}
-
+\input{appendix}
 \end{document}

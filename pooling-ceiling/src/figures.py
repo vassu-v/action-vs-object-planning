@@ -100,7 +100,7 @@ if os.path.exists(D+"trained.csv"):
         cols = [(r_, d_) for r_ in (10., 100.) for d_ in (32, 64, 128)]
         f.write("\\begin{tabular}{l"+"r"*6+"}\\toprule & \\multicolumn{3}{c}{$\\rho=10$} & \\multicolumn{3}{c}{$\\rho=100$}\\\\ \\cmidrule(lr){2-4}\\cmidrule(lr){5-7} Model & $D{=}32$ & 64 & 128 & 32 & 64 & 128\\\\\\midrule\n")
         for a in order: f.write(lab[a][0]+" & "+" & ".join("--" if c not in pv.columns or np.isnan(pv.loc[a, c]) else "$>48$" if pv.loc[a, c] > 48 else f"{pv.loc[a, c]:.1f}" for c in cols)+"\\\\\n")
-        f.write("\\midrule $\\Nlin$ (random codes) & "+" & ".join(f"{th.n_lin(d_, 16, r_):.1f}" for r_, d_ in cols)+"\\\\\nceiling \\eqref{eq:converse} at 70\\% & "+" & ".join(f"{n70f(d_, r_):.1f}" for r_, d_ in cols)+"\\\\\\bottomrule\\end{tabular}\n")
+        f.write("\\midrule $\\Nlin$ (random codes) & "+" & ".join(f"{th.n_lin(d_, 16, r_):.1f}" for r_, d_ in cols)+"\\\\\nceiling (Thm.~\\ref{thm:converse}) at 70\\% & "+" & ".join(f"{n70f(d_, r_):.1f}" for r_, d_ in cols)+"\\\\\\bottomrule\\end{tabular}\n")
     e = pv.loc["pool_iter"]/pv.loc["pool_linear"]; e = e[[c for c in e.index if c[0] == 100. and c[1] in (32, 64, 128)]]; M["IterGainMin"], M["IterGainMax"] = f"{np.nanmin(e):.1f}", f"{np.nanmax(e):.1f}"
     for a_ in ("pool_linear", "pool_iter", "slots16"): M["Nsev"+a_.replace("_", "").replace("16", "")] = f"{pv.loc[a_, (100., 128)]:.0f}"
     z = T.copy(); z.loc[z.arch == "saw16", "D"] *= 16; z["fano"] = [th.fano_accuracy(a_, b_, 16, c_) for a_, b_, c_ in zip(z.D, z.N, z.rho)]; M["TrainViol"] = f"{(z.acc-z.fano).max():.3f}"; M["TrainRuns"] = len(T.groupby(["arch", "D", "rho", "seed"]))

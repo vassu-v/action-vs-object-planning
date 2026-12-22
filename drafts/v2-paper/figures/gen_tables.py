@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Write the named-world LaTeX tables from stored results (no numbers typed by hand).
 Inputs: experiments/fs/round3/summary.json (experiments/fs/round3/analyze.py) and
-paper/figures/extra_rows.json (paper/figures/extra_rows.py).
-Outputs: paper/tab_main.tex, paper/tab_named.tex, paper/tab_perN.tex.
-Run from the repository root:  python paper/figures/gen_tables.py
+drafts/v2-paper/figures/extra_rows.json (drafts/v2-paper/figures/extra_rows.py).
+Outputs: drafts/v2-paper/tab_main.tex, paper/tab_named.tex, paper/tab_perN.tex.
+Run from the repository root:  python drafts/v2-paper/figures/gen_tables.py
 """
 import json, math, os
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PAPER = os.path.join(ROOT, "paper")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+PAPER = os.path.join(ROOT, "drafts", "v2-paper")
 S = json.load(open(os.path.join(ROOT, "experiments", "fs", "round3", "summary.json")))
 X = json.load(open(os.path.join(PAPER, "figures", "extra_rows.json")))
 R = {(r["method"], r["d"]): r for r in S["rows"]}
