@@ -1,0 +1,4 @@
+64 target in object_index: False
+128 target in object_index: False
+256 target in object_index: False
+forced correct pick binds to ('docs/target.txt', 'docs')

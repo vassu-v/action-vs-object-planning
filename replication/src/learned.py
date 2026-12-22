@@ -1,0 +1,69 @@
+"""E4: learned key->value grounding, d x N sweep. Five encoders, same decoder budget.
+  mean_frozen  mean of frozen random object embeddings in R^d (the paper's setting)
+  mean_learned mean of a learned per-object map into R^d
+  slot_matched slot attention with d/16 slots of 16 dims: total memory = d floats
+  slot_big     slot attention with N slots of d dims: memory grows with N (N*d floats)
+  mean_query   mean pooling into R^d, but the per-object map sees the query (still identity-agnostic)"""
+import json, sys, time, torch, torch.nn as nn, torch.nn.functional as F, multiprocessing as mp, os
+K, V = 128, 8
+def mlp(i, h, o): return nn.Sequential(nn.Linear(i, h), nn.ReLU(), nn.Linear(h, h), nn.ReLU(), nn.Linear(h, o))
+class Slot(nn.Module):
+    def __init__(s, n, dim, h=64, it=3):
+        super().__init__(); s.it, s.dim = it, dim
+        s.init = nn.Parameter(torch.randn(1, n, dim)); s.k, s.v = nn.Linear(h, h, False), nn.Linear(h, h, False)
+        s.q = nn.Linear(dim, h, False); s.gru = nn.GRUCell(h, dim); s.ni, s.ns = nn.LayerNorm(h), nn.LayerNorm(dim)
+        s.ff = nn.Sequential(nn.LayerNorm(dim), nn.Linear(dim, 2 * dim), nn.ReLU(), nn.Linear(2 * dim, dim))
+    def forward(s, x):
+        x = s.ni(x); k, v = s.k(x), s.v(x); z = s.init.expand(x.shape[0], -1, -1)
+        for _ in range(s.it):
+            a = (s.q(s.ns(z)) @ k.transpose(1, 2) / k.shape[-1] ** .5).softmax(1) + 1e-8
+            u = (a / a.sum(-1, keepdim=True)) @ v
+            z = s.gru(u.flatten(0, 1), z.flatten(0, 1)).view_as(z); z = z + s.ff(z)
+        return z
+class Net(nn.Module):
+    def __init__(s, enc, d, N, h=256):
+        super().__init__(); s.enc = enc; s.qe = nn.Embedding(K, 64)
+        if enc == "mean_frozen": s.register_buffer("E", torch.randn(K, V, d)); s.norm = nn.LayerNorm(d)
+        else: s.ke, s.ve = nn.Embedding(K, 64), nn.Embedding(V, 64)
+        if enc == "mean_learned": s.phi = mlp(64, h, d); s.norm = nn.LayerNorm(d)
+        if enc == "mean_query": s.phi = mlp(128, h, d); s.norm = nn.LayerNorm(d)
+        if enc.startswith("slot"):
+            n, dim = (d // 16, 16) if enc == "slot_matched" else (N, d)
+            s.slot = Slot(n, dim); s.sk, s.sq, s.sv = nn.Linear(dim, 64), nn.Linear(64, 64), nn.Linear(dim, h)
+            s.dec = mlp((d if enc == "slot_matched" else h) + 64, h, V)
+        else: s.dec = mlp(d + 64, h, V)
+    def forward(s, k, v, q):
+        qe = s.qe(q)
+        if s.enc == "mean_frozen": z = s.norm(s.E[k, v].mean(1))
+        else:
+            x = s.ke(k) + s.ve(v)
+            if s.enc == "mean_learned": z = s.norm(s.phi(x).mean(1))
+            elif s.enc == "mean_query": z = s.norm(s.phi(torch.cat([x, qe[:, None].expand_as(x)], -1)).mean(1))
+            else:
+                S = s.slot(x)
+                if s.enc == "slot_matched": z = S.flatten(1)      # decoder sees every float of the memory
+                else: z = ((s.sk(S) @ s.sq(qe)[..., None]).softmax(1) * s.sv(S)).sum(1)
+        return s.dec(torch.cat([z, qe], -1))
+def batch(B, N, g):
+    k = torch.rand(B, K, generator=g).topk(N, 1).indices; v = torch.randint(V, (B, N), generator=g)
+    i = torch.randint(N, (B,), generator=g); r = torch.arange(B); return k, v, k[r, i], v[r, i]
+def job(c):
+    torch.set_num_threads(1); torch.manual_seed(c["seed"]); g = torch.Generator().manual_seed(1000 + c["seed"])
+    n = Net(c["enc"], c["d"], c["N"]); T = c["steps"]; o = torch.optim.Adam(n.parameters(), 1e-3)
+    sch = torch.optim.lr_scheduler.OneCycleLR(o, 2e-3, total_steps=T); t0 = time.time(); tail = []
+    for i in range(T):
+        k, v, q, y = batch(256, c["N"], g); l = F.cross_entropy(n(k, v, q), y)
+        o.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(n.parameters(), 1.); o.step(); sch.step()
+    n.eval(); ge = torch.Generator().manual_seed(9)
+    with torch.no_grad():
+        a = sum((n(*(b := batch(1024, c["N"], ge))[:3]).argmax(1) == b[3]).float().mean().item() for _ in range(8)) / 8
+    return dict(c, acc=a, loss=l.item(), secs=time.time() - t0)
+if __name__ == "__main__":
+    out = sys.argv[1]; seeds = range(int(sys.argv[2]) if len(sys.argv) > 2 else 3); steps = int(sys.argv[3]) if len(sys.argv) > 3 else 4000
+    key = lambda c: (c["enc"], c["d"], c["N"], c["seed"], c["steps"])
+    done = {key(json.loads(l)) for l in open(out)} if os.path.exists(out) else set()
+    J = [dict(enc=e, d=d, N=N, seed=s, steps=steps) for s in seeds for N in (2, 4, 8, 16, 32, 64) for d in (16, 32, 64, 128, 256)
+         for e in ("mean_frozen", "mean_learned", "slot_matched", "slot_big", "mean_query") if not (e == "slot_big" and (d > 32 or N > 32))]
+    J = [c for c in J if key(c) not in done]
+    with mp.Pool(4) as p, open(out, "a") as f:
+        for r in p.imap_unordered(job, J): f.write(json.dumps(r) + "\n"); f.flush()
