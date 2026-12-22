@@ -36,8 +36,16 @@ Changes made outside `paper/`:
 7. **v2's pointer result.** replication showed v2's early pointer did as well with zeros, because its target never changed. v2 had already rebuilt the world with a varying target from a pool of 40 names. Kept v2's later numbers (0.43 / 0.68 / 0.86) and noted the earlier issue in the appendix.
 8. **The published equation.** alt: it coincides with the matched-filter scale. replication: it is a true bound for any reader when the distractors' codes are unknown (Prop. 5). Both are right and fit together: the paper states both and says held-out objects are where a real pooling limit could appear.
 9. **Archive rates across reruns.** 80/20% (alt), 70/10% (v2), 80/20% (replication), standard/dense, 10 seeds each. Agree within seed noise.
-10. **Main-text scope.** Brought in from v2: the filesystem result and its controls (one paragraph and Appendix E). Left in appendix: alt's word vectors, closed-loop agent, graded norms, and v2's synthetic codebook grid. Left out of the merged paper entirely (still on this branch): v2's Fano/√d post-pooling-noise section beyond alt's Corollary, and v2's noise figure.
+10. **Main-text scope.** Brought in from v2: the filesystem result and its controls (one paragraph and Appendix E). Left in appendix: alt's word vectors, closed-loop agent, graded norms, and v2's synthetic codebook grid. Left out of the merged paper (still on this branch in `experiments/synthetic/` and `drafts/v2-paper/`): v2's synthetic-codebook grid, its Fano/√d post-pooling-noise section beyond alt's Corollary, and its noise figure. The filesystem appendix quotes one synthetic number (NNLS recovers N = 24.5 at d = 64, M = 256) in place of the grid.
 11. **Anonymity.** alt wrote "our earlier preprint"; the merged paper refers to it in the third person, as the ICLR template is double-blind. No repository link is in the PDF.
+
+## Review of the merged draft (one pass)
+
+Reviews are in `paper/reviews/`: full reviewer 6/10 (re-derived every proof, recomputed about 90 numbers from the raw files, no mismatches), blind reviewer 5/10 (PDF only; all main-text theorems re-derived and correct), and a reference check that opened the source page for all 27 cited entries no branch had checked (all exist and match; one title-casing fix).
+
+Fixed after review: removed repo paths and the provenance appendix from the PDF (anonymity); dropped "independent" and said which rerun supports each audit point; reworded the scaling-table finding neutrally; added the frozen-state rows and definitions to Table 1; defined ρ, the noise and the readouts in the main text; renamed chance-corrected accuracy κ_c; gave the full range for the learned rank head (20–62%) and the 100k-episode slot-head figure (0.11–0.12); said pointer heads score 0.84 without z; added the seed-42 and p = 0.02 caveats and the goal-input caveats; narrowed "practical sizes" and "twice as many"; fixed merge leftovers in the appendix; made the diagnostic conditional on an estimate of ρ.
+
+Not fixed (author's call or needs new work): the paper is still organised around correcting one preprint (the blind reviewer suggests reframing around "capacity claims about pooled states must name the decoder"); Figure 1's small fonts (regenerating needs matplotlib, not installed here); no held-out-object or pretrained-agent experiment.
 
 ## Not done here (by request)
 
@@ -46,6 +54,6 @@ No new experiments. Held-out objects, a pretrained agent and structured rank hea
 ## Left for Shorya
 
 - Rewrite the paper in your own words (F3ML wants submissions "primarily human-authored"; see `related/venue_rules.md`), re-derive the proofs you will defend, then update the AI-use statement truthfully.
-- Hand-check the bibliography: `paper/BIB_STATUS.md` lists every cited entry and which ones no branch has checked.
+- Hand-check the bibliography before submission. An agent opened the source page for every previously unchecked entry (`paper/reviews/merged_bib_check.md`), but ICLR holds authors responsible, and `paper/BIB_STATUS.md` lists each cited entry and its source.
 - Check whether the preprint's dimension sweep came from the hard-coded table (point 5).
 - Decide 4-page Regular or 2-page short track (`drafts/v2-paper/AUTHOR_NOTES.md` has the 2-page cut plan).

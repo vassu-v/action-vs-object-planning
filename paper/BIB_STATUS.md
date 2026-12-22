@@ -2,6 +2,8 @@
 
 Every entry cited in the merged PDF, with where it came from and whether any branch checked it. ICLR treats hallucinated or unchecked references as grounds for desk rejection, so each line marked *flagged* or *not checked* needs a hand check against the publisher or arXiv page before submission. The full v2 check log is `related/bib_check.md`.
 
+Update after the merge review (Dec 22): an agent opened the arXiv, publisher or index page for all 27 entries below marked *flagged* or *not checked*. All exist and their fields match; `vakhitov2026comet` had its title casing corrected. Details: `paper/reviews/merged_bib_check.md`. This is still an agent's check, not the author's.
+
 | key | status |
 |---|---|
 | `adler2024complexity` | alt: not checked against a source by any branch |
