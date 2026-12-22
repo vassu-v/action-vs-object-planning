@@ -2,8 +2,8 @@
 
 Target claim, as stated in the task brief: *identity-agnostic pooling has an information-theoretic
 grounding ceiling set by embedding dimension d and object count N; slot attention escapes it.*
-No theorem statement exists in this repository, and the Zenodo record was not reachable from the
-sandbox. So this file attacks the claim as worded, not a specific proof.
+The preprint PDF was not reachable from the sandbox. Its threshold, d/(2(N-1)) = ln N, and the phrase "any downstream network"
+are taken from how branch `claude/pooling-ceiling-alt` quotes it. Check both against the PDF before citing this file.
 
 Setup. Objects come from a finite set X, |X| = M. An encoder phi: X -> R^d is pooled as
 z(S) = (1/|S|) sum_{x in S} phi(x). A *grounding query* asks for an attribute of one object in S.
@@ -95,13 +95,41 @@ by it too (K*D >= N).
 
 If noise of fixed absolute variance s^2 per coordinate is added *after* the mean, and P is the per-coordinate variance of phi
 given the key, then I(v;Z) <= (d/2) log2(1 + P/(N s^2)). With Prop. 2 and ln(1+x) <= x, N^2 <= d P / (2 s^2 ln V) as eps -> 0. So N* grows at
-most like sqrt(d) once d >> P ln V / s^2. A sum gives (d/2) log2(1 + N P/s^2): the 1/N loss goes, but a ceiling of order d log d stays.
-Normalising before the noise removes the loss too. This is a true (d, N) ceiling, but its hypothesis has to be stated and
+most like sqrt(d) once d >> P ln V / s^2, provided P stays bounded as d grows. A sum gives (d/2) log2(1 + N P/s^2): the 1/N loss goes, but a ceiling of order d log d stays.
+Normalising before the noise removes the 1/N loss too, but leaves an O(d) ceiling. This is a true (d, N) ceiling, but its hypothesis has to be stated and
 justified for the agent. The published agent is deterministic and has no such noise.
 
-## 7. Strongest claim that survives
+## 7. The preprint's threshold is true for unknown distractors
 
-> A fixed-size memory written before the query is known has a grounding ceiling: in bits for any reader, d >= N for exact affine
-> readers, and about sqrt(d) for a mean with fixed post-pool noise. Slots avoid it only by letting the memory grow with N.
+**Prop. 5.** Let every scene draw fresh codes phi(a,v) ~ N(0, s^2 I_d), all independent, and let the reader know the V codes of the
+queried object but not those of the other N-1. Then any reader of z has error eps with
 
-"Pooling as such" and "slots escape at equal memory" do not survive as theorems.
+    ln V - h(eps) - eps ln(V-1) <= (d/2) ln(1 + 1/(N-1)) <= d / (2(N-1)).
+
+*Proof.* Given the queried object's codes, N*z is its code plus an independent N(0, (N-1)s^2 I_d) term. The input is discrete with
+expected power d s^2 over the codebook, so the Gaussian-channel bound and concavity of log give the first inequality; Fano gives the
+left side. []
+
+At V = N and eps -> 0 this is the preprint's equation. So the equation is right, and its scope is wrong. It binds every reader
+when the other objects are *unknown to the reader and Gaussian*. It does not bind a reader that knows the codebook, and the
+published agent's object dictionary is fixed. `src/known_fraction.py` and `src/known_all_icm.py` test both sides. Structured
+(non-Gaussian) codes for unseen objects are also outside the theorem.
+
+## 8. A ceiling that really is about pooling: additive codes
+
+If phi(name, value) = alpha(name) + beta(value), including plain concatenation of the two, the pooled vector holds only the *counts*
+of values. No d and no reader can say which object has which value (proved on branch `claude/pooling-ceiling-alt`; our reviewer found
+no error in it). These codes are in the null set of Prop. 1. One slot per object is immune. This is the one regime we know of where slots
+beat pooling for a reason other than memory or reader cost. It does not describe the published encoder, which hashes a file's metadata jointly.
+
+## 9. Strongest claims that survive
+
+1. A fixed-size memory written before the query is known has a grounding ceiling in bits, for any reader. Pooling and slots share it at equal memory.
+2. For exact affine readers the ceiling is d >= N.
+3. With distractors the reader has never seen (Gaussian codes), d/(2(N-1)) >= ln V is necessary for every reader of a pooled vector.
+4. With additive codes, pooling loses binding at every d.
+5. With fixed post-pool noise and bounded code power, a mean's ceiling grows at most like sqrt(d) for large d.
+
+Slots help in case 3 by keeping distractors out of the target's slot, in case 4 by keeping pairs together, and for cheap readers by
+removing interference. In every case they need about one slot per object. An unconditional (d, N) ceiling, "pooling as such", and
+"slots escape" without a memory condition do not survive.

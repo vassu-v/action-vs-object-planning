@@ -4,6 +4,8 @@ Semantics follow the published code; the knobs let us change one thing at a time
   rep        'mean'  : mean-pooled hash embedding (paper)
              'full'  : no pooling; every known object keeps its own slot (lossless control)
              'none'  : the state vector is all zeros (state-blind control)
+             For 'full' only the selection heads get the slots. The world model stays on the mean-pooled state, because the
+             planner scores ||predicted change|| and that scale would otherwise differ between arms.
   extra      number of never-used distractor files added to the dense world (-1: trim it to task-relevant objects)
   goal_heads False   : policy/file/dir/effect heads never see the goal (paper)
              True    : the goal one-hot is appended to the heads' input
@@ -58,7 +60,6 @@ class World:
         if t == "MOVE":
             if a[0] not in f or a[1] in f: return False
             p = f"{a[1]}/{a[0].rsplit('/', 1)[-1]}"
-            if p in f: return False
             self.dirs.add(a[1]); f[p] = f.pop(a[0]); return True
         if t == "RUN":
             if a[0] not in f or not a[0].endswith(".py"): return False
@@ -127,9 +128,13 @@ def aenc(t, args=()):
 
 
 class Agent:
-    def __init__(self, rep="mean", goal_heads=False, d=128, width=256, depth=2, extra=0):
+    def __init__(self, rep="mean", goal_heads=False, d=128, width=256, depth=2, extra=0, demo_content=False):
+        self.dc = demo_content                # binder writes the demonstrated config text, not the published placeholder
         self.extra = extra
         self.rep, self.gh, self.d, self.width, self.depth = rep, goal_heads, d, width, depth
+
+    def wm_state(self, objs):
+        return np.mean(np.stack(list(objs.values())), 0) if self.rep == "full" else self.state(objs)
 
     def state(self, objs):
         if self.rep == "none": return np.zeros(self.d, np.float32)
@@ -154,7 +159,7 @@ class Agent:
                     b = embed(w, self.d); fb = sorted(w.files); db = sorted(w.dirs)
                     w.act(t, a); S.append((b, fb, db, t, a, embed(w, self.d), g))
         self.vocab = {k: i for i, k in enumerate(sorted(set().union(*[set(s[0]) | set(s[5]) for s in S])))}
-        X = np.stack([self.state(s[0]) for s in S]); Y = np.stack([self.state(s[5]) for s in S])
+        X = np.stack([self.state(s[0]) for s in S]); XM = np.stack([self.wm_state(s[0]) for s in S]); Y = np.stack([self.wm_state(s[5]) for s in S])
         G = np.stack([goal_onehot(s[6]) for s in S]); A = np.stack([aenc(s[3], s[4]) for s in S])
         H = np.concatenate([X, G], 1) if self.gh else X
         E = np.zeros((len(S), len(self.vocab)), np.float32)
@@ -171,7 +176,7 @@ class Agent:
             for _ in range(epochs):
                 opt.zero_grad(); l = loss(net(x), y); l.backward(); opt.step()
             return net.eval()
-        self.wm = train(np.concatenate([X, A], 1), Y, Y.shape[1], mse)
+        self.wm = train(np.concatenate([XM, A], 1), Y, Y.shape[1], mse)
         self.pi = train(H, [ACTIONS.index(s[3]) for s in S], 6, ce)
         ix, y = zip(*fi); self.fnet = train(H[list(ix)], y, max(y) + 1, ce)
         ix, y = zip(*di); self.dnet = train(H[list(ix)], y, max(y) + 1, ce)
@@ -183,14 +188,14 @@ class Agent:
 
     def plan(self, w, g):
         """Variant B planner, including the 0.5 effect threshold and the hand-written score."""
-        o = embed(w, self.d); s = self.state(o); h = np.concatenate([s, goal_onehot(g)]) if self.gh else s
+        o = embed(w, self.d); s = self.state(o); m = self.wm_state(o); h = np.concatenate([s, goal_onehot(g)]) if self.gh else s
         files, dirs = sorted(w.files), sorted(w.dirs); G = GOALVEC[g]
         p = torch.softmax(self._f(self.pi, h), 0).numpy()
         fl, dl = self._f(self.fnet, h).numpy(), self._f(self.dnet, h).numpy()
         best = (-1e9, None, None); order = p.argsort()[::-1]
         for ai in order:
             t = ACTIONS[ai]
-            base = .5 * np.linalg.norm(self._f(self.wm, np.concatenate([s, aenc(t)])).numpy() - s) + .5 * np.log(p[ai] + 1e-6)
+            base = .5 * np.linalg.norm(self._f(self.wm, np.concatenate([m, aenc(t)])).numpy() - m) + .5 * np.log(p[ai] + 1e-6)
             base -= {"READ": 1., "CREATE": .5}.get(t, 0.)
             pe = torch.sigmoid(self._f(self.eff, np.concatenate([h, aenc(t)]))).numpy()
             c = []
@@ -227,5 +232,7 @@ class Agent:
         w = World(dense, self.extra); tr = []
         for _ in range(steps):
             if TASK_OK[g](w.files): return True, tr
-            t, o = self.plan(w, g); a = self.bind(t, o, g); tr.append((t, a)); w.act(t, a)
+            t, o = self.plan(w, g); a = self.bind(t, o, g)
+            if self.dc and t == "REPLACE" and o[1] == "config/settings.yaml": a = (o[1], "env: prod\n")
+            tr.append((t, a)); w.act(t, a)
         return TASK_OK[g](w.files), tr

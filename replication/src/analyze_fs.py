@@ -1,9 +1,9 @@
 import json, sys, collections
-K = ("exp", "rep", "goal", "d", "n_std", "width", "extra"); g = collections.defaultdict(list)
+K = ("exp", "rep", "goal", "d", "n_std", "width", "extra", "demo_content"); g = collections.defaultdict(list)
 for p in sys.argv[1:]:
     for l in open(p): x = json.loads(l); g[tuple(x.get(k, "") for k in K)].append(x)
 print("| " + " | ".join(K) + " | seeds | env | " + " | ".join(["logs", "docs", "refactor", "deploy", "config", "test", "archive"]) + " | distinct first picks over 7 goals (mean) |")
-print("|" + "---|" * 17)
+print("|" + "---|" * 18)
 for k, v in sorted(g.items(), key=str):
     for e in ("std", "dense"):
         # first pick = (action, primary object); destination is dropped because the binder sets it from the goal

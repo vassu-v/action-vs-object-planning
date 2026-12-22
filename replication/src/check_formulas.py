@@ -1,7 +1,8 @@
 """Cross-check, on independently generated data: (a) the published N* table against its own equation,
 (b) an exact matched-filter accuracy formula, re-derived here, against decoders.jsonl.
 Derivation: y = N z has per-coordinate variance N(1+s^2)/d; given y the true code is N(k y, (1-k)/d) with k = 1/(N(1+s^2));
-wrong codes are independent of y. So accuracy = E[Phi(sqrt(k) R + sqrt(1-k) G)^(V-1)], R ~ chi_d."""
+wrong codes are independent of y. So accuracy = E[Phi(sqrt(k) R + sqrt(1-k) G)^(V-1)], R ~ chi_d.
+Exact at sigma=0; approximate with noise, because decoders.py scales sigma by the rms of each sample."""
 import json, sys, collections, numpy as np
 from scipy.optimize import brentq
 from scipy.stats import norm, chi
@@ -17,4 +18,5 @@ for l in open(sys.argv[1]):
     r = json.loads(l)
     if not r.get("code"): g[r["d"], r["N"], r["sigma"]].append(r["mf"])
 e = [(np.mean(v) - acc(k[0], k[1], 4, k[2]), k) for k, v in g.items()]
-print("\nformula vs simulation:", len(e), "cells, mean error", round(np.mean([a for a, _ in e]), 4), ", worst", max(e, key=lambda t: abs(t[0])))
+print("\nRMSE", round(float(np.sqrt(np.mean([a * a for a, _ in e]))), 4))
+print("formula vs simulation:", len(e), "cells, mean error", round(np.mean([a for a, _ in e]), 4), ", worst", max(e, key=lambda t: abs(t[0])))

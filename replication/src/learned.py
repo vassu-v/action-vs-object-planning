@@ -3,6 +3,7 @@
   mean_learned same, but the R^d codes are trained (starts at mean_frozen, so it can only gain)
   slot_matched slot attention with d/8 slots of 8 dims: total memory = d floats
   slot_big     slot attention with N slots of d dims: memory grows with N (N*d floats)
+  slot_split   slot attention with N slots of d/N dims: total memory = d floats, one slot per object possible
   mean_query   mean pooling into R^d, but the per-object map sees the query (still identity-agnostic)
 Every scene is trained on Q queries at once (one for mean_query, which must re-encode per query), which gives fixed-memory encoders far more signal per step.
 A first version (one query per scene, K=128, 4000 steps) was dropped: mean_learned scored below mean_frozen, i.e. it was undertrained."""
@@ -30,9 +31,9 @@ class Net(nn.Module):
         else: s.E = nn.Parameter(torch.randn(K, V, 64))
         if enc == "mean_query": s.phi = mlp(128, h, d); s.norm = nn.LayerNorm(d)
         if enc.startswith("slot"):
-            n, dim = (d // 8, 8) if enc == "slot_matched" else (N, d)
+            n, dim = {"slot_matched": (d // 8, 8), "slot_split": (N, d // N)}.get(enc, (N, d)); flat = enc != "slot_big"; s.flat = flat
             s.slot = Slot(n, dim); s.sk, s.sq, s.sv = nn.Linear(dim, 64), nn.Linear(64, 64), nn.Linear(dim, h)
-            s.dec = mlp((d if enc == "slot_matched" else h) + 64, h, V)
+            s.dec = mlp((d if flat else h) + 64, h, V)
         else: s.dec = mlp(d + 64, h, V)
     def forward(s, k, v, q):
         qe = s.qe(q)
@@ -45,7 +46,7 @@ class Net(nn.Module):
                 z = s.norm(s.phi(torch.cat([x[:, None].expand(B, n, N, 64), qe[:, :, None].expand(B, n, N, 64)], -1)).mean(2))
             else:
                 S = s.slot(x)
-                if s.enc == "slot_matched": z = S.flatten(1)      # decoder sees every float of the memory
+                if s.flat: z = S.flatten(1)      # decoder sees every float of the memory
                 else: z = (s.sq(qe) @ s.sk(S).transpose(1, 2)).softmax(-1) @ s.sv(S)
         if z.dim() == 2: z = z[:, None].expand(-1, n, -1)
         return s.dec(torch.cat([z, qe], -1))
@@ -67,10 +68,12 @@ if __name__ == "__main__":
     out = sys.argv[1]; seeds = range(int(sys.argv[2]) if len(sys.argv) > 2 else 3); steps = int(sys.argv[3]) if len(sys.argv) > 3 else 4000
     key = lambda c: (c["enc"], c["d"], c["N"], c["seed"], c["steps"])
     done = {key(json.loads(l)) for l in open(out)} if os.path.exists(out) else set()
-    J = [dict(enc=e, d=d, N=N, seed=s, steps=steps) for s in seeds for N in (4, 8, 16, 24, 32) for d in (8, 16, 32, 64, 128)
-         for e in ("mean_frozen", "mean_learned", "slot_matched", "slot_big", "mean_query") if not (e == "slot_big" and d not in (8, 16))]
+    J = [dict(enc=e, d=d, N=N, seed=s, steps=steps) for s in seeds for N in (4, 8, 16, 32) for d in (8, 16, 32, 64, 128)
+         for e in ("mean_frozen", "mean_learned", "slot_matched", "slot_big", "mean_query") if not (e == "slot_big" and d not in (8, 16)) and not (e == "mean_query" and d not in (8, 128))]
+    if len(sys.argv) > 4 and sys.argv[4] == "split":
+        J = [dict(enc="slot_split", d=d, N=N, seed=s, steps=steps) for s in seeds for N in (4, 8, 16, 32) for d in (32, 64, 128) if d // N >= 2]
     if len(sys.argv) > 4 and sys.argv[4] == "long":   # undertraining check on the contested cells
-        J = [c for c in J if c["d"] in (32, 64) and c["N"] in (8, 16, 32) and c["enc"] in ("mean_frozen", "mean_learned", "slot_matched")]
+        J = [c for c in J if c["d"] in (32, 64) and c["N"] == 16 and c["enc"] in ("mean_frozen", "mean_learned", "slot_matched")]
     J = [c for c in J if key(c) not in done]
     with mp.Pool(4) as p, open(out, "a") as f:
         for r in p.imap_unordered(job, J): f.write(json.dumps(r) + "\n"); f.flush()
