@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx,natbib,xcolor,caption,enumitem}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\captionsetup{font=small,labelfont=bf}\setlist{nosep}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\eps}{\varepsilon}\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Nch}{N_{\rm info}}\newcommand{\Nlin}{N_{\rm mf}}
+\input{numbers}
+\graphicspath{{../figs/}}
+\title{Pooling Is a Code with a Capacity:\\ Separating Information Limits from Readout Limits\\ in Object Grounding}
+\author{Shoryavardhaan Gupta}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\input{intro}
+\input{theory}
+\input{experiments}
+\input{discussion}
+\bibliographystyle{plainnat}\bibliography{refs}
+\appendix
+\input{appendix}
+\end{document}

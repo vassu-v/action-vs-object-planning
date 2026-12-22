@@ -1679,3 +1679,3363 @@ both,0,deploy,42,True,True
 both,0,config,43,True,True
 both,0,test,44,True,True
 both,0,archive,44,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,44,True,False
+released interface,1,refactor,44,True,False
+released interface,1,deploy,44,True,False
+released interface,1,config,43,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,44,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,44,True,False
+released interface,1,refactor,44,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,41,True,True
+released interface,1,test,43,True,False
+released interface,1,archive,43,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,41,True,False
+released interface,1,test,41,True,False
+released interface,1,archive,44,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,46,True,False
+released interface,1,config,41,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,45,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,43,True,False
+released interface,1,test,43,True,False
+released interface,1,archive,43,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,45,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,42,True,False
+released interface,1,test,44,True,False
+released interface,1,archive,44,True,False
+released interface,1,log,44,True,False
+released interface,1,summary,44,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,41,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,43,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,45,True,False
+released interface,1,config,42,True,False
+released interface,1,test,41,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,42,True,True
+released interface,1,test,43,True,False
+released interface,1,archive,45,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,41,True,False
+released interface,1,test,44,True,True
+released interface,1,archive,42,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,41,True,False
+released interface,1,test,44,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,43,True,True
+released interface,1,test,45,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,43,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,41,True,False
+released interface,1,test,43,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,44,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,42,True,False
+released interface,1,test,43,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,43,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,41,True,False
+released interface,1,test,44,True,False
+released interface,1,archive,42,True,True
+released interface,1,log,43,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,44,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,41,True,False
+released interface,1,test,45,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,44,True,True
+released interface,1,summary,45,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,41,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,45,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,45,True,False
+released interface,1,test,44,True,False
+released interface,1,archive,42,True,True
+released interface,1,log,44,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,45,True,False
+released interface,1,deploy,44,True,False
+released interface,1,config,42,True,True
+released interface,1,test,42,True,False
+released interface,1,archive,44,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,45,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,41,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,42,True,True
+released interface,1,test,41,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,44,True,False
+released interface,1,summary,46,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,44,True,False
+released interface,1,config,42,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,42,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,42,True,False
+released interface,1,test,41,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,43,True,False
+released interface,1,test,43,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,43,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,41,True,False
+released interface,1,test,44,True,False
+released interface,1,archive,44,True,True
+released interface,1,log,43,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,45,True,False
+released interface,1,config,42,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,42,True,False
+released interface,1,test,43,True,False
+released interface,1,archive,43,True,True
+released interface,1,log,44,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,45,True,False
+released interface,1,config,41,True,False
+released interface,1,test,41,True,False
+released interface,1,archive,43,True,True
+released interface,1,log,42,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,43,True,False
+released interface,1,test,42,True,True
+released interface,1,archive,42,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,44,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,43,True,False
+released interface,1,test,43,True,False
+released interface,1,archive,44,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,44,True,False
+released interface,1,config,41,True,False
+released interface,1,test,41,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,46,True,False
+released interface,1,refactor,45,True,False
+released interface,1,deploy,44,True,False
+released interface,1,config,42,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,42,True,False
+released interface,1,test,43,True,True
+released interface,1,archive,44,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,42,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,42,True,True
+released interface,1,log,42,True,False
+released interface,1,summary,44,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,44,True,False
+released interface,1,test,43,True,False
+released interface,1,archive,44,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,44,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,45,True,False
+released interface,1,test,43,True,False
+released interface,1,archive,43,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,44,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,44,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,44,True,False
+released interface,1,summary,43,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,46,True,False
+released interface,1,test,45,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,42,True,True
+released interface,1,test,41,True,False
+released interface,1,archive,42,True,True
+released interface,1,log,44,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,45,True,True
+released interface,1,test,42,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,43,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,44,True,False
+released interface,1,config,43,True,True
+released interface,1,test,42,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,41,True,True
+released interface,1,summary,43,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,43,True,False
+released interface,1,test,43,True,False
+released interface,1,archive,43,True,False
+released interface,1,log,45,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,44,True,False
+released interface,1,config,44,True,False
+released interface,1,test,42,True,True
+released interface,1,archive,42,True,False
+released interface,1,log,45,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,44,True,True
+released interface,1,test,41,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,44,True,False
+released interface,1,test,44,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,41,True,True
+released interface,1,test,41,True,False
+released interface,1,archive,44,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,43,True,False
+released interface,1,refactor,45,True,False
+released interface,1,deploy,45,True,False
+released interface,1,config,43,True,False
+released interface,1,test,46,True,False
+released interface,1,archive,42,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,43,True,False
+released interface,1,test,41,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,43,True,False
+released interface,1,test,41,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,44,True,True
+released interface,1,summary,42,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,44,True,False
+released interface,1,config,42,True,False
+released interface,1,test,41,True,False
+released interface,1,archive,43,True,False
+released interface,1,log,43,True,True
+released interface,1,summary,41,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,41,True,False
+released interface,1,test,41,True,False
+released interface,1,archive,43,True,False
+released interface,1,log,43,True,False
+released interface,1,summary,42,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,45,True,False
+released interface,1,test,42,True,False
+released interface,1,archive,43,True,True
+released interface,1,log,41,True,False
+released interface,1,summary,45,True,False
+released interface,1,refactor,45,True,False
+released interface,1,deploy,41,True,False
+released interface,1,config,41,True,False
+released interface,1,test,43,True,False
+released interface,1,archive,43,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,44,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,41,True,False
+released interface,1,test,41,True,False
+released interface,1,archive,46,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,43,True,False
+released interface,1,config,42,True,True
+released interface,1,test,44,True,False
+released interface,1,archive,42,True,True
+released interface,1,log,41,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,41,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,42,True,False
+released interface,1,test,46,True,False
+released interface,1,archive,44,True,False
+released interface,1,log,41,True,False
+released interface,1,summary,44,True,False
+released interface,1,refactor,45,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,44,True,False
+released interface,1,test,44,True,False
+released interface,1,archive,41,True,False
+released interface,1,log,42,True,False
+released interface,1,summary,44,True,False
+released interface,1,refactor,43,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,41,True,False
+released interface,1,test,44,True,False
+released interface,1,archive,43,True,True
+released interface,1,log,41,True,False
+released interface,1,summary,41,True,False
+released interface,1,refactor,42,True,False
+released interface,1,deploy,42,True,False
+released interface,1,config,43,True,True
+released interface,1,test,41,True,False
+released interface,1,archive,43,True,True
++goal to argument net,1,log,43,True,True
++goal to argument net,1,summary,44,True,False
++goal to argument net,1,refactor,44,True,False
++goal to argument net,1,deploy,44,True,True
++goal to argument net,1,config,43,True,False
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,44,True,True
++goal to argument net,1,log,42,True,False
++goal to argument net,1,summary,44,True,False
++goal to argument net,1,refactor,44,True,False
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,43,True,True
++goal to argument net,1,archive,43,True,False
++goal to argument net,1,log,41,True,False
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,43,True,False
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,41,True,True
++goal to argument net,1,archive,44,True,True
++goal to argument net,1,log,43,True,True
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,46,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,45,True,False
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,43,True,True
++goal to argument net,1,test,43,True,False
++goal to argument net,1,archive,43,True,True
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,45,True,False
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,44,True,False
++goal to argument net,1,archive,44,True,True
++goal to argument net,1,log,44,True,False
++goal to argument net,1,summary,44,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,42,True,False
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,43,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,45,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,41,True,False
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,43,True,True
++goal to argument net,1,archive,45,True,False
++goal to argument net,1,log,42,True,False
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,43,True,False
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,44,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,43,True,True
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,44,True,False
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,43,True,True
++goal to argument net,1,test,45,True,False
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,43,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,43,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,44,True,True
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,41,True,False
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,43,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,43,True,False
++goal to argument net,1,refactor,42,True,False
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,44,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,43,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,44,True,False
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,45,True,False
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,44,True,False
++goal to argument net,1,summary,45,True,False
++goal to argument net,1,refactor,43,True,True
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,41,True,False
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,43,True,False
++goal to argument net,1,summary,45,True,False
++goal to argument net,1,refactor,43,True,False
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,45,True,False
++goal to argument net,1,test,44,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,44,True,True
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,45,True,True
++goal to argument net,1,deploy,44,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,44,True,False
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,45,True,False
++goal to argument net,1,refactor,43,True,True
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,42,True,False
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,43,True,True
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,42,True,False
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,41,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,44,True,True
++goal to argument net,1,summary,46,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,44,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,43,True,False
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,41,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,42,True,False
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,43,True,False
++goal to argument net,1,test,43,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,43,True,True
++goal to argument net,1,summary,43,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,41,True,False
++goal to argument net,1,test,44,True,True
++goal to argument net,1,archive,44,True,True
++goal to argument net,1,log,43,True,False
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,43,True,False
++goal to argument net,1,deploy,45,True,True
++goal to argument net,1,config,42,True,False
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,42,True,False
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,43,True,True
++goal to argument net,1,archive,43,True,True
++goal to argument net,1,log,44,True,False
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,45,True,True
++goal to argument net,1,config,41,True,False
++goal to argument net,1,test,41,True,True
++goal to argument net,1,archive,43,True,False
++goal to argument net,1,log,42,True,False
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,43,True,True
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,44,True,True
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,43,True,False
++goal to argument net,1,test,43,True,True
++goal to argument net,1,archive,44,True,False
++goal to argument net,1,log,43,True,False
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,43,True,False
++goal to argument net,1,deploy,44,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,41,True,False
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,46,True,False
++goal to argument net,1,refactor,45,True,True
++goal to argument net,1,deploy,44,True,False
++goal to argument net,1,config,42,True,False
++goal to argument net,1,test,42,True,False
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,43,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,43,True,True
++goal to argument net,1,archive,44,True,True
++goal to argument net,1,log,43,True,False
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,42,True,False
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,42,True,False
++goal to argument net,1,test,42,True,False
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,44,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,44,True,False
++goal to argument net,1,test,43,True,True
++goal to argument net,1,archive,44,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,44,True,False
++goal to argument net,1,refactor,43,True,True
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,45,True,False
++goal to argument net,1,test,43,True,False
++goal to argument net,1,archive,43,True,True
++goal to argument net,1,log,41,True,False
++goal to argument net,1,summary,44,True,False
++goal to argument net,1,refactor,42,True,False
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,44,True,True
++goal to argument net,1,test,42,True,False
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,44,True,False
++goal to argument net,1,summary,43,True,False
++goal to argument net,1,refactor,43,True,True
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,46,True,True
++goal to argument net,1,test,45,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,41,True,False
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,44,True,False
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,43,True,False
++goal to argument net,1,config,45,True,True
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,42,True,False
++goal to argument net,1,summary,43,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,44,True,True
++goal to argument net,1,config,43,True,True
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,43,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,43,True,True
++goal to argument net,1,test,43,True,True
++goal to argument net,1,archive,43,True,True
++goal to argument net,1,log,45,True,False
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,42,True,False
++goal to argument net,1,deploy,44,True,True
++goal to argument net,1,config,44,True,False
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,45,True,True
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,44,True,True
++goal to argument net,1,test,41,True,True
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,43,True,False
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,44,True,True
++goal to argument net,1,test,44,True,False
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,43,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,41,True,True
++goal to argument net,1,archive,44,True,True
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,43,True,False
++goal to argument net,1,refactor,45,True,False
++goal to argument net,1,deploy,45,True,True
++goal to argument net,1,config,43,True,True
++goal to argument net,1,test,46,True,False
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,43,True,False
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,41,True,False
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,43,True,True
++goal to argument net,1,test,41,True,True
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,42,True,False
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,43,True,False
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,43,True,False
++goal to argument net,1,test,41,True,True
++goal to argument net,1,archive,41,True,True
++goal to argument net,1,log,44,True,True
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,43,True,False
++goal to argument net,1,deploy,44,True,True
++goal to argument net,1,config,42,True,False
++goal to argument net,1,test,41,True,True
++goal to argument net,1,archive,43,True,True
++goal to argument net,1,log,43,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,43,True,False
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,41,True,False
++goal to argument net,1,archive,43,True,True
++goal to argument net,1,log,43,True,False
++goal to argument net,1,summary,42,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,45,True,False
++goal to argument net,1,test,42,True,True
++goal to argument net,1,archive,43,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,45,True,False
++goal to argument net,1,refactor,45,True,False
++goal to argument net,1,deploy,41,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,43,True,False
++goal to argument net,1,archive,43,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,44,True,False
++goal to argument net,1,refactor,43,True,True
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,41,True,True
++goal to argument net,1,test,41,True,False
++goal to argument net,1,archive,46,True,True
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,43,True,True
++goal to argument net,1,deploy,43,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,44,True,True
++goal to argument net,1,archive,42,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,41,True,True
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,42,True,True
++goal to argument net,1,test,46,True,False
++goal to argument net,1,archive,44,True,False
++goal to argument net,1,log,41,True,False
++goal to argument net,1,summary,44,True,False
++goal to argument net,1,refactor,45,True,False
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,44,True,False
++goal to argument net,1,test,44,True,False
++goal to argument net,1,archive,41,True,False
++goal to argument net,1,log,42,True,True
++goal to argument net,1,summary,44,True,False
++goal to argument net,1,refactor,43,True,False
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,41,True,False
++goal to argument net,1,test,44,True,False
++goal to argument net,1,archive,43,True,True
++goal to argument net,1,log,41,True,True
++goal to argument net,1,summary,41,True,False
++goal to argument net,1,refactor,42,True,True
++goal to argument net,1,deploy,42,True,True
++goal to argument net,1,config,43,True,True
++goal to argument net,1,test,41,True,True
++goal to argument net,1,archive,43,True,True
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,44,True,False
++file name from goal,1,refactor,44,True,False
++file name from goal,1,deploy,44,True,False
++file name from goal,1,config,43,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,44,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,44,True,False
++file name from goal,1,refactor,44,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,41,True,True
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,43,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,44,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,46,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,45,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,43,True,False
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,43,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,45,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,44,True,False
++file name from goal,1,archive,44,True,False
++file name from goal,1,log,44,True,False
++file name from goal,1,summary,44,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,43,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,45,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,42,True,True
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,45,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,44,True,True
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,44,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,43,True,True
++file name from goal,1,test,45,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,43,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,44,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,43,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,44,True,False
++file name from goal,1,archive,42,True,True
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,44,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,45,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,44,True,True
++file name from goal,1,summary,45,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,45,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,45,True,False
++file name from goal,1,test,44,True,False
++file name from goal,1,archive,42,True,True
++file name from goal,1,log,44,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,45,True,False
++file name from goal,1,deploy,44,True,False
++file name from goal,1,config,42,True,True
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,44,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,45,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,42,True,True
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,44,True,False
++file name from goal,1,summary,46,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,44,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,43,True,False
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,43,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,44,True,False
++file name from goal,1,archive,44,True,True
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,45,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,43,True,True
++file name from goal,1,log,44,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,45,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,43,True,True
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,43,True,False
++file name from goal,1,test,42,True,True
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,44,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,43,True,False
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,44,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,44,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,46,True,False
++file name from goal,1,refactor,45,True,False
++file name from goal,1,deploy,44,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,43,True,True
++file name from goal,1,archive,44,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,42,True,True
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,44,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,44,True,False
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,44,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,44,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,45,True,False
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,43,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,44,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,44,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,44,True,False
++file name from goal,1,summary,43,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,46,True,False
++file name from goal,1,test,45,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,42,True,True
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,42,True,True
++file name from goal,1,log,44,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,45,True,True
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,43,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,44,True,False
++file name from goal,1,config,43,True,True
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,41,True,True
++file name from goal,1,summary,43,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,43,True,False
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,43,True,False
++file name from goal,1,log,45,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,44,True,False
++file name from goal,1,config,44,True,False
++file name from goal,1,test,42,True,True
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,45,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,44,True,True
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,44,True,False
++file name from goal,1,test,44,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,41,True,True
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,44,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,43,True,False
++file name from goal,1,refactor,45,True,False
++file name from goal,1,deploy,45,True,False
++file name from goal,1,config,43,True,False
++file name from goal,1,test,46,True,False
++file name from goal,1,archive,42,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,43,True,False
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,43,True,False
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,44,True,True
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,44,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,43,True,False
++file name from goal,1,log,43,True,True
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,43,True,False
++file name from goal,1,log,43,True,False
++file name from goal,1,summary,42,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,45,True,False
++file name from goal,1,test,42,True,False
++file name from goal,1,archive,43,True,True
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,45,True,False
++file name from goal,1,refactor,45,True,False
++file name from goal,1,deploy,41,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,43,True,False
++file name from goal,1,archive,43,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,44,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,46,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,43,True,False
++file name from goal,1,config,42,True,True
++file name from goal,1,test,44,True,False
++file name from goal,1,archive,42,True,True
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,41,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,42,True,False
++file name from goal,1,test,46,True,False
++file name from goal,1,archive,44,True,False
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,44,True,False
++file name from goal,1,refactor,45,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,44,True,False
++file name from goal,1,test,44,True,False
++file name from goal,1,archive,41,True,False
++file name from goal,1,log,42,True,False
++file name from goal,1,summary,44,True,False
++file name from goal,1,refactor,43,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,41,True,False
++file name from goal,1,test,44,True,False
++file name from goal,1,archive,43,True,True
++file name from goal,1,log,41,True,False
++file name from goal,1,summary,41,True,False
++file name from goal,1,refactor,42,True,False
++file name from goal,1,deploy,42,True,False
++file name from goal,1,config,43,True,True
++file name from goal,1,test,41,True,False
++file name from goal,1,archive,43,True,True
+both,1,log,43,True,True
+both,1,summary,44,True,True
+both,1,refactor,44,True,False
+both,1,deploy,44,True,True
+both,1,config,43,True,False
+both,1,test,42,True,True
+both,1,archive,44,True,True
+both,1,log,42,True,False
+both,1,summary,44,True,True
+both,1,refactor,44,True,False
+both,1,deploy,42,True,True
+both,1,config,41,True,True
+both,1,test,43,True,True
+both,1,archive,43,True,False
+both,1,log,41,True,False
+both,1,summary,42,True,True
+both,1,refactor,43,True,False
+both,1,deploy,42,True,True
+both,1,config,41,True,True
+both,1,test,41,True,True
+both,1,archive,44,True,True
+both,1,log,43,True,True
+both,1,summary,42,True,True
+both,1,refactor,42,True,True
+both,1,deploy,46,True,True
+both,1,config,41,True,True
+both,1,test,42,True,True
+both,1,archive,42,True,True
+both,1,log,41,True,True
+both,1,summary,42,True,True
+both,1,refactor,45,True,False
+both,1,deploy,43,True,True
+both,1,config,43,True,True
+both,1,test,43,True,False
+both,1,archive,43,True,True
+both,1,log,42,True,True
+both,1,summary,41,True,True
+both,1,refactor,45,True,False
+both,1,deploy,41,True,True
+both,1,config,42,True,True
+both,1,test,44,True,False
+both,1,archive,44,True,True
+both,1,log,44,True,False
+both,1,summary,44,True,True
+both,1,refactor,42,True,True
+both,1,deploy,41,True,True
+both,1,config,41,True,True
+both,1,test,42,True,False
+both,1,archive,41,True,True
+both,1,log,42,True,True
+both,1,summary,43,True,True
+both,1,refactor,41,True,True
+both,1,deploy,45,True,True
+both,1,config,42,True,True
+both,1,test,41,True,False
+both,1,archive,41,True,True
+both,1,log,42,True,True
+both,1,summary,41,True,True
+both,1,refactor,42,True,True
+both,1,deploy,42,True,True
+both,1,config,42,True,True
+both,1,test,43,True,True
+both,1,archive,45,True,False
+both,1,log,42,True,False
+both,1,summary,42,True,True
+both,1,refactor,43,True,False
+both,1,deploy,42,True,True
+both,1,config,41,True,True
+both,1,test,44,True,True
+both,1,archive,42,True,True
+both,1,log,41,True,True
+both,1,summary,41,True,True
+both,1,refactor,43,True,True
+both,1,deploy,41,True,True
+both,1,config,41,True,True
+both,1,test,44,True,False
+both,1,archive,41,True,True
+both,1,log,41,True,True
+both,1,summary,41,True,True
+both,1,refactor,41,True,True
+both,1,deploy,43,True,True
+both,1,config,43,True,True
+both,1,test,45,True,False
+both,1,archive,41,True,True
+both,1,log,42,True,True
+both,1,summary,43,True,True
+both,1,refactor,41,True,True
+both,1,deploy,41,True,True
+both,1,config,41,True,True
+both,1,test,43,True,True
+both,1,archive,42,True,True
+both,1,log,44,True,True
+both,1,summary,42,True,True
+both,1,refactor,41,True,False
+both,1,deploy,42,True,True
+both,1,config,42,True,True
+both,1,test,43,True,True
+both,1,archive,42,True,True
+both,1,log,42,True,True
+both,1,summary,43,True,True
+both,1,refactor,42,True,False
+both,1,deploy,43,True,True
+both,1,config,41,True,True
+both,1,test,44,True,True
+both,1,archive,42,True,True
+both,1,log,43,True,True
+both,1,summary,41,True,True
+both,1,refactor,44,True,False
+both,1,deploy,43,True,True
+both,1,config,41,True,True
+both,1,test,45,True,False
+both,1,archive,42,True,True
+both,1,log,44,True,False
+both,1,summary,45,True,True
+both,1,refactor,43,True,True
+both,1,deploy,41,True,True
+both,1,config,41,True,False
+both,1,test,42,True,True
+both,1,archive,41,True,True
+both,1,log,43,True,False
+both,1,summary,45,True,True
+both,1,refactor,43,True,False
+both,1,deploy,43,True,True
+both,1,config,45,True,False
+both,1,test,44,True,True
+both,1,archive,42,True,True
+both,1,log,44,True,True
+both,1,summary,42,True,True
+both,1,refactor,45,True,True
+both,1,deploy,44,True,True
+both,1,config,42,True,True
+both,1,test,42,True,True
+both,1,archive,44,True,False
+both,1,log,42,True,True
+both,1,summary,45,True,True
+both,1,refactor,43,True,True
+both,1,deploy,43,True,True
+both,1,config,41,True,True
+both,1,test,42,True,False
+both,1,archive,42,True,True
+both,1,log,43,True,True
+both,1,summary,42,True,True
+both,1,refactor,42,True,False
+both,1,deploy,43,True,True
+both,1,config,42,True,True
+both,1,test,41,True,True
+both,1,archive,42,True,True
+both,1,log,44,True,True
+both,1,summary,46,True,True
+both,1,refactor,41,True,True
+both,1,deploy,44,True,True
+both,1,config,42,True,True
+both,1,test,42,True,True
+both,1,archive,42,True,True
+both,1,log,41,True,True
+both,1,summary,41,True,True
+both,1,refactor,43,True,False
+both,1,deploy,43,True,True
+both,1,config,42,True,True
+both,1,test,42,True,True
+both,1,archive,42,True,True
+both,1,log,41,True,True
+both,1,summary,41,True,True
+both,1,refactor,42,True,True
+both,1,deploy,43,True,True
+both,1,config,42,True,True
+both,1,test,41,True,True
+both,1,archive,42,True,True
+both,1,log,42,True,True
+both,1,summary,41,True,True
+both,1,refactor,42,True,False
+both,1,deploy,42,True,True
+both,1,config,43,True,False
+both,1,test,43,True,True
+both,1,archive,42,True,True
+both,1,log,43,True,True
+both,1,summary,43,True,True
+both,1,refactor,41,True,True
+both,1,deploy,43,True,True
+both,1,config,41,True,False
+both,1,test,44,True,True
+both,1,archive,44,True,True
+both,1,log,43,True,False
+both,1,summary,42,True,True
+both,1,refactor,43,True,False
+both,1,deploy,45,True,True
+both,1,config,42,True,False
+both,1,test,42,True,True
+both,1,archive,42,True,True
+both,1,log,41,True,True
+both,1,summary,42,True,True
+both,1,refactor,42,True,False
+both,1,deploy,41,True,True
+both,1,config,42,True,True
+both,1,test,43,True,True
+both,1,archive,43,True,True
+both,1,log,44,True,False
+both,1,summary,42,True,True
+both,1,refactor,42,True,True
+both,1,deploy,45,True,True
+both,1,config,41,True,False
+both,1,test,41,True,True
+both,1,archive,43,True,False
+both,1,log,42,True,False
+both,1,summary,41,True,True
+both,1,refactor,41,True,True
+both,1,deploy,43,True,True
+both,1,config,43,True,True
+both,1,test,42,True,True
+both,1,archive,42,True,True
+both,1,log,41,True,True
+both,1,summary,41,True,True
+both,1,refactor,44,True,True
+both,1,deploy,42,True,True
+both,1,config,43,True,False
+both,1,test,43,True,True
+both,1,archive,44,True,False
+both,1,log,43,True,False
+both,1,summary,42,True,True
+both,1,refactor,43,True,False
+both,1,deploy,44,True,True
+both,1,config,41,True,True
+both,1,test,41,True,False
+both,1,archive,41,True,True
+both,1,log,42,True,True
+both,1,summary,46,True,True
+both,1,refactor,45,True,True
+both,1,deploy,44,True,False
+both,1,config,42,True,False
+both,1,test,42,True,False
+both,1,archive,42,True,True
+both,1,log,43,True,True
+both,1,summary,41,True,True
+both,1,refactor,41,True,True
+both,1,deploy,43,True,True
+both,1,config,42,True,True
+both,1,test,43,True,True
+both,1,archive,44,True,True
+both,1,log,43,True,False
+both,1,summary,42,True,True
+both,1,refactor,42,True,False
+both,1,deploy,41,True,True
+both,1,config,42,True,False
+both,1,test,42,True,False
+both,1,archive,42,True,True
+both,1,log,42,True,True
+both,1,summary,44,True,True
+both,1,refactor,42,True,True
+both,1,deploy,42,True,True
+both,1,config,44,True,False
+both,1,test,43,True,True
+both,1,archive,44,True,True
+both,1,log,41,True,True
+both,1,summary,44,True,True
+both,1,refactor,43,True,True
+both,1,deploy,41,True,True
+both,1,config,45,True,False
+both,1,test,43,True,False
+both,1,archive,43,True,True
+both,1,log,41,True,False
+both,1,summary,44,True,True
+both,1,refactor,42,True,False
+both,1,deploy,42,True,True
+both,1,config,44,True,True
+both,1,test,42,True,False
+both,1,archive,42,True,True
+both,1,log,44,True,False
+both,1,summary,43,True,True
+both,1,refactor,43,True,True
+both,1,deploy,42,True,True
+both,1,config,46,True,True
+both,1,test,45,True,True
+both,1,archive,42,True,True
+both,1,log,41,True,True
+both,1,summary,42,True,True
+both,1,refactor,42,True,True
+both,1,deploy,42,True,True
+both,1,config,42,True,True
+both,1,test,41,True,False
+both,1,archive,42,True,True
+both,1,log,44,True,False
+both,1,summary,41,True,True
+both,1,refactor,42,True,True
+both,1,deploy,43,True,False
+both,1,config,45,True,True
+both,1,test,42,True,True
+both,1,archive,41,True,True
+both,1,log,42,True,False
+both,1,summary,43,True,True
+both,1,refactor,41,True,True
+both,1,deploy,44,True,True
+both,1,config,43,True,True
+both,1,test,42,True,True
+both,1,archive,41,True,True
+both,1,log,41,True,True
+both,1,summary,43,True,True
+both,1,refactor,41,True,True
+both,1,deploy,41,True,True
+both,1,config,43,True,True
+both,1,test,43,True,True
+both,1,archive,43,True,True
+both,1,log,45,True,False
+both,1,summary,41,True,True
+both,1,refactor,42,True,False
+both,1,deploy,44,True,True
+both,1,config,44,True,False
+both,1,test,42,True,True
+both,1,archive,42,True,True
+both,1,log,45,True,True
+both,1,summary,42,True,True
+both,1,refactor,41,True,True
+both,1,deploy,43,True,True
+both,1,config,44,True,True
+both,1,test,41,True,True
+both,1,archive,41,True,True
+both,1,log,43,True,False
+both,1,summary,41,True,True
+both,1,refactor,42,True,True
+both,1,deploy,43,True,True
+both,1,config,44,True,True
+both,1,test,44,True,False
+both,1,archive,42,True,True
+both,1,log,43,True,True
+both,1,summary,41,True,True
+both,1,refactor,42,True,True
+both,1,deploy,41,True,True
+both,1,config,41,True,True
+both,1,test,41,True,True
+both,1,archive,44,True,True
+both,1,log,42,True,True
+both,1,summary,43,True,True
+both,1,refactor,45,True,False
+both,1,deploy,45,True,True
+both,1,config,43,True,True
+both,1,test,46,True,False
+both,1,archive,42,True,True
+both,1,log,43,True,False
+both,1,summary,42,True,True
+both,1,refactor,41,True,False
+both,1,deploy,41,True,True
+both,1,config,43,True,True
+both,1,test,41,True,True
+both,1,archive,41,True,True
+both,1,log,42,True,False
+both,1,summary,41,True,True
+both,1,refactor,43,True,False
+both,1,deploy,42,True,True
+both,1,config,43,True,False
+both,1,test,41,True,True
+both,1,archive,41,True,True
+both,1,log,44,True,True
+both,1,summary,42,True,True
+both,1,refactor,43,True,False
+both,1,deploy,44,True,True
+both,1,config,42,True,False
+both,1,test,41,True,True
+both,1,archive,43,True,True
+both,1,log,43,True,True
+both,1,summary,41,True,True
+both,1,refactor,43,True,False
+both,1,deploy,41,True,True
+both,1,config,41,True,True
+both,1,test,41,True,False
+both,1,archive,43,True,True
+both,1,log,43,True,False
+both,1,summary,42,True,True
+both,1,refactor,41,True,True
+both,1,deploy,42,True,True
+both,1,config,45,True,False
+both,1,test,42,True,True
+both,1,archive,43,True,True
+both,1,log,41,True,True
+both,1,summary,45,True,True
+both,1,refactor,45,True,False
+both,1,deploy,41,True,True
+both,1,config,41,True,True
+both,1,test,43,True,False
+both,1,archive,43,True,True
+both,1,log,41,True,True
+both,1,summary,44,True,True
+both,1,refactor,43,True,True
+both,1,deploy,42,True,True
+both,1,config,41,True,True
+both,1,test,41,True,False
+both,1,archive,46,True,True
+both,1,log,42,True,True
+both,1,summary,41,True,True
+both,1,refactor,43,True,True
+both,1,deploy,43,True,True
+both,1,config,42,True,True
+both,1,test,44,True,True
+both,1,archive,42,True,True
+both,1,log,41,True,True
+both,1,summary,41,True,True
+both,1,refactor,41,True,True
+both,1,deploy,42,True,True
+both,1,config,42,True,True
+both,1,test,46,True,False
+both,1,archive,44,True,False
+both,1,log,41,True,False
+both,1,summary,44,True,True
+both,1,refactor,45,True,False
+both,1,deploy,42,True,True
+both,1,config,44,True,False
+both,1,test,44,True,False
+both,1,archive,41,True,False
+both,1,log,42,True,True
+both,1,summary,44,True,True
+both,1,refactor,43,True,False
+both,1,deploy,42,True,True
+both,1,config,41,True,False
+both,1,test,44,True,False
+both,1,archive,43,True,True
+both,1,log,41,True,True
+both,1,summary,41,True,True
+both,1,refactor,42,True,True
+both,1,deploy,42,True,True
+both,1,config,43,True,True
+both,1,test,41,True,True
+both,1,archive,43,True,True
+released interface,2,log,44,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,41,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,43,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,45,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,44,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,43,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,41,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,True
+released interface,2,log,43,True,False
+released interface,2,summary,44,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,42,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,44,True,False
+released interface,2,log,44,True,False
+released interface,2,summary,43,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,43,True,False
+released interface,2,test,44,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,42,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,45,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,41,True,False
+released interface,2,test,41,True,True
+released interface,2,archive,46,True,True
+released interface,2,log,41,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,44,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,43,True,False
+released interface,2,summary,43,True,False
+released interface,2,refactor,43,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,42,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,44,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,41,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,43,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,43,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,43,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,44,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,41,True,False
+released interface,2,test,45,True,False
+released interface,2,archive,44,True,False
+released interface,2,log,44,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,42,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,44,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,43,True,True
+released interface,2,test,43,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,43,True,False
+released interface,2,test,45,True,True
+released interface,2,archive,43,True,False
+released interface,2,log,43,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,44,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,42,True,True
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,44,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,43,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,46,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,42,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,44,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,41,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,43,True,False
+released interface,2,summary,46,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,42,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,47,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,41,True,False
+released interface,2,test,44,True,False
+released interface,2,archive,44,True,False
+released interface,2,log,42,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,46,True,False
+released interface,2,test,41,True,True
+released interface,2,archive,42,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,43,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,41,True,False
+released interface,2,test,41,True,True
+released interface,2,archive,41,True,False
+released interface,2,log,42,True,True
+released interface,2,summary,42,True,False
+released interface,2,refactor,46,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,43,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,43,True,False
+released interface,2,log,43,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,42,True,True
+released interface,2,test,41,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,42,True,True
+released interface,2,summary,45,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,43,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,44,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,43,True,False
+released interface,2,test,41,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,43,True,True
+released interface,2,summary,43,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,42,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,True
+released interface,2,log,42,True,True
+released interface,2,summary,41,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,42,True,False
+released interface,2,test,41,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,42,True,False
+released interface,2,summary,44,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,42,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,43,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,43,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,46,True,False
+released interface,2,test,41,True,False
+released interface,2,archive,45,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,43,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,42,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,44,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,43,True,False
+released interface,2,summary,43,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,42,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,41,True,False
+released interface,2,test,41,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,45,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,45,True,False
+released interface,2,test,41,True,True
+released interface,2,archive,41,True,False
+released interface,2,log,44,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,42,True,False
+released interface,2,test,41,True,True
+released interface,2,archive,41,True,False
+released interface,2,log,42,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,43,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,41,True,False
+released interface,2,test,41,True,True
+released interface,2,archive,42,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,41,True,False
+released interface,2,test,41,True,True
+released interface,2,archive,42,True,False
+released interface,2,log,42,True,False
+released interface,2,summary,43,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,45,True,False
+released interface,2,config,43,True,True
+released interface,2,test,42,True,False
+released interface,2,archive,43,True,False
+released interface,2,log,44,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,41,True,False
+released interface,2,test,41,True,True
+released interface,2,archive,42,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,43,True,False
+released interface,2,test,45,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,44,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,43,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,42,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,46,True,True
+released interface,2,log,42,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,44,True,False
+released interface,2,test,41,True,True
+released interface,2,archive,43,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,45,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,41,True,True
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,42,True,False
+released interface,2,test,43,True,True
+released interface,2,archive,42,True,True
+released interface,2,log,42,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,42,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,44,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,42,True,False
+released interface,2,test,41,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,43,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,43,True,False
+released interface,2,test,44,True,False
+released interface,2,archive,43,True,False
+released interface,2,log,42,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,44,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,41,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,43,True,False
+released interface,2,summary,43,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,42,True,True
+released interface,2,test,41,True,True
+released interface,2,archive,41,True,False
+released interface,2,log,44,True,False
+released interface,2,summary,45,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,43,True,True
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,44,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,41,True,False
+released interface,2,test,44,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,41,True,False
+released interface,2,test,44,True,False
+released interface,2,archive,45,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,43,True,False
+released interface,2,config,43,True,False
+released interface,2,test,44,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,44,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,45,True,False
+released interface,2,test,44,True,False
+released interface,2,archive,46,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,44,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,41,True,False
+released interface,2,test,44,True,False
+released interface,2,archive,41,True,False
+released interface,2,log,41,True,False
+released interface,2,summary,43,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,41,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,45,True,True
+released interface,2,summary,41,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,44,True,False
+released interface,2,config,45,True,False
+released interface,2,test,44,True,False
+released interface,2,archive,43,True,False
+released interface,2,log,42,True,True
+released interface,2,summary,41,True,False
+released interface,2,refactor,41,True,False
+released interface,2,deploy,41,True,False
+released interface,2,config,41,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,False
+released interface,2,log,42,True,False
+released interface,2,summary,41,True,False
+released interface,2,refactor,42,True,False
+released interface,2,deploy,45,True,False
+released interface,2,config,41,True,False
+released interface,2,test,42,True,False
+released interface,2,archive,44,True,False
+released interface,2,log,42,True,False
+released interface,2,summary,42,True,False
+released interface,2,refactor,44,True,False
+released interface,2,deploy,42,True,False
+released interface,2,config,43,True,False
+released interface,2,test,43,True,False
+released interface,2,archive,42,True,False
++goal to argument net,2,log,44,True,False
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,42,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,42,True,False
++goal to argument net,2,archive,43,True,True
++goal to argument net,2,log,41,True,False
++goal to argument net,2,summary,45,True,False
++goal to argument net,2,refactor,42,True,False
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,44,True,True
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,43,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,42,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,43,True,True
++goal to argument net,2,summary,44,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,44,True,True
++goal to argument net,2,log,44,True,True
++goal to argument net,2,summary,43,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,44,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,42,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,45,True,False
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,46,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,42,True,False
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,44,True,True
++goal to argument net,2,test,43,True,False
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,43,True,False
++goal to argument net,2,summary,43,True,False
++goal to argument net,2,refactor,43,True,False
++goal to argument net,2,deploy,43,True,False
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,42,True,False
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,44,True,False
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,42,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,43,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,43,True,False
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,43,True,False
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,44,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,45,True,False
++goal to argument net,2,archive,44,True,True
++goal to argument net,2,log,44,True,False
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,44,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,False
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,43,True,False
++goal to argument net,2,test,45,True,True
++goal to argument net,2,archive,43,True,True
++goal to argument net,2,log,43,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,44,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,43,True,False
++goal to argument net,2,archive,42,True,False
++goal to argument net,2,log,44,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,43,True,True
++goal to argument net,2,deploy,42,True,True
++goal to argument net,2,config,46,True,False
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,42,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,44,True,False
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,43,True,False
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,43,True,True
++goal to argument net,2,summary,46,True,False
++goal to argument net,2,refactor,41,True,False
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,42,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,41,True,False
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,47,True,True
++goal to argument net,2,deploy,42,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,44,True,False
++goal to argument net,2,archive,44,True,True
++goal to argument net,2,log,42,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,46,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,43,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,42,True,False
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,46,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,42,True,True
++goal to argument net,2,archive,43,True,True
++goal to argument net,2,log,43,True,False
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,42,True,False
++goal to argument net,2,summary,45,True,False
++goal to argument net,2,refactor,42,True,False
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,43,True,False
++goal to argument net,2,test,42,True,False
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,44,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,44,True,False
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,43,True,True
++goal to argument net,2,summary,43,True,False
++goal to argument net,2,refactor,41,True,False
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,42,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,42,True,True
++goal to argument net,2,summary,44,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,42,True,True
++goal to argument net,2,archive,43,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,43,True,False
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,46,True,False
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,45,True,False
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,43,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,42,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,42,True,False
++goal to argument net,2,archive,41,True,False
++goal to argument net,2,log,41,True,False
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,44,True,True
++goal to argument net,2,test,42,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,43,True,True
++goal to argument net,2,summary,43,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,42,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,45,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,45,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,44,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,False
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,42,True,False
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,42,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,43,True,False
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,42,True,True
++goal to argument net,2,summary,43,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,45,True,True
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,42,True,True
++goal to argument net,2,archive,43,True,False
++goal to argument net,2,log,44,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,41,True,False
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,45,True,False
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,44,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,43,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,46,True,True
++goal to argument net,2,log,42,True,False
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,44,True,False
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,43,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,42,True,True
++goal to argument net,2,config,45,True,True
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,False
++goal to argument net,2,deploy,42,True,False
++goal to argument net,2,config,42,True,False
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,42,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,42,True,False
++goal to argument net,2,deploy,42,True,True
++goal to argument net,2,config,42,True,False
++goal to argument net,2,test,43,True,False
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,44,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,43,True,False
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,44,True,False
++goal to argument net,2,archive,43,True,True
++goal to argument net,2,log,42,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,44,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,42,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,43,True,False
++goal to argument net,2,summary,43,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,42,True,True
++goal to argument net,2,test,41,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,44,True,False
++goal to argument net,2,summary,45,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,43,True,True
++goal to argument net,2,archive,42,True,False
++goal to argument net,2,log,41,True,False
++goal to argument net,2,summary,44,True,False
++goal to argument net,2,refactor,42,True,False
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,44,True,True
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,44,True,False
++goal to argument net,2,archive,45,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,43,True,True
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,44,True,False
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,44,True,False
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,42,True,False
++goal to argument net,2,config,45,True,True
++goal to argument net,2,test,44,True,False
++goal to argument net,2,archive,46,True,True
++goal to argument net,2,log,41,True,True
++goal to argument net,2,summary,44,True,False
++goal to argument net,2,refactor,41,True,True
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,44,True,True
++goal to argument net,2,archive,41,True,True
++goal to argument net,2,log,41,True,False
++goal to argument net,2,summary,43,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,42,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,43,True,False
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,45,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,44,True,True
++goal to argument net,2,config,45,True,True
++goal to argument net,2,test,44,True,False
++goal to argument net,2,archive,43,True,True
++goal to argument net,2,log,42,True,True
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,41,True,False
++goal to argument net,2,deploy,41,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,43,True,False
++goal to argument net,2,archive,42,True,True
++goal to argument net,2,log,42,True,False
++goal to argument net,2,summary,41,True,False
++goal to argument net,2,refactor,42,True,True
++goal to argument net,2,deploy,45,True,True
++goal to argument net,2,config,41,True,True
++goal to argument net,2,test,42,True,True
++goal to argument net,2,archive,44,True,True
++goal to argument net,2,log,42,True,False
++goal to argument net,2,summary,42,True,False
++goal to argument net,2,refactor,44,True,False
++goal to argument net,2,deploy,42,True,False
++goal to argument net,2,config,43,True,True
++goal to argument net,2,test,43,True,False
++goal to argument net,2,archive,42,True,True
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,43,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,45,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,44,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,43,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,True
++file name from goal,2,log,43,True,False
++file name from goal,2,summary,44,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,44,True,False
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,43,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,43,True,False
++file name from goal,2,test,44,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,45,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,41,True,True
++file name from goal,2,archive,46,True,True
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,44,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,43,True,False
++file name from goal,2,summary,43,True,False
++file name from goal,2,refactor,43,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,43,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,43,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,43,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,44,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,45,True,False
++file name from goal,2,archive,44,True,False
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,44,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,43,True,True
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,43,True,False
++file name from goal,2,test,45,True,True
++file name from goal,2,archive,43,True,False
++file name from goal,2,log,43,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,44,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,42,True,True
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,43,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,46,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,44,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,43,True,False
++file name from goal,2,summary,46,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,47,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,44,True,False
++file name from goal,2,archive,44,True,False
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,46,True,False
++file name from goal,2,test,41,True,True
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,43,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,41,True,True
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,42,True,True
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,46,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,43,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,43,True,False
++file name from goal,2,log,43,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,42,True,True
++file name from goal,2,test,41,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,42,True,True
++file name from goal,2,summary,45,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,43,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,43,True,False
++file name from goal,2,test,41,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,43,True,True
++file name from goal,2,summary,43,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,True
++file name from goal,2,log,42,True,True
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,41,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,44,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,43,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,43,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,46,True,False
++file name from goal,2,test,41,True,False
++file name from goal,2,archive,45,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,43,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,44,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,43,True,False
++file name from goal,2,summary,43,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,41,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,45,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,45,True,False
++file name from goal,2,test,41,True,True
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,41,True,True
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,43,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,41,True,True
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,41,True,True
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,43,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,45,True,False
++file name from goal,2,config,43,True,True
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,43,True,False
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,41,True,True
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,43,True,False
++file name from goal,2,test,45,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,43,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,46,True,True
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,44,True,False
++file name from goal,2,test,41,True,True
++file name from goal,2,archive,43,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,45,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,41,True,True
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,43,True,True
++file name from goal,2,archive,42,True,True
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,44,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,42,True,False
++file name from goal,2,test,41,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,43,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,43,True,False
++file name from goal,2,test,44,True,False
++file name from goal,2,archive,43,True,False
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,44,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,43,True,False
++file name from goal,2,summary,43,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,42,True,True
++file name from goal,2,test,41,True,True
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,45,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,43,True,True
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,44,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,44,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,44,True,False
++file name from goal,2,archive,45,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,43,True,False
++file name from goal,2,config,43,True,False
++file name from goal,2,test,44,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,44,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,45,True,False
++file name from goal,2,test,44,True,False
++file name from goal,2,archive,46,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,44,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,44,True,False
++file name from goal,2,archive,41,True,False
++file name from goal,2,log,41,True,False
++file name from goal,2,summary,43,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,45,True,True
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,44,True,False
++file name from goal,2,config,45,True,False
++file name from goal,2,test,44,True,False
++file name from goal,2,archive,43,True,False
++file name from goal,2,log,42,True,True
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,41,True,False
++file name from goal,2,deploy,41,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,False
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,41,True,False
++file name from goal,2,refactor,42,True,False
++file name from goal,2,deploy,45,True,False
++file name from goal,2,config,41,True,False
++file name from goal,2,test,42,True,False
++file name from goal,2,archive,44,True,False
++file name from goal,2,log,42,True,False
++file name from goal,2,summary,42,True,False
++file name from goal,2,refactor,44,True,False
++file name from goal,2,deploy,42,True,False
++file name from goal,2,config,43,True,False
++file name from goal,2,test,43,True,False
++file name from goal,2,archive,42,True,False
+both,2,log,44,True,False
+both,2,summary,41,True,True
+both,2,refactor,42,True,True
+both,2,deploy,42,True,True
+both,2,config,41,True,True
+both,2,test,42,True,False
+both,2,archive,43,True,True
+both,2,log,41,True,False
+both,2,summary,45,True,True
+both,2,refactor,42,True,False
+both,2,deploy,41,True,True
+both,2,config,44,True,True
+both,2,test,43,True,True
+both,2,archive,41,True,True
+both,2,log,41,True,True
+both,2,summary,43,True,True
+both,2,refactor,41,True,True
+both,2,deploy,42,True,True
+both,2,config,41,True,True
+both,2,test,43,True,True
+both,2,archive,42,True,True
+both,2,log,43,True,True
+both,2,summary,44,True,True
+both,2,refactor,41,True,True
+both,2,deploy,43,True,True
+both,2,config,42,True,True
+both,2,test,43,True,True
+both,2,archive,44,True,True
+both,2,log,44,True,True
+both,2,summary,43,True,True
+both,2,refactor,42,True,True
+both,2,deploy,41,True,True
+both,2,config,43,True,True
+both,2,test,44,True,True
+both,2,archive,42,True,True
+both,2,log,42,True,True
+both,2,summary,42,True,True
+both,2,refactor,45,True,False
+both,2,deploy,43,True,True
+both,2,config,41,True,True
+both,2,test,41,True,True
+both,2,archive,46,True,True
+both,2,log,41,True,True
+both,2,summary,41,True,True
+both,2,refactor,42,True,False
+both,2,deploy,43,True,True
+both,2,config,44,True,True
+both,2,test,43,True,False
+both,2,archive,42,True,True
+both,2,log,43,True,False
+both,2,summary,43,True,True
+both,2,refactor,43,True,False
+both,2,deploy,43,True,False
+both,2,config,42,True,True
+both,2,test,42,True,False
+both,2,archive,41,True,True
+both,2,log,44,True,False
+both,2,summary,42,True,True
+both,2,refactor,41,True,True
+both,2,deploy,43,True,True
+both,2,config,41,True,True
+both,2,test,42,True,True
+both,2,archive,42,True,True
+both,2,log,41,True,True
+both,2,summary,43,True,True
+both,2,refactor,42,True,True
+both,2,deploy,44,True,True
+both,2,config,43,True,True
+both,2,test,43,True,False
+both,2,archive,42,True,True
+both,2,log,43,True,False
+both,2,summary,42,True,True
+both,2,refactor,44,True,True
+both,2,deploy,44,True,True
+both,2,config,41,True,True
+both,2,test,45,True,False
+both,2,archive,44,True,True
+both,2,log,44,True,False
+both,2,summary,42,True,True
+both,2,refactor,41,True,True
+both,2,deploy,44,True,True
+both,2,config,42,True,True
+both,2,test,43,True,True
+both,2,archive,44,True,True
+both,2,log,41,True,True
+both,2,summary,42,True,True
+both,2,refactor,41,True,False
+both,2,deploy,43,True,True
+both,2,config,43,True,True
+both,2,test,43,True,True
+both,2,archive,41,True,True
+both,2,log,41,True,True
+both,2,summary,42,True,True
+both,2,refactor,41,True,True
+both,2,deploy,43,True,True
+both,2,config,43,True,False
+both,2,test,45,True,True
+both,2,archive,43,True,True
+both,2,log,43,True,True
+both,2,summary,41,True,True
+both,2,refactor,44,True,True
+both,2,deploy,41,True,True
+both,2,config,42,True,True
+both,2,test,43,True,False
+both,2,archive,42,True,False
+both,2,log,44,True,True
+both,2,summary,41,True,True
+both,2,refactor,43,True,True
+both,2,deploy,42,True,True
+both,2,config,46,True,False
+both,2,test,43,True,True
+both,2,archive,42,True,True
+both,2,log,42,True,True
+both,2,summary,42,True,True
+both,2,refactor,44,True,False
+both,2,deploy,41,True,True
+both,2,config,41,True,True
+both,2,test,43,True,False
+both,2,archive,41,True,True
+both,2,log,43,True,True
+both,2,summary,46,True,True
+both,2,refactor,41,True,False
+both,2,deploy,43,True,True
+both,2,config,42,True,True
+both,2,test,42,True,True
+both,2,archive,41,True,True
+both,2,log,41,True,False
+both,2,summary,42,True,True
+both,2,refactor,47,True,True
+both,2,deploy,42,True,True
+both,2,config,41,True,True
+both,2,test,44,True,False
+both,2,archive,44,True,True
+both,2,log,42,True,True
+both,2,summary,42,True,True
+both,2,refactor,41,True,True
+both,2,deploy,43,True,True
+both,2,config,46,True,True
+both,2,test,41,True,True
+both,2,archive,42,True,True
+both,2,log,41,True,True
+both,2,summary,42,True,True
+both,2,refactor,43,True,True
+both,2,deploy,44,True,True
+both,2,config,41,True,True
+both,2,test,41,True,True
+both,2,archive,41,True,True
+both,2,log,42,True,False
+both,2,summary,42,True,True
+both,2,refactor,46,True,True
+both,2,deploy,44,True,True
+both,2,config,43,True,True
+both,2,test,42,True,True
+both,2,archive,43,True,True
+both,2,log,43,True,False
+both,2,summary,42,True,True
+both,2,refactor,42,True,True
+both,2,deploy,41,True,True
+both,2,config,42,True,True
+both,2,test,41,True,True
+both,2,archive,41,True,True
+both,2,log,42,True,False
+both,2,summary,45,True,True
+both,2,refactor,42,True,False
+both,2,deploy,44,True,True
+both,2,config,43,True,False
+both,2,test,42,True,False
+both,2,archive,41,True,True
+both,2,log,44,True,True
+both,2,summary,41,True,True
+both,2,refactor,41,True,True
+both,2,deploy,44,True,False
+both,2,config,43,True,True
+both,2,test,41,True,True
+both,2,archive,41,True,True
+both,2,log,43,True,True
+both,2,summary,43,True,True
+both,2,refactor,41,True,False
+both,2,deploy,43,True,True
+both,2,config,42,True,True
+both,2,test,43,True,True
+both,2,archive,42,True,True
+both,2,log,42,True,True
+both,2,summary,41,True,True
+both,2,refactor,42,True,True
+both,2,deploy,43,True,True
+both,2,config,42,True,True
+both,2,test,41,True,True
+both,2,archive,42,True,True
+both,2,log,42,True,True
+both,2,summary,44,True,True
+both,2,refactor,41,True,True
+both,2,deploy,41,True,True
+both,2,config,42,True,True
+both,2,test,42,True,True
+both,2,archive,43,True,True
+both,2,log,41,True,True
+both,2,summary,41,True,True
+both,2,refactor,43,True,False
+both,2,deploy,44,True,True
+both,2,config,46,True,False
+both,2,test,41,True,True
+both,2,archive,45,True,False
+both,2,log,41,True,True
+both,2,summary,43,True,True
+both,2,refactor,42,True,True
+both,2,deploy,42,True,True
+both,2,config,42,True,True
+both,2,test,42,True,False
+both,2,archive,41,True,False
+both,2,log,41,True,False
+both,2,summary,41,True,True
+both,2,refactor,42,True,True
+both,2,deploy,44,True,True
+both,2,config,44,True,True
+both,2,test,42,True,True
+both,2,archive,41,True,True
+both,2,log,43,True,True
+both,2,summary,43,True,True
+both,2,refactor,42,True,True
+both,2,deploy,41,True,True
+both,2,config,42,True,True
+both,2,test,42,True,True
+both,2,archive,42,True,True
+both,2,log,41,True,True
+both,2,summary,42,True,True
+both,2,refactor,41,True,True
+both,2,deploy,44,True,True
+both,2,config,41,True,True
+both,2,test,41,True,True
+both,2,archive,42,True,True
+both,2,log,41,True,True
+both,2,summary,45,True,True
+both,2,refactor,41,True,True
+both,2,deploy,41,True,True
+both,2,config,45,True,True
+both,2,test,41,True,True
+both,2,archive,41,True,True
+both,2,log,44,True,True
+both,2,summary,42,True,True
+both,2,refactor,41,True,False
+both,2,deploy,43,True,True
+both,2,config,42,True,False
+both,2,test,41,True,True
+both,2,archive,41,True,True
+both,2,log,42,True,True
+both,2,summary,42,True,True
+both,2,refactor,43,True,False
+both,2,deploy,41,True,True
+both,2,config,41,True,True
+both,2,test,41,True,True
+both,2,archive,42,True,True
+both,2,log,41,True,True
+both,2,summary,42,True,True
+both,2,refactor,41,True,True
+both,2,deploy,41,True,True
+both,2,config,41,True,True
+both,2,test,41,True,True
+both,2,archive,42,True,True
+both,2,log,42,True,True
+both,2,summary,43,True,True
+both,2,refactor,41,True,True
+both,2,deploy,45,True,True
+both,2,config,43,True,True
+both,2,test,42,True,True
+both,2,archive,43,True,False
+both,2,log,44,True,True
+both,2,summary,42,True,True
+both,2,refactor,42,True,True
+both,2,deploy,41,True,True
+both,2,config,41,True,True
+both,2,test,41,True,True
+both,2,archive,42,True,True
+both,2,log,41,True,False
+both,2,summary,42,True,True
+both,2,refactor,41,True,True
+both,2,deploy,43,True,True
+both,2,config,43,True,True
+both,2,test,45,True,False
+both,2,archive,41,True,True
+both,2,log,44,True,True
+both,2,summary,42,True,True
+both,2,refactor,43,True,True
+both,2,deploy,41,True,True
+both,2,config,42,True,True
+both,2,test,43,True,True
+both,2,archive,46,True,True
+both,2,log,42,True,False
+both,2,summary,41,True,True
+both,2,refactor,42,True,True
+both,2,deploy,41,True,True
+both,2,config,44,True,False
+both,2,test,41,True,True
+both,2,archive,43,True,True
+both,2,log,41,True,True
+both,2,summary,42,True,True
+both,2,refactor,41,True,True
+both,2,deploy,42,True,True
+both,2,config,45,True,True
+both,2,test,43,True,True
+both,2,archive,42,True,True
+both,2,log,41,True,True
+both,2,summary,42,True,True
+both,2,refactor,41,True,False
+both,2,deploy,42,True,False
+both,2,config,42,True,False
+both,2,test,43,True,True
+both,2,archive,42,True,True
+both,2,log,42,True,True
+both,2,summary,41,True,True
+both,2,refactor,42,True,False
+both,2,deploy,42,True,True
+both,2,config,42,True,False
+both,2,test,43,True,False
+both,2,archive,41,True,True
+both,2,log,41,True,True
+both,2,summary,41,True,True
+both,2,refactor,44,True,True
+both,2,deploy,44,True,True
+both,2,config,42,True,True
+both,2,test,41,True,True
+both,2,archive,41,True,True
+both,2,log,43,True,False
+both,2,summary,41,True,True
+both,2,refactor,42,True,True
+both,2,deploy,44,True,True
+both,2,config,43,True,True
+both,2,test,44,True,False
+both,2,archive,43,True,True
+both,2,log,42,True,True
+both,2,summary,41,True,True
+both,2,refactor,44,True,True
+both,2,deploy,41,True,True
+both,2,config,41,True,True
+both,2,test,42,True,True
+both,2,archive,42,True,True
+both,2,log,43,True,False
+both,2,summary,43,True,True
+both,2,refactor,41,True,True
+both,2,deploy,44,True,True
+both,2,config,42,True,True
+both,2,test,41,True,True
+both,2,archive,41,True,True
+both,2,log,44,True,False
+both,2,summary,45,True,True
+both,2,refactor,41,True,True
+both,2,deploy,44,True,True
+both,2,config,43,True,True
+both,2,test,43,True,True
+both,2,archive,42,True,False
+both,2,log,41,True,False
+both,2,summary,44,True,True
+both,2,refactor,42,True,False
+both,2,deploy,41,True,True
+both,2,config,41,True,True
+both,2,test,44,True,True
+both,2,archive,42,True,True
+both,2,log,41,True,True
+both,2,summary,42,True,True
+both,2,refactor,41,True,True
+both,2,deploy,43,True,True
+both,2,config,41,True,True
+both,2,test,44,True,False
+both,2,archive,45,True,True
+both,2,log,41,True,True
+both,2,summary,42,True,True
+both,2,refactor,42,True,True
+both,2,deploy,43,True,True
+both,2,config,43,True,True
+both,2,test,44,True,False
+both,2,archive,42,True,True
+both,2,log,44,True,False
+both,2,summary,41,True,True
+both,2,refactor,41,True,True
+both,2,deploy,42,True,False
+both,2,config,45,True,True
+both,2,test,44,True,False
+both,2,archive,46,True,True
+both,2,log,41,True,True
+both,2,summary,44,True,True
+both,2,refactor,41,True,True
+both,2,deploy,41,True,True
+both,2,config,41,True,True
+both,2,test,44,True,True
+both,2,archive,41,True,True
+both,2,log,41,True,False
+both,2,summary,43,True,True
+both,2,refactor,42,True,True
+both,2,deploy,42,True,True
+both,2,config,41,True,True
+both,2,test,43,True,False
+both,2,archive,42,True,True
+both,2,log,45,True,True
+both,2,summary,41,True,True
+both,2,refactor,42,True,True
+both,2,deploy,44,True,True
+both,2,config,45,True,True
+both,2,test,44,True,False
+both,2,archive,43,True,True
+both,2,log,42,True,True
+both,2,summary,41,True,True
+both,2,refactor,41,True,False
+both,2,deploy,41,True,True
+both,2,config,41,True,True
+both,2,test,43,True,False
+both,2,archive,42,True,True
+both,2,log,42,True,False
+both,2,summary,41,True,True
+both,2,refactor,42,True,True
+both,2,deploy,45,True,True
+both,2,config,41,True,True
+both,2,test,42,True,True
+both,2,archive,44,True,True
+both,2,log,42,True,False
+both,2,summary,42,True,True
+both,2,refactor,44,True,False
+both,2,deploy,42,True,False
+both,2,config,43,True,True
+both,2,test,43,True,False
+both,2,archive,42,True,True

@@ -1,0 +1,23 @@
+\section{What this means for building agents}\label{sec:discussion}
+
+\paragraph{A diagnostic.} Fix a target accuracy, and take the width $d$, handle count $V$, largest scene $N$ and an estimate of $\rho$. (1) If \eqref{eq:converse} rules the target out, no decoder and no routing of the same total width will meet it; the state needs more width or a higher $\rho$. (2) If \eqref{eq:converse} allows it but the matched-filter accuracy \eqref{eq:exact} falls short, the readout may be the limit. A decoder that explains away other objects is worth a factor of two or so in $N$. Larger gains need a change of encoder: graded norms, or one slot per object. (3) If \eqref{eq:exact} already meets the target and grounding still fails, look at the interface, the goal pathway, the training data, or a code that does not bind names to handles. We recommend the finite-size formulas over $\Nlin$ and $\Nch$ themselves, since accuracy at $\Nlin$ is only about 70\%.
+
+Two qualitative messages of the earlier preprint survive. Planning and grounding do dissociate, and some grounding failures cannot be trained away. What changes is which failures those are.
+
+\paragraph{Estimating $\rho$ is the hard part.} For a stochastic latent the finite-state form of Theorem~\ref{thm:converse} is easier to use: a state made of $m$ categorical variables with $c$ classes carries at most $m\log c$ nats. For deterministic floating-point states the information ceiling is far above any practical $N$, and the relevant limit is what a trainable decoder can extract. We therefore make no numerical prediction for DreamerV3 or for transformer language models, unlike the earlier preprint, whose $N^*$ values for those systems assumed the matched-filter scale and a noiseless state.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item Theorems~\ref{thm:achieve}, \ref{thm:readout} and~\ref{thm:sic} assume i.i.d.\ Gaussian codes. Learned codes can be better (orthogonal when $KV\le d$) or worse. Theorem~\ref{thm:converse} and Proposition~\ref{prop:additive} do not need this assumption.
+\item Handles are independent and uniform. Correlated or skewed handles lower the information required and would raise the information ceiling.
+\item The joint decoder of Theorem~\ref{thm:achieve} searches exponentially many scenes. The efficient decoder of Theorem~\ref{thm:sic} loses a constant factor and needs the object set and order to be known.
+\item All agents are small, synthetic and trained on CPU with three seeds. We test no pretrained world model or vision-language-action policy. Whether production agents sit between the two ceilings is open.
+\item The iterative readout knows $N$ and holds an explicit codebook over all names. This suits closed vocabularies of files or tools and would need a generative code for open ones.
+\item Our repair experiment uses the earlier preprint's single-step tasks with fixed target names. It shows that the reported failures were not caused by pooling. It does not show that pooling suffices for harder tasks.
+\end{itemize}
+
+\section{Conclusion}
+Mean pooling does not erase object identity. It superposes objects in a code of finite capacity, a capacity that any noisy state of the same size shares. A matched filter gives out well before that capacity when the state is clean, and that is the scale the earlier $N^*$ measures. Efficient decoders recover part of the gap, and encoders designed for decoding recover more. Deciding how to change an architecture starts with finding out which limit it has hit.
+
+\paragraph{Reproducibility.} Code, raw results and the script that generates every number, table and figure are in \texttt{pooling-ceiling/} of the project repository.
+\paragraph{AI assistance.} An AI agent (Claude) carried out the literature search, derivations, experiments and drafting of this version under the author's direction. The author is responsible for its content.

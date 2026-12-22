@@ -1,38 +1,36 @@
 \section{Setup: what an agent must recover}\label{sec:setup}
 
-A scene contains a set $A$ of $N$ named objects drawn from a universe of $K$ names. Object $a\in A$ carries a \emph{handle} $x_a\in[V]$: the argument an action needs, such as a directory, a snapshot index or a grasp location. Handles are independent and uniform given $A$. The agent's encoder assigns a code $\phi(a,v)\in\R^d$ to each (name, handle) pair and pools,
+A scene contains a set $A$ of $N$ named objects drawn from a universe of $K$ names. Object $a\in A$ carries a \emph{handle} $x_a\in[V]$: the argument an action needs, such as a directory, a snapshot index or a grasp location. Handles are independent and uniform given $A$. The encoder assigns a code $\phi(a,v)\in\R^d$ to each (name, handle) pair and pools,
 \begin{equation}\label{eq:state}
  z=\gamma\sum_{a\in A}\phi(a,x_a)+w,\qquad w\sim\mathcal N(0,\sigma_w^2 I_d),
 \end{equation}
-where $\gamma=1/N$ for mean pooling. The goal names an object $g$ drawn uniformly from $A$, independently of the handles, and the agent must output $x_g$. We call the error probability $\eps$. The noise $w$ stands for whatever limits the resolution of the state: stochastic latents, quantisation, dropout or regularisation. We summarise it by the \emph{state signal-to-noise ratio}
-\begin{equation}\label{eq:rho}
- \rho=\frac{\operatorname{tr}\operatorname{Cov}(\text{signal}\mid A)}{d\,\sigma_w^2}.
-\end{equation}
-Agents that normalise the state hold $\rho$ fixed as $N$ grows. If noise of fixed size is instead added \emph{after} an unnormalised mean of codes with per-coordinate variance $\sigma^2$, then $\rho=\sigma^2/(N\sigma_w^2)$ and every threshold below shrinks accordingly. All logarithms are natural.
+where $\gamma=1/N$ for mean pooling. The goal names an object $g$ drawn uniformly from $A$, independently of the handles, and the agent must output $x_g$ from $(z,g)$. We call the error probability $\eps$. The noise $w$ is an idealisation of whatever limits the resolution of the state; Theorem~\ref{thm:converse} also has a version for states with finitely many values. All logarithms are natural.
 
-The decoder knows $\phi$. This matters: a trained agent stores its encoder in its weights, so the right quantity is the information $z$ carries about the handle \emph{given} the codebook.
+For a fixed encoder, the \emph{state signal-to-noise ratio} is $\rho=\operatorname{tr}\operatorname{Cov}(\text{signal}\mid A)/(d\sigma_w^2)$. For random codes with per-coordinate variance $\sigma^2$ we use the average codeword power, $\rho=\gamma^2N\sigma^2/\sigma_w^2$, which is larger by a factor of about $1/(1-1/V)$. Results are stated at a given $\rho$. This describes agents that normalise the state. Corollary~\ref{cor:fixed} treats noise of fixed size added to an unnormalised mean, where $\rho$ falls as $1/N$.
+
+The decoder knows $\phi$. This matters: a trained agent stores its encoder in its weights, so the relevant quantity is the information $z$ carries about the handle \emph{given} the codebook.
 
 Two boundary cases show what cannot be the source of a $(d,N)$ ceiling.
 
 \begin{proposition}[Unwritten labels are unrecoverable at every $d$]\label{prop:label}
-Let $\pi$ be a uniformly random ordering of the objects, independent of their embeddings, and let $s$ be any function, possibly randomised, of the unordered collection of embeddings. Then every predictor of the position $\pi(g)$ from $(s,g)$ is correct with probability exactly $1/N$.
+Let $\pi$ be a uniformly random ordering of the objects, independent of their embeddings and of $g$, and let $s$ be any function, possibly randomised, of the unordered collection of embeddings. Every predictor of $\pi(g)$ from $(s,g)$ is correct with probability exactly $1/N$.
 \end{proposition}
 \begin{proof} $\pi(g)$ is uniform on $[N]$ and independent of $(s,g)$. \end{proof}
 
 This is the correct content of the identity-loss lemma in \citet{gupta2026pooling}. It does not involve $d$, and it applies equally to slot attention, whose slots are also computed from an unordered collection. The remedy is to write the handle into the embedding, as \eqref{eq:state} does.
 
-\begin{proposition}[Without noise there is no ceiling]\label{prop:noiseless}
-Let the codes $\phi(a,v)$, $a\in[K],v\in[V]$, have a joint density on $\R^{dKV}$. If $\sigma_w=0$ then almost surely $z$ determines $x_g$ for every goal in every scene with known $A$, for all $d\ge1$ and all $N\le K$. The same holds with $A$ unknown but $N$ known.
+\begin{proposition}[Without noise there is no ceiling in principle]\label{prop:noiseless}
+Let the codes $\phi(a,v)$, $a\in[K],v\in[V]$, have a joint density on $\R^{dKV}$, let $N$ be known and $\sigma_w=0$. Then almost surely $z$ determines $x_g$ for every goal in every scene of size $N$, for all $d\ge1$ and $N\le K$.
 \end{proposition}
 \begin{proof}
 Two distinct scenes of size $N$ give the same $z$ only if $\sum_{(a,v)}c_{a,v}\phi(a,v)=0$ for a nonzero $c\in\{-1,0,1\}^{KV}$. For each such $c$ this is a proper linear subspace, which has measure zero, and there are finitely many $c$.
 \end{proof}
 
-So sending the noise to zero, as the preprint does to obtain its threshold, removes the ceiling altogether. Any true ceiling must depend on $\rho$ or on a restriction of the decoder. The next two sections treat these in turn.
+This needs exact real arithmetic and unbounded search, so it promises nothing practical. It does refute the claim that identity is irrecoverable once $N$ passes a threshold in $d$ alone. The preprint's mutual-information theorem carries a noise floor; its threshold is obtained by letting that floor vanish, which is the case where no ceiling exists. A true ceiling must depend on $\rho$ or on a restriction of the decoder.
 
-\section{Two ceilings}\label{sec:theory}
+\section{Information limits and readout limits}\label{sec:theory}
 
-\subsection{The information ceiling holds for every encoder and decoder}
+\subsection{An information ceiling for every encoder and decoder}
 
 \begin{theorem}[Information ceiling]\label{thm:converse}
 Let $z=s(A,x)+w$ for \emph{any} map $s$ into $\R^d$, pooled or not, with $w\sim\mathcal N(0,\sigma_w^2I_d)$ independent and $\operatorname{tr}\operatorname{Cov}(s\mid A)\le d\rho\sigma_w^2$. Every decoder of $x_g$ from $(z,g,A)$ has average error $\eps$ satisfying
@@ -45,36 +43,36 @@ with $h$ the binary entropy. If instead $z$ takes at most $2^B$ values, the righ
 Fix $A$. A Gaussian maximises entropy for given covariance, so by concavity of $\log\det$, $I(x;z)\le\tfrac12\log\det(I+\operatorname{Cov}(s)/\sigma_w^2)\le\frac d2\log(1+\rho)$. In the finite case $I(x;z)\le H(z)\le B\log 2$. Handles are independent, so $\sum_{a}I(x_a;z)\le I(x;z)$. Let $\eps_a$ be the error when $g=a$. Fano's inequality gives $I(x_a;z)\ge\log V-h(\eps_a)-\eps_a\log(V-1)$. Average over $a\in A$, then over $A$, and use concavity of $\eps\mapsto h(\eps)+\eps\log(V-1)$.
 \end{proof}
 
-Reliable grounding ($\eps\to0$) therefore needs
+Vanishing error therefore needs
 \begin{equation}\label{eq:nch}
  N\le\Nch:=\frac{d\,\log(1+\rho)}{2\log V}.
 \end{equation}
-The proof never uses permutation invariance. The ceiling belongs to fixed-size noisy states, not to pooling. Fano arguments of this kind for fixed-size memories are known \citep{zhou2026impossibility}; we use one because it gives the constant against which decoders can be compared.
+The proof never uses permutation invariance: the ceiling belongs to noisy states of fixed size, not to pooling. Beyond $\Nch$ grounding cannot be reliable, although \eqref{eq:converse} still allows accuracy that declines gradually. Fano arguments of this kind for fixed-size memories are known \citep{zhou2026impossibility}. We use one because it supplies the constant against which decoders can be compared.
 
 \begin{theorem}[Pooling with joint decoding reaches the same order]\label{thm:achieve}
-Let $\phi(a,v)\sim\mathcal N(0,\sigma^2I_d)$ i.i.d.\ and let the decoder, knowing $A$, choose the handle vector whose pooled code is nearest to $z$. Averaged over codebooks, the probability that \emph{any} handle is wrong is at most
+Let $\phi(a,v)\sim\mathcal N(0,\sigma^2I_d)$ i.i.d. Let the decoder know $N$ but not $A$, and choose the set of $N$ (name, handle) pairs whose pooled code is nearest to $z$. Averaged over codebooks, the probability that \emph{any} pair is wrong is at most
 \begin{equation}\label{eq:union}
- \sum_{t=1}^{N}\binom Nt(V-1)^t\Bigl(1+\frac{t\rho}{2N}\Bigr)^{-d/2}\;\le\;\sum_{t\ge1}e^{-t\Delta},\quad
- \Delta=\frac{d}{2N}\log\Bigl(1+\frac\rho2\Bigr)-\log(eNV).
+ \sum_{t=1}^{N}\binom Nt\binom{KV}{t}\Bigl(1+\frac{t\rho}{2N}\Bigr)^{-d/2}\le\sum_{t\ge1}e^{-t\Delta},\quad
+ \Delta=\frac{d}{2N}\log\Bigl(1+\frac\rho2\Bigr)-\log(NKV).
 \end{equation}
-Hence $N\le d\log(1+\rho/2)\big/\bigl(2\log(eNV/\delta)\bigr)$ suffices for block error at most $\delta/(1-\delta)$.
+Hence block error at most $\delta/(1-\delta)$ is guaranteed whenever $N\log(NKV/\delta)\le\frac d2\log(1+\rho/2)$. If $A$ is known, $\binom{KV}t$ can be replaced by $(V-1)^t$.
 \end{theorem}
 \begin{proof}
-Work with $z/\gamma$, whose noise variance is $N\sigma^2/\rho$. If two handle vectors differ in $t$ places, their pooled codes differ by $D$ with $\norm{D}^2\sim2t\sigma^2\chi^2_d$. The pairwise error probability given $D$ is at most $\exp(-\norm D^2\rho/(8N\sigma^2))$, and averaging over $D$ gives $(1+t\rho/(2N))^{-d/2}$. A union bound gives the first sum. For the second, $\binom Nt(V-1)^t\le(eNV)^t$ and, by concavity, $\log(1+\frac tN\frac\rho2)\ge\frac tN\log(1+\frac\rho2)$.
+Work with $z/\gamma$, whose noise variance is $N\sigma^2/\rho$. If a rival set differs from the truth in $t$ pairs, the pooled codes differ by $D$ with $\norm{D}^2\sim2t\sigma^2\chi^2_d$, because the $2t$ codes involved are distinct and independent. The pairwise error probability given $D$ is at most $\exp(-\norm D^2\rho/(8N\sigma^2))$, and averaging over $D$ gives $(1+t\rho/(2N))^{-d/2}$. There are at most $\binom Nt\binom{KV}t\le(NKV)^t$ rivals, and $\log(1+\frac tN\frac\rho2)\ge\frac tN\log(1+\frac\rho2)$ by concavity.
 \end{proof}
 
-When $V\ge N^{c}$ for a fixed $c>0$, \eqref{eq:nch} and \eqref{eq:union} differ by a constant factor. Mean pooling is thus an order-optimal way to use a fixed-size state. In coding terms \eqref{eq:state} is a sparse regression code with one section per object, and such codes are known to approach capacity: under least-squares decoding \citep{joseph2012least}, and with suitable power allocation under efficient decoders \citep{joseph2014fast,rush2017capacity}.
+When $NK\le V^{c}$ for a fixed $c$, \eqref{eq:nch} and \eqref{eq:union} differ by a constant factor. At fixed $V$ they differ by a further $\log(NK)$, partly because one bounds per-object error and the other block error. In coding terms \eqref{eq:state} is a sparse regression code with one section per object, and such codes approach capacity under least-squares decoding \citep{joseph2012least}.
 
-\subsection{The readout ceiling is where simple decoders stop}
+\subsection{The matched-filter threshold}
 
-Most agents do not decode jointly. They score each candidate against the state and take the best,
+Joint decoding searches exponentially many scenes. The cheapest alternative scores each candidate by its inner product with the state,
 \begin{equation}\label{eq:mf}
- \hat v=\arg\max_{v}\ \langle\phi(g,v),z\rangle ,
+ \hat v=\arg\max_{v}\ \langle\phi(g,v),z\rangle .
 \end{equation}
-which is a linear layer or one step of dot-product attention, and which treats the other $N-1$ objects as noise.
+This \emph{matched filter} is one step of dot-product attention from the goal's codes to the state. It treats the other $N-1$ objects as noise.
 
-\begin{theorem}[Exact readout accuracy]\label{thm:readout}
-For i.i.d.\ Gaussian codes, let $\kappa=\bigl(N(1+1/\rho)\bigr)^{-1}$. For all $d,N,V,\rho$ the readout \eqref{eq:mf} is correct with probability
+\begin{theorem}[Exact matched-filter accuracy]\label{thm:readout}
+For i.i.d.\ Gaussian codes, let $\kappa=\bigl(N(1+1/\rho)\bigr)^{-1}$. For all $d,N,V,\rho$, and for any distribution of the handles, the matched filter is correct with probability
 \begin{equation}\label{eq:exact}
  \E\Bigl[\Phi\bigl(\sqrt{\kappa}\,R+\sqrt{1-\kappa}\,G\bigr)^{V-1}\Bigr],\qquad R\sim\chi_d,\ G\sim\mathcal N(0,1)\text{ independent}.
 \end{equation}
@@ -88,41 +86,65 @@ accuracy tends to $1$ for $\lambda<1$ and to $0$ for $\lambda>1$.
 Let $y=z/\gamma$, with per-coordinate variance $\tau^2=N\sigma^2(1+1/\rho)$, so $\kappa=\sigma^2/\tau^2$. Given $y$, the true code is $\mathcal N(\kappa y,\sigma^2(1-\kappa)I)$ and the $V-1$ rival codes are independent of $y$. After division by $\sigma\norm y$, the rival scores are i.i.d.\ $\mathcal N(0,1)$ and the true score is $\sqrt\kappa\,\norm y/\tau+\sqrt{1-\kappa}\,G$, with $\norm y/\tau\sim\chi_d$. This proves \eqref{eq:exact}. For the limit, $\sqrt\kappa R=\sqrt{\kappa d}+O_p(1)$ and $\kappa d=(2\log V)\Nlin/N$, while the maximum of $V-1$ standard normals is $\sqrt{2\log V}+o_p(1)$. The gap between them diverges with the sign of $1-\lambda$.
 \end{proof}
 
-Closely related accuracy formulas are standard for vector-symbolic memories \citep{frady2018theory}. What is new here is the use we make of it.
+Closely related accuracy formulas are standard for vector-symbolic memories \citep{frady2018sequence}. Two cautions apply. First, $\Nlin$ is an asymptotic scale. At finite $V$ accuracy declines smoothly through it: for $V=16$ and $\rho=100$ it is about \nMFatN\% at $N=\Nlin$, and 95\% accuracy needs $N\lesssim\nMFninetyfive\,\Nlin$. Second, it concerns one readout on random codes. A linear readout with other weights can decorrelate the codes and do better when $NV$ is not much larger than $d$ (Section~\ref{sec:exp}), and learned codes can avoid interference altogether when $KV\le d$.
 
-\begin{corollary}[What the published threshold measures]\label{cor:old}
-Set $\rho=\infty$ and $V=N$. Then $N=\Nlin$ reads $d/(2N)=\log N$, which is the threshold equation $d/(2(N-1))=\log N$ of \citet{gupta2026pooling} up to $N-1$ in place of $N$.
+\begin{corollary}[What the published threshold corresponds to]\label{cor:old}
+At $\rho=\infty$ and $V=N$, the equation $N=\Nlin$ reads $d/(2N)=\log N$. It coincides, up to $N-1$ in place of $N$, with the threshold equation $d/(2(N-1))=\log N$ of \citet{gupta2026pooling}.
 \end{corollary}
 
-The published $N^*$ is thus the threshold of the readout \eqref{eq:mf}. It is not a limit on ``any downstream network'': by Proposition~\ref{prop:noiseless}, at $\rho=\infty$ the same state supports perfect grounding. The published derivation bounds $I(e_i;\bar e)$, the information about an embedding whose codebook is \emph{unknown}. That quantity is small because the other $N-1$ embeddings act as noise. Conditioning on the codebook turns them from noise into structure that a decoder can remove.
+The published $N^*$ is thus the scale at which a matched filter fails, not a limit on every downstream network. The two derivations meet for a reason. The published one evaluates $I(e_i;\bar e)$, the information about an embedding when the codebook is \emph{unknown}. That quantity is small because the other $N-1$ embeddings act as noise, which is exactly how a matched filter treats them. A decoder that knows the codebook can treat them as structure and remove them.
 
-\begin{corollary}[Decoder gap]\label{cor:gap}
-$\displaystyle \Nch/\Nlin=(1+1/\rho)\log(1+\rho)$, which tends to $1$ as $\rho\to0$ and grows like $\log\rho$ as $\rho\to\infty$.
+\subsection{What lies between}
+
+Comparing \eqref{eq:nch} and \eqref{eq:nlin},
+\begin{equation}\label{eq:gap}
+ \Nch/\Nlin=(1+1/\rho)\log(1+\rho),
+\end{equation}
+which tends to 1 as $\rho\to0$ and grows like $\log\rho$. How much of this gap can an efficient decoder use? For equal-norm codes the answer is known and sobering. Approximate message passing (AMP) estimates all handles together and subtracts their contributions, but as $V\to\infty$ its threshold for equal-power superposition codes tends to $\Nlin$ \citep{barbier2017amp}. Its advantage is a finite-$V$ effect. Evaluating its state evolution at $\rho=100$, we find that AMP keeps 70\% accuracy up to \nSEfour, \nSEsixteen{} and \nSEbig{} times $\Nlin$ for $V=4$, $16$ and $1024$. Efficient decoding beyond a factor of about two requires changing the \emph{encoder}, for example through unequal norms \citep{joseph2014fast,rush2017amp}. The following simple version suffices to reach the order of $\Nch$.
+
+\begin{theorem}[Efficient decoding with graded norms]\label{thm:sic}
+Fix $A$, known to the decoder, and order its objects $1,\dots,N$. Pool $\sum_j\sqrt{P_j}\,\phi(j,x_j)$ with $\phi$ i.i.d.\ $\mathcal N(0,I_d)$, unit noise, $\sum_jP_j=\rho$, and $P_j$ chosen so that $P_j=s\bigl(1+\sum_{i>j}P_i\bigr)$ with $1+s=(1+\rho)^{1/N}$. Decode objects in order by the nearest code, subtracting each decoded code before the next. This takes $O(dNV)$ operations and has block error at most
+\begin{equation}
+ N(V-1)\Bigl(1+\frac s2\Bigr)^{-d/2}.
+\end{equation}
+Hence block error $\delta$ is achieved with $N=\Bigl\lfloor\log(1+\rho)\big/\log(1+s_\delta)\Bigr\rfloor$, where $s_\delta=2\bigl((NV/\delta)^{2/d}-1\bigr)$. For $\log(NV/\delta)\ll d$ this is $N\approx d\log(1+\rho)/(4\log(NV/\delta))$.
+\end{theorem}
+\begin{proof}
+The recursion gives $1+\sum_{i\ge j}P_i=(1+s)\bigl(1+\sum_{i>j}P_i\bigr)$, hence $1+\rho=(1+s)^N$. Suppose objects before $j$ are correct. The residual is $\sqrt{P_j}\phi(j,x_j)$ plus Gaussian noise of variance $P_j/s$ per coordinate that is independent of the codes of $j$. As in Theorem~\ref{thm:achieve} with one object and SNR $s$, each rival wins with probability at most $(1+s/2)^{-d/2}$. Apply a union bound over $V-1$ rivals and over the first object decoded wrongly.
+\end{proof}
+
+Graded pooling is still a permutation-invariant sum, so it is still pooling. The theorem needs an agreed order of the objects, which a fixed list of names supplies when all of them are present.
+
+\begin{corollary}[Fixed noise after an unnormalised mean]\label{cor:fixed}
+Let $\gamma=1/N$ with $\sigma^2/\sigma_w^2=P$ fixed, so $\rho=P/N$, and let $u=d/(2\log V)$. The two scales then solve $N=u\log(1+P/N)$ and $N(N+P)=uP$. If $u/P\to\infty$, both are asymptotic to $\sqrt{uP}=\sqrt{dP/(2\log V)}$ and their ratio tends to $1$.
 \end{corollary}
+\begin{proof} In both equations $N/P\to\infty$, so $\log(1+P/N)\sim P/N$ and $N+P\sim N$. \end{proof}
 
-At low state SNR the simple readout is already optimal to first order, and only a larger state helps. At high SNR most of the capacity is lost in the readout, and a better decoder helps without touching the encoder.
+This regime is the least favourable to pooling: capacity grows only as $\sqrt d$ and a better decoder gains nothing. Normalising the state before noise enters, or summing instead of averaging, avoids it.
 
 \subsection{What slots change}
 
 \begin{proposition}[Slots at equal total width]\label{prop:slots}
-Split a state of total width $D$ into $S$ slots of width $D/S$, each with SNR at most $\rho$.
-(a) For any routing rule, learned or not, \eqref{eq:converse} holds with $d=D$.
-(b) With $N/S$ objects pooled in each slot and the slot of $g$ known, \eqref{eq:exact} holds with $\sqrt\kappa R$ replaced by a variable of the same mean square $\kappa d=D/(N(1+1/\rho))$. The threshold \eqref{eq:nlin} is unchanged.
-(c) With one object per slot ($S=N$), nearest-code decoding inside the slot has error at most $(V-1)(1+\rho/2)^{-D/(2N)}$.
+Split a state of total width $D$ into $S$ slots of width $D/S$.
+\begin{enumerate}[label=(\alph*)]
+\item If the concatenated state satisfies the conditions of Theorem~\ref{thm:converse}, then \eqref{eq:converse} holds with $d=D$ for any routing rule, learned or not.
+\item Let each slot pool $N/S$ objects at SNR $\rho$ and let the slot of $g$ be known. Matched-filter accuracy is \eqref{eq:exact} with $R\sim\chi_{D/S}$ and $\kappa$ replaced by $S\kappa$. The scale \eqref{eq:nlin} is unchanged.
+\item Compare nearest-code decoding, $\arg\max_v\langle\phi(g,v),y\rangle-\frac12\norm{\phi(g,v)}^2$, in both architectures, with other objects treated as noise. Its error is at most $(V-1)(1+\frac12\mathrm{SINR})^{-d'/2}$, where $\mathrm{SINR}=(N-1+N/\rho)^{-1}<1/(N-1)$ and $d'=D$ for one pool, and $\mathrm{SINR}=\rho$ and $d'=D/N$ for one object per slot.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-(a) The concatenated slots form a state in $\R^D$. (b) Apply Theorem~\ref{thm:readout} with $N/S$ objects and dimension $D/S$. (c) Apply Theorem~\ref{thm:achieve} with $N=1$ and $d=D/S$.
+(a) is immediate. (b) Apply Theorem~\ref{thm:readout} with $N/S$ objects in dimension $D/S$, noting $(S\kappa)(D/S)=\kappa D$. (c) Repeat the one-object case of Theorem~\ref{thm:achieve} with the stated SNR.
 \end{proof}
 
-Slots do not raise the information ceiling. They remove interference, so an $O(V)$ decoder reaches the $\log(1+\rho)$ scaling that a pooled state offers only to a joint decoder. This needs a slot per object: memory must grow with $N$. A fixed number of slots with $N\gg S$ pools within slots and inherits \eqref{eq:nlin}.
+In (c), with a norm-aware readout, the exponent for the pool saturates as $\rho$ grows, while for one object per slot it is $\frac{D}{2N}\log(1+\frac\rho2)$ and keeps growing. Slots do not raise the information ceiling. They remove interference between objects, and combined with a norm-aware (or normalised-code) readout this gives cheap access to the $\log(1+\rho)$ scaling. The benefit requires a slot per object, so memory must grow with $N$. With $N\gg S$, objects are pooled within slots and the scale is again \eqref{eq:nlin}. If the slot of $g$ must be found, the search costs $O(NV)$ and $V$ becomes $NV$ in the bound.
 
-\subsection{A ceiling that no dimension lifts}
+\subsection{A cap that no dimension lifts}
 
 \begin{proposition}[Additive codes lose binding]\label{prop:additive}
-Suppose $\phi(a,v)=\alpha(a)+\beta(v)$; this includes concatenating a name feature with a handle feature. Then for every $d$, every $\rho\le\infty$ and every decoder, accuracy is at most $\E[\max_v n_v]/N$, where $(n_v)$ is a multinomial count of $N$ draws from $V$ equiprobable values. The bound tends to $1/V$ as $N\to\infty$.
+Suppose $\phi(a,v)=\alpha(a)+\beta(v)$; this includes concatenating a name feature with a handle feature. Then for every $d$, every $\rho\le\infty$ and every decoder, accuracy is at most $\E[\max_v n_v]/N$, where $(n_v)$ counts $N$ uniform draws from $V$ values. For fixed $V$ the bound tends to $1/V$ as $N\to\infty$.
 \end{proposition}
 \begin{proof}
 The state depends on the handles only through $\sum_a\beta(x_a)$, hence only through the counts $(n_v)$. Given $A$ and the counts, all assignments of handles to objects are equally likely, so $\Pr(x_g=v\mid A,n)=n_v/N$.
 \end{proof}
 
-This is the binding problem \citep{greff2020binding} in its simplest form. An agent in this regime knows which handles occur and which objects exist but not which goes with which. Increasing $d$ does nothing; mixing name and handle nonlinearly \emph{before} pooling removes the bound.
+For $V=16$ the cap is 0.53 at $N=2$ and \nEmaxSixteen{} at $N=16$. This is the binding problem \citep{greff2020binding} in its simplest form. The agent knows which handles occur and which objects exist, but not which goes with which. Increasing $d$ does nothing; mixing name and handle nonlinearly \emph{before} pooling removes the cap.
