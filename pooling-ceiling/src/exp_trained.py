@@ -26,7 +26,7 @@ class Pool(nn.Module):
         if readout == "iter": s.T = 5; s.lt = nn.Parameter(torch.zeros(s.T)); s.damp = nn.Parameter(torch.zeros(s.T)); s.ons = nn.Parameter(torch.zeros(s.T)); s.null = nn.Parameter(torch.zeros(s.T)); s.scale = nn.Parameter(torch.zeros(1))
     def code(s): return s.E if not s.additive else s.a[:, None]+s.b[None]
     def forward(s, keys, x, goal):
-        C = s.code(); e = C[keys, x]; N = keys.shape[1]
+        C = s.code(); e = getattr(s, 'E0', C)[keys, x]; N = keys.shape[1]
         z = noisy(e.mean(1) if s.op == "mean" else e.amax(1), s.rho); s.state = z
         if s.readout == "mlp": return s.net(torch.cat([z, s.q(goal), z.new_full((len(z), 1), math.log(N))], -1))
         if s.readout == "linear": return torch.einsum('bvd,bd->bv', s.W[goal], z)+s.bias[goal]

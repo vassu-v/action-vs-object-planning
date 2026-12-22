@@ -19,13 +19,13 @@ M["MFrms"] = f"{((g.mf-g.mf_theory)**2).mean()**.5:.3f}"; M["MFmax"] = f"{(g.mf-
 B = pd.read_csv(D+"codes_ml.csv").groupby(["d", "V", "rho", "N"]).mean().reset_index()
 M["MLcells"] = len(B); M["MLviol"] = f"{(B.ml-B.fano).max():.3f}"; M["AMPviol"] = f"{(g.amp-g.fano).max():.3f}"; M["MLnoiselessMin"] = f"{100*B[np.isinf(B.rho)].ml.min():.0f}"
 fig, ax = plt.subplots(1, 3, figsize=(6.9, 2.5))
-for d, mk in zip((64, 256, 1024), "osD"):
+for d, mk in zip((256, 1024), "sD"):
     q = g[(g.V == 16) & (g.rho == 100) & (g.d == d)]; nl = th.n_lin(d, 16, 100)
     ax[0].plot(q.N/nl, q.mf, mk, color=C["lin"], mfc="none", label=f"matched filter, $d={d}$"); ax[0].plot(q.N/nl, q.amp, mk+"-", color=C["joint"], lw=.8, label=f"AMP, $d={d}$")
 xs = np.geomspace(.1, 8, 80); ax[0].plot(xs, [th.mf_accuracy(256, x*th.n_lin(256, 16, 100), 16, 100) for x in xs], "-", color=C["lin"], lw=1)
 LM = pd.read_csv(D+"lmmse.csv"); q = LM[(LM.V == 16) & (LM.d == 256)]; ax[0].plot(q.f, q.lmmse, "x-", color=C["slot"], lw=.8, label="LMMSE, $d=256$")
 ax[0].axvline(1, color="k", lw=.6, ls=":"); ax[0].axvline(th.n_ch(1, 16, 100)/th.n_lin(1, 16, 100), color="k", lw=.8, ls="--")
-ax[0].set_xscale("log"); ax[0].set(xlabel=r"objects $N/N_{\rm mf}$", ylabel="grounding accuracy", ylim=(0, 1.03), title=r"(a) Same state, three decoders"); ax[0].legend(fontsize=5.3, loc="lower left", handlelength=1.2, labelspacing=.25)
+ax[0].set_xscale("log"); ax[0].set(xlabel=r"objects $N/N_{\rm mf}$", ylabel="grounding accuracy", ylim=(0, 1.03), title=r"(a) Same state, three decoders"); ax[0].legend(fontsize=5.3, loc="lower left", handlelength=1.2, labelspacing=.2, borderaxespad=0); ax[0].set_xlim(.04, 9)
 for n, c in (("mf", C["lin"]), ("amp", C["joint"])):
     for V, mk in zip((16,), "o"):
         z = [(d, cross(q.N.values, q[n].values, .7)) for d, q in g[(g.V == V) & (g.rho == 100)].groupby("d")]
@@ -46,7 +46,7 @@ nb = th.n_lin(8192, 16, 100.); M["MFatN"] = f"{100*th.mf_accuracy(8192, round(nb
 rr = np.random.default_rng(1); M["EmaxSixteen"] = f"{np.mean([np.bincount(rr.integers(16, size=16), minlength=16).max()/16 for _ in range(20000)]):.2f}"
 M["NGAP"] = f"{1.01*np.log(101):.1f}"; q = LM[(LM.V == 16) & (LM.d == 256) & (LM.f == 1)].iloc[0]; M["LMmf"], M["LMl"], M["LMa"] = (f"{100*q[c]:.0f}" for c in ("mf", "lmmse", "amp"))
 q = LM[(LM.V == 64) & (LM.d == 256) & (LM.f == 1)].iloc[0]; M["LMmfb"], M["LMlb"] = (f"{100*q[c]:.0f}" for c in ("mf", "lmmse"))
-ax[2].set_xscale("log"); ax[2].set(xlabel=r"state SNR $\rho$", ylabel="capacity ratio", title="(c) Gain over matched filter", ylim=(0, 13)); ax[2].legend(fontsize=5.8, loc="upper left")
+ax[2].set_xscale("log"); ax[2].set(xlabel=r"state SNR $\rho$", ylabel="capacity ratio", title="(c) Gain over matched filter", ylim=(0, 16)); ax[2].legend(fontsize=5.8, loc="upper left")
 fig.tight_layout(w_pad=1); fig.savefig(F+"codes.pdf"); plt.close(fig)
 q = g[(g.d == 128) & (g.V == 16) & np.isinf(g.rho)]; q2 = q[q.N == 46]
 if len(q2): M["ExMF"], M["ExAMP"] = f"{100*q2.mf.iloc[0]:.0f}", f"{100*q2.amp.iloc[0]:.0f}"
@@ -85,12 +85,15 @@ if os.path.exists(D+"trained.csv"):
         f.write("\\begin{tabular}{l"+"r"*6+"}\\toprule & \\multicolumn{3}{c}{$\\rho=10$} & \\multicolumn{3}{c}{$\\rho=100$}\\\\ \\cmidrule(lr){2-4}\\cmidrule(lr){5-7} Model & $D{=}32$ & 64 & 128 & 32 & 64 & 128\\\\\\midrule\n")
         for a in order: f.write(lab[a][0]+" & "+" & ".join("--" if c not in pv.columns or np.isnan(pv.loc[a, c]) else f"{pv.loc[a, c]:.1f}" for c in cols)+"\\\\\n")
         f.write("\\midrule $\\Nlin$ (random codes) & "+" & ".join(f"{th.n_lin(d_, 16, r_):.1f}" for r_, d_ in cols)+"\\\\\n$\\Nch$ & "+" & ".join(f"{th.n_ch(d_, 16, r_):.1f}" for r_, d_ in cols)+"\\\\\\bottomrule\\end{tabular}\n")
-    e = pv.loc["pool_iter"]/pv.loc["pool_linear"]; M["IterGainMin"], M["IterGainMax"] = f"{np.nanmin(e):.1f}", f"{np.nanmax(e):.1f}"
+    e = pv.loc["pool_iter"]/pv.loc["pool_linear"]; e = e[[c for c in e.index if c[0] == 100. and c[1] in (32, 64, 128)]]; M["IterGainMin"], M["IterGainMax"] = f"{np.nanmin(e):.1f}", f"{np.nanmax(e):.1f}"
+    for a_ in ("pool_linear", "pool_iter", "slots16"): M["Nsev"+a_.replace("_", "").replace("16", "")] = f"{pv.loc[a_, (100., 128)]:.0f}"
     z = T.copy(); z["fano"] = [th.fano_accuracy(a_, b_, 16, c_) for a_, b_, c_ in zip(z.D, z.N, z.rho)]; z = z[z.arch != "saw16"]; M["TrainViol"] = f"{(z.acc-z.fano).max():.3f}"; M["TrainRuns"] = len(T.groupby(["arch", "D", "rho", "seed"]))
     for ar, nm in (("pool_linear", "Lin"), ("pool_iter", "Iter"), ("pool_mlp", "Mlp"), ("slots16", "SlotS"), ("slots4", "SlotF"), ("sa4", "SAf"), ("sa16", "SAs"), ("saw16", "SAw"), ("max_mlp", "Max"), ("add_mlp", "Add")):
         for n, w in ((2, "two"), (8, "eight"), (12, "twelve"), (16, "sixteen"), (24, "twentyfour"), (32, "thirtytwo")):
             q = S_[(S_.arch == ar) & (S_.N == n)].acc
             if len(q): M[f"T{nm}{w}"] = f"{100*q.mean():.0f}"
+            q = T[(T.D == 128) & (T.rho == 100) & (T.arch == ar) & (T.N == n)].acc
+            if len(q): M[f"TW{nm}{w}"] = f"{100*q.mean():.0f}"
 
 # ---------- Fig 3: repair + agent
 def have(f): return os.path.exists(D+f)
@@ -98,7 +101,7 @@ if have("repair.csv") and have("agent.csv"):
     R = pd.read_csv(D+"repair.csv"); G = pd.read_csv(D+"agent.csv"); fig, ax = plt.subplots(1, 3, figsize=(6.6, 2.15))
     cs = ["released interface", "+file name from goal", "+goal to argument net", "both"]; s = R.groupby(["cond", "seed"]).success.mean().unstack()
     ax[0].barh(range(4), [100*s.loc[c].mean() for c in cs], xerr=[100*ci(s.loc[c]) for c in cs], color=["#999999", "#999999", "#999999", C["joint"]], height=.6, error_kw=dict(lw=.7))
-    ax[0].set_yticks(range(4), ["released", "+ file name", "+ goal input", "both"]); ax[0].invert_yaxis(); ax[0].set(xlabel="task success (%)", title="(a) Same pooled state, repaired interface", xlim=(0, 100))
+    ax[0].set_yticks(range(4), ["released", "+ file name", "+ goal input", "both"]); ax[0].invert_yaxis(); ax[0].set(xlabel="task success (%)", title="(a) Repaired interface", xlim=(0, 100))
     for c, n in zip(cs, ("Rel", "Name", "Goal", "Both")): M["Rep"+n] = f"{100*s.loc[c].mean():.0f}"; M["Rep"+n+"CI"] = f"{100*ci(s.loc[c]):.0f}"
     pt = R[R.cond == "both"].groupby("task").success.mean(); M["RepN"] = f"{R.N.mean():.0f}"
     for t, v in pt.items(): M["RepT"+t] = f"{100*v:.0f}"
@@ -109,7 +112,7 @@ if have("repair.csv") and have("agent.csv"):
         for n, w in ((2, "two"), (8, "eight"), (12, "twelve"), (16, "sixteen"), (24, "twentyfour"), (32, "thirtytwo"), (48, "fortyeight")): 
             for m_ in ("plan", "ground", "success"): M[f"A{ar.replace('_','').replace('16','')}{m_}{w}"] = f"{100*q.loc[n, m_]:.0f}"
     M["PlanMin"] = f"{100*G.groupby(['arch','N']).plan.mean().min():.0f}"
-    ax[1].set(title="(b) Planning (dotted), grounding (solid)", ylabel="step accuracy"); ax[2].set(title="(c) Closed-loop task success", ylabel="success"); ax[2].legend(fontsize=5.5)
+    ax[1].set(title="(b) Plan (dotted), ground (solid)", ylabel="step accuracy"); ax[2].set(title="(c) Closed-loop task success", ylabel="success"); ax[2].legend(fontsize=5.5)
     for a in ax[1:]: a.set_xscale("log", base=2); a.set(xlabel="objects $N$", ylim=(0, 1.04))
     fig.tight_layout(w_pad=1); fig.savefig(F+"agent.pdf"); plt.close(fig)
 
@@ -127,10 +130,16 @@ if have("words.csv"):
             z = [(d, cross(q.index.values, q[n].values, .7)) for d, q in ((d, w.groupby("N")[["mf", "amp"]].mean()) for d, w in W[(W.groups == "siblings") & (W.emb == e)].groupby("D"))]
             ax[2].plot(*zip(*z), st, color=c, lw=1, mfc="none" if n == "mf" else c)
             for (d, v), w_ in zip(z, ("a", "b", "c", "d")): M[f"W{e}{n}{w_}"] = f"{v:.1f}"
-    ax[2].plot([32, 64, 128, 300], [th.n_lin(d, 16, 100) for d in (32, 64, 128, 300)], "k:", lw=.8, label=r"$N_{\rm mf}$"); ax[2].legend(fontsize=5.5)
+    ax[2].plot([32, 64, 128, 300], [th.n_lin(d, 16, 100) for d in (32, 64, 128, 300)], "k:", lw=.8, label=r"$N_{\rm mf}$"); ax[2].legend(fontsize=5.5, loc="upper left")
     ax[2].set_xscale("log", base=2); ax[2].set_yscale("log"); ax[2].set(xlabel="dimension kept", ylabel="$N$ at 70% accuracy", title="(c) Similar words")
     M["Wcount"] = "10{,}079"; M["WPR"] = f"{W[(W.emb=='raw')&(W.D==300)].pr.mean():.0f}"
     fig.tight_layout(w_pad=1); fig.savefig(F+"words.pdf"); plt.close(fig)
+
+if have("frozen.csv"):
+    Z = pd.read_csv(D+"frozen.csv")
+    for d_, w in ((64, "a"), (128, "b")):
+        for m_, n_ in (("frozen_linear", "Lin"), ("frozen_iter", "Iter")):
+            q = [cross(z.N.values, z.acc.values, .7) for _, z in Z[(Z.D == d_) & (Z.model == m_)].groupby("seed")]; M[f"Fz{n_}{w}"] = f"{np.mean(q):.1f}"
 
 # ---------- audit tables
 if have("audit.json"):
