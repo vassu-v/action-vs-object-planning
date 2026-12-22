@@ -32,10 +32,10 @@ environment on the rebuilt networks: 42 of 42 task outcomes agreed (one rebuild 
 | Log task, 100 / 1000 trajectories | 100% / 0% | 9/10 / 5/10 |
 | Archive, width 1600 at depth 2 | 0% | 2/3 |
 
-- The archive gap replicates (Fisher p = 0.02). An independent 10-seed run of the original code on branch `claude/pooling-ceiling-alt` gives the same picture (80% and 20%).
+- The archive gap replicates (Fisher p = 0.02). A separate 10-seed run of the original code on branch `claude/pooling-ceiling-alt` gives the same picture (80% and 20%).
 - "Statistical gravity" does not replicate: 300 vs 500 goes the wrong way (p = 0.37). 100 vs 1000 is p = 0.14, so a mild decline is not excluded.
 - Training is not bit-reproducible between processes. Directory order in a Python set changes the order of a float sum, and training amplifies it. In 20 repeated goal-blind runs, 19 gave the same
-  archive outcome; pooled seed 7 flipped, so the dense 2/10 was 1/10 on the repeat. Fixing `PYTHONHASHSEED` gave identical repeats. Differences of one seed mean nothing here.
+  archive outcome; pooled seed 7 flipped, so the dense 2/10 was 1/10 on the repeat. Fixing `PYTHONHASHSEED` gave identical repeats (`repeat_seed7.txt`, one pair). Differences of one seed mean nothing here.
 - The width claim cannot be judged from 3 seeds. The 75M-parameter run was not attempted.
 - The original code at its own seed 42 gives archive 100% standard and 0% dense, and also **config 100% dense**.
 - The README's "4 objects" standard world has 9 by the encoder's own count (4 files, 5 directories).
@@ -51,7 +51,7 @@ Two problems, both visible in the published code:
    With a shorter list (N=20) the same agent scores 0/10, so its 8/10 is a matter of what precedes the logs in the list.
 
 So we also score the **first pick**: does the agent's first action name the task's object, with an action the demonstrations use on it?
-(`src/first_pick.py`; 10 seeds x 5 tasks. The last column ignores the action type and credits, for example, MOVE on a file the task needs RUN on.)
+(`src/first_pick.py results/fs.jsonl`; 10 seeds x 5 tasks. The last column ignores the action type and credits, for example, MOVE on a file the task needs RUN on.)
 
 | Selection heads see | N | goal given | archive, any success | archive, first pick | all 5 tasks, first pick | object only |
 |---|---|---|---|---|---|---|
@@ -111,7 +111,7 @@ Scene: N of K=128 keys, V=4 values each, random Gaussian codes, z = mean in R^d.
 - Ridge is close to, but not, the best f=0 reader, and the bound is loose at V=4.
 - No f=0 cell exceeds the bound in any of the 20 (d, N) pairs tested. Known codes break it: 0.995-1.000 where it allows 0.92.
 - So the equation is a true limit when distractors are unknown to the reader, and false when the reader knows the dictionary. The published agent's dictionary is fixed, so it could be learned.
-- The published N* values do not solve the published equation. They agree with its roots within about 18% up to d=512, then fall below them by 14%, 27% and 35% at d = 1024, 2048, 4096 (94, 142, 228 against 109.9, 195.2, 350.5). (Values as quoted
+- Most published N* values do not solve the published equation. They agree with its roots within about 18% up to d=512, then fall below them by 14%, 27% and 35% at d = 1024, 2048, 4096 (94, 142, 228 against 109.9, 195.2, 350.5). (Values as quoted
   on branch `claude/pooling-ceiling-alt`; we could not open the PDF.)
 
 ## R5. Learned encoders at equal memory
@@ -120,8 +120,8 @@ PENDING
 
 ## R6. Controls run on the two partner branches
 
-Both use the same logic: *a repaired agent succeeds with the pooled state unchanged, so the pooled state carries the information.* That needs a state-blind control, and neither had one.
-We ran their own code with the pooled vector replaced by zeros in training and test.
+Commits checked: `fd0e8db` (v2) and `dc67283` (alt). Both infer from a repaired agent's success that the pooled vector is not what blocks grounding. Neither reran its repaired agent with that vector removed,
+so we did, with their own code and zeros in its place in training and test. (`v2` also has a per-object scorer that never sees the pooled vector and scores at least 99%, which already points the same way.)
 
 **`claude/pooling-ceiling-v2`: "a pooled-query pointer does not collapse"** (`src/v2_blind_pointer.py`, 5 seeds x 30 scenes per N). Target picked first, over N = 2 to 60:
 
@@ -133,25 +133,26 @@ We ran their own code with the pooled vector replaced by zeros in training and t
 | 256 | 851/900 | 900/900 |
 
 The pointer does as well or better without the pooled vector. The target file is the same in every episode, so a constant query finds it, and the pointer sees every object vector
-separately. The result shows that per-object access suffices. It says nothing about what the pooled vector holds. The branch's claim that the slot output, not the vector, is what blocks identity
-in that world is untouched, but "not from the capacity of the mean vector" is not shown by this head.
+separately. The result shows that per-object access suffices. It says nothing about what the pooled vector holds. `v2` itself notes that its target is fixed and that a changing one
+"would test something else". Its separate finding, that the collapse of the published list-index head does not depend on d, is unaffected.
 
 **`claude/pooling-ceiling-alt`: interface repair** (`src/alt_blind_repair.py`, 3 seeds, 1,260 trials per arm). Its worlds are perturbed between episodes, so this is a fairer test.
 
 | Agent | Success (range over seeds) |
 |---|---|
-| released interface (their number) | 8% |
+| released interface (their number, 5 seeds) | 8% |
 | repaired, pooled state (their number 79%) | 79% (77-82%) |
 | repaired, state replaced by zeros | 59% (57-61%) |
 
 About 50 of the 71 points gained come without any state. The pooled vector adds about 20, consistently in all three seeds. So "the pooled state had carried most of the needed information" does not follow,
-but the pooled state does help here.
+but the pooled state does help here. Summary needs no file index and scores 100% in both arms; without it the figures are 75% pooled and 52% blind. The branch's narrower conclusion, that pooling did not cause the released
+agent's failures, stands.
 
 **`v2`: "dense failures are action-type failures, not object-selection failures".** True for its Log and Test tasks, which need RUN. Not for Archive: in its own traces all 10 seeds open with MOVE, the correct action type,
 on a file that is not a log (`experiments/fs/logs/baseline_mixed300.jsonl`).
 
-**`v2`: post-pool noise is "the one regime" with a decoder-independent cost of mean pooling.** Two more exist: unknown Gaussian distractors (THEORY 7) and additive codes (THEORY 8).
+**`v2`: post-pool noise is "the one regime" with a decoder-independent cost of mean pooling.** Within its setting, where the reader knows the codebook, additive codes are a second one (THEORY 8). Outside it, unknown Gaussian distractors are another (THEORY 7).
 
-**Where all three agree.** Three separate runs of the published setup give similar archive rates (standard / dense): 80/20% here, 70/10% on `v2`, 80/20% on `alt`. All three find that the heads never see the goal, that the encoder's d is
-not a real dimension, that the published N* values do not solve their equation, and that a finite dictionary can be decoded past the threshold. `v2` and `alt` also report that Summary, the preprint's main grounding task, cannot be solved by
+**Where all three agree.** Three reruns of the published setup, all with training seeds 0-9, give similar archive rates (standard / dense): 80/20% here, 70/10% on `v2`, 80/20% on `alt`. All three find that the argument heads never see the goal, that the encoder's d is
+not a real dimension, that several published N* values do not solve their equation, and that a finite dictionary can be decoded past the threshold. `v2` and `alt` also report that Summary, the preprint's main grounding task, cannot be solved by
 Variant B at all: its binder can only create `new_file.txt`. We confirmed that by reading `bind_object_to_action`; our own runs always score 0 on it.
