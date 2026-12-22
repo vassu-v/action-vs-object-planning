@@ -3,6 +3,7 @@ The iterative readout starts from the frozen codes and may adapt its own copy. S
 import sys, os, math, torch, torch.nn as nn, torch.nn.functional as F, pandas as pd; sys.path.insert(0, os.path.dirname(__file__))
 from torch.multiprocessing import get_context
 import exp_trained as T
+NS = [1, 2, 4, 6, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48]
 def fit(m, dec_params, enc, steps, seed, lr):
     g = torch.Generator().manual_seed(seed); opt = torch.optim.AdamW(dec_params, lr, weight_decay=0); sch = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=steps); ix = torch.arange(256)
     for _ in range(steps):
@@ -19,7 +20,7 @@ def run(a):
     b2 = T.make("pool_linear", D, 100.); b2.E = nn.Parameter(E0.clone(), requires_grad=False); fit(b2, [b2.W, b2.bias], None, 4000, seed+50, 6e-3)
     it = Iter(E0, D, 100.); fit(it, [p for p in it.parameters()], None, 2000, seed+50, 3e-3)
     for n, m in (("joint_linear", b), ("frozen_linear", b2), ("frozen_iter", it)):
-        A = [acc(m, seed, N) for N in T.NS]; print(D, seed, n, [round(q, 2) for q in A], flush=True); out += [dict(D=D, seed=seed, model=n, N=N, acc=q) for N, q in zip(T.NS, A)]
+        A = [acc(m, seed, N) for N in NS]; print(D, seed, n, [round(q, 2) for q in A], flush=True); out += [dict(D=D, seed=seed, model=n, N=N, acc=q) for N, q in zip(NS, A)]
     return out
 if __name__ == "__main__":
     with get_context("spawn").Pool(int(os.environ.get("P", "2"))) as p: rows = sum(p.imap_unordered(run, [(D, s) for s in range(3) for D in (64, 128)]), [])

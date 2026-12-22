@@ -36,17 +36,17 @@ def run(a):
     with torch.no_grad():
         for N in NS:
             keys, x = start(B, N, g); tg = torch.rand(B, N, generator=g).argsort(1)[:, :min(3, N)]; nT = tg.shape[1]
-            prog = torch.zeros(B, dtype=torch.long); alive = torch.ones(B, dtype=torch.bool); pa = pn = ga = gn = 0
+            prog = torch.zeros(B, dtype=torch.long); alive = torch.ones(B, dtype=torch.bool); pa = pn = ga = gn = mj = f0 = 0
             for t in range(12):
                 live = alive & (prog < nT)
                 if not live.any(): break
                 j = tg[ix, prog.clamp(max=nT-1)]; h, ac = m(keys, x, keys[ix, j]); fl = need_flush(x); a_ = ac.argmax(1).bool(); hd = h.argmax(1)
-                pa += (a_ == fl)[live].sum().item(); pn += live.sum().item(); mv = live & ~fl
+                pa += (a_ == fl)[live].sum().item(); pn += live.sum().item(); mj += (~fl)[live].sum().item(); f0 = f0 or .5*((a_[fl]).float().mean().item()+(~a_[~fl]).float().mean().item()); mv = live & ~fl
                 ga += (hd == x[ix, j])[mv].sum().item(); gn += mv.sum().item()
                 bad = live & ((a_ != fl) | (~fl & (hd != x[ix, j]))); alive &= ~bad
                 doF = live & fl & ~bad; x = torch.where(doF[:, None] & (x == 0), torch.randint(1, V, x.shape, generator=g), x)
                 doM = live & ~fl & ~bad; x[ix[doM], j[doM]] = torch.randint(V, (int(doM.sum()),), generator=g); prog += doM.long()
-            out.append(dict(arch=arch, D=D, rho=rho, seed=seed, N=N, plan=pa/pn, ground=ga/max(gn, 1), success=(alive & (prog >= nT)).float().mean().item()))
+            out.append(dict(arch=arch, D=D, rho=rho, seed=seed, N=N, plan=pa/pn, move_rate=mj/pn, plan_bal0=f0, ground=ga/max(gn, 1), success=(alive & (prog >= nT)).float().mean().item()))
     print(arch, seed, [(o["N"], round(o["plan"], 2), round(o["ground"], 2), round(o["success"], 2)) for o in out], flush=True); return out
 if __name__ == "__main__":
     steps = 300 if "--quick" in sys.argv else 4000
