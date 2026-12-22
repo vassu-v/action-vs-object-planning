@@ -1,4 +1,4 @@
-\begin{thebibliography}{24}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -37,7 +37,6 @@ Kiril Bangachev, Guy Bresler, Jonathan Kogan, and Yury Polyanskiy.
 \newblock Is dimensionality a barrier for retrieval models?
 \newblock \emph{arXiv preprint arXiv:2605.23556}, 2026.
 \newblock URL \url{https://arxiv.org/abs/2605.23556}.
-\newblock NeurIPS 2026 spotlight according to the first author's homepage.
 
 \bibitem[Bruckstein et~al.(2008)Bruckstein, Elad, and
   Zibulevsky]{bruckstein2008uniqueness}
@@ -61,14 +60,6 @@ Kenneth~L. Clarkson, Shashanka Ubaru, and Elizabeth Yang.
 \newblock \emph{Journal of Artificial Intelligence Research}, 86, 2026.
 \newblock URL \url{https://jair.org/index.php/jair/article/view/18335}.
 
-\bibitem[Dey et~al.(2026)Dey, Sahdev, Kashyap, and Babu]{dey2026lostslots}
-Priyam Dey, Aditya Sahdev, Omkar~M. Kashyap, and R.~Venkatesh Babu.
-\newblock Lost in the slots: Revisiting object-centric representations in the
-  era of foundation models.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2026.
-\newblock URL \url{https://neurips.cc/virtual/2026/poster/151025}.
-\newblock arXiv:2611.38775.
-
 \bibitem[Donoho(2006)]{donoho2006compressed}
 David~L. Donoho.
 \newblock Compressed sensing.
@@ -90,6 +81,15 @@ David~L. Donoho and Jared Tanner.
 \newblock \emph{Journal of the American Mathematical Society}, 22\penalty0
   (1):\penalty0 1--53, 2009.
 
+\bibitem[Ennadir et~al.(2025)Ennadir, Z{\'o}lyomi, Smirnov, Wang, Pertoft,
+  Cornell, and Cao]{ennadir2025pool}
+Sofiane Ennadir, Levente Z{\'o}lyomi, Oleg Smirnov, Tianze Wang, John Pertoft,
+  Filip Cornell, and Lele Cao.
+\newblock Pool me wisely: On the effect of pooling in transformer-based models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.03339}.
+\newblock arXiv:2510.03339.
+
 \bibitem[Frady et~al.(2018)Frady, Kleyko, and Sommer]{frady2018theory}
 E.~Paxon Frady, Denis Kleyko, and Friedrich~T. Sommer.
 \newblock A theory of sequence indexing and working memory in recurrent neural
@@ -107,21 +107,23 @@ Nikhil Garg, Jon Kleinberg, and Kenny Peng.
   Research}, pp.\  5358--5376, 2026.
 \newblock URL \url{https://proceedings.mlr.press/v336/garg26a.html}.
 
-\bibitem[Jiang et~al.(2026)Jiang, Cao, He, Deng, Wu, Sun, Wang, Zhang, Zheng,
-  Song, Luo, and Luo]{jiang2026encoded}
-Shaohan Jiang, Jiahang Cao, Qiduo He, Fengting Deng, Kun Wu, Jingkai Sun, Jiaxu
-  Wang, Qiang Zhang, Qihao Zheng, Chunfeng Song, Ping Luo, and Andrew~F. Luo.
-\newblock Encoded but not in control: Revealing the grounding gap in
-  vision-language robot policies.
-\newblock \emph{arXiv preprint arXiv:2610.06235}, 2026.
-\newblock URL \url{https://arxiv.org/abs/2610.06235}.
+\bibitem[Gupta(2026)]{gupta2026pooling}
+Shoryavardhaan Gupta.
+\newblock When pooling fails: An information-theoretic ceiling on object
+  grounding in aggregated planning agents.
+\newblock \emph{Research Square preprint}, 2026.
+\newblock \doi{10.21203/rs.3.rs-10086987/v1}.
 
-\bibitem[Li et~al.(2026)Li, Chen, Zhou, Zhao, Yue, and Zhao]{li2026streamstwm}
-Xingdong Li, Junyu Chen, Jiaxiang Zhou, Fangming Zhao, Xiaofei Yue, and Ziming
-  Zhao.
-\newblock Fast world models without losing sight of objects.
-\newblock \emph{arXiv preprint arXiv:2612.20875}, 2026.
-\newblock URL \url{https://arxiv.org/abs/2612.20875}.
+\bibitem[Kleyko et~al.(2023)Kleyko, Bybee, Huang, Kymn, Olshausen, Frady, and
+  Sommer]{kleyko2023decoding}
+Denis Kleyko, Connor Bybee, Ping-Chen Huang, Christopher~J. Kymn, Bruno~A.
+  Olshausen, E.~Paxon Frady, and Friedrich~T. Sommer.
+\newblock Efficient decoding of compositional structure in holistic
+  representations.
+\newblock \emph{Neural Computation}, 2023.
+\newblock \doi{10.1162/neco_a_01590}.
+\newblock URL \url{https://arxiv.org/abs/2305.16873}.
+\newblock arXiv:2305.16873.
 
 \bibitem[Plate(1995)]{plate1995hrr}
 Tony~A. Plate.
@@ -145,6 +147,12 @@ Douglas Summers-Stay, Peter Sutor, and Dandan Li.
 \newblock Representing sets as summed semantic vectors.
 \newblock \emph{arXiv preprint arXiv:1809.08823}, 2018.
 \newblock URL \url{https://arxiv.org/abs/1809.08823}.
+
+\bibitem[Talhi et~al.(2026)Talhi, Wolf, and Monod]{talhi2026breaking}
+Mouad Talhi, Arne Wolf, and Anthea Monod.
+\newblock Breaking symmetry bottlenecks in {GNN} readouts.
+\newblock \emph{arXiv preprint arXiv:2602.05950}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.05950}.
 
 \bibitem[Tropp \& Gilbert(2007)Tropp and Gilbert]{tropp2007omp}
 Joel~A. Tropp and Anna~C. Gilbert.
@@ -194,5 +202,24 @@ Keyulu Xu, Weihua Hu, Jure Leskovec, and Stefanie Jegelka.
 \newblock How powerful are graph neural networks?
 \newblock In \emph{International Conference on Learning Representations}, 2019.
 \newblock URL \url{https://arxiv.org/abs/1810.00826}.
+
+\bibitem[Yehudai et~al.(2026)Yehudai, Kaplan, Dar, Rassin, Ghandeharioun, Geva,
+  and Globerson]{yehudai2026count}
+Gilad Yehudai, Haim Kaplan, Guy Dar, Royi Rassin, Asma Ghandeharioun, Mor Geva,
+  and Amir Globerson.
+\newblock When can transformers count to n?
+\newblock In \emph{Proceedings of the 42nd Conference on Uncertainty in
+  Artificial Intelligence}, volume 337 of \emph{Proceedings of Machine Learning
+  Research}, pp.\  7838--7855, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v337/yehudai26a.html}.
+
+\bibitem[Zaheer et~al.(2017)Zaheer, Kottur, Ravanbakhsh, P{\'o}czos,
+  Salakhutdinov, and Smola]{zaheer2017deepsets}
+Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnab{\'a}s P{\'o}czos,
+  Ruslan Salakhutdinov, and Alexander~J. Smola.
+\newblock Deep sets.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+\newblock URL \url{https://papers.nips.cc/paper/6931-deep-sets}.
 
 \end{thebibliography}
