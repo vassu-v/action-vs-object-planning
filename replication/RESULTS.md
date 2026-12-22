@@ -43,34 +43,37 @@ environment on the rebuilt networks: 42 of 42 task outcomes agreed (one rebuild 
 Two problems, both visible in the published code:
 
 1. **The selection heads never see the goal.** The action, file, directory and effect networks take the state only. The goal enters through a hand-written score
-   and through the binder's destination rule. In the dense world the agent's first (action, object) pick is the same for all 7 goals in every seed.
+   and through the binder's destination rule. In the dense world the published agent's first (action, object) pick is the same for all 7 goals in all 10 seeds.
 2. **The success test can be met without grounding.** Archive counts any `.log` in `tmp` within 10 steps. A goal-blind *unpooled* agent reaches it in 8/10 seeds, but its
-   traces show it moving files one after another: its fixed list index points at the next file after each move, until a log comes up.
+   traces show it moving unrelated files one after another until a log comes up (`results/fs_traces.jsonl`).
 
-So we also score the **first pick**: does the agent's first (action, object) name the task's object? (`src/first_pick.py`; 10 seeds x 5 tasks.)
+So we also score the **first pick**: does the agent's first action name the task's object, with an action the demonstrations use on it?
+(`src/first_pick.py`; 10 seeds x 5 tasks. The last column ignores the action type and credits, for example, MOVE on a file the task needs RUN on.)
 
-| Selection heads see | N | goal given | archive, any success | archive, first pick | all 5 tasks, first pick |
-|---|---|---|---|---|---|
-| mean-pooled, d=128 (published) | 41 | no | 2/10 | 0/10 | 18/50 |
-| unpooled, one slot per object | 41 | no | 8/10 | 0/10 | 18/50 |
-| mean-pooled (published) | **20** | no | 0/10 | 0/10 | 18/50 |
-| all zeros (state-blind) | 41 | no | 0/10 | 0/10 | 12/50 |
-| mean-pooled | 41 | **yes** | 10/10 | 10/10 | 43/50 |
-| unpooled | 41 | yes | 10/10 | 10/10 | 50/50 |
-| all zeros (**state-blind**) | 41 | yes | 10/10 | 10/10 | 45/50 |
-| mean-pooled | 20 | yes | 10/10 | 10/10 | 34/50 |
-| mean-pooled | **441** | yes | 10/10 | 10/10 | 45/50 |
-| all zeros | 20 / 441 | yes | 10/10 / 10/10 | 10/10 / 10/10 | 34/50 / 41/50 |
+| Selection heads see | N | goal given | archive, any success | archive, first pick | all 5 tasks, first pick | object only |
+|---|---|---|---|---|---|---|
+| mean-pooled, d=128 (published) | 41 | no | 2/10 | 0/10 | 8/50 | 18/50 |
+| unpooled, one slot per object | 41 | no | 8/10 | 0/10 | 9/50 | 18/50 |
+| mean-pooled (published) | **20** | no | 0/10 | 0/10 | 9/50 | 18/50 |
+| all zeros (state-blind) | 41 | no | 0/10 | 0/10 | 10/50 | 12/50 |
+| mean-pooled | 41 | **yes** | 10/10 | 10/10 | 43/50 | 43/50 |
+| unpooled | 41 | yes | 10/10 | 10/10 | 50/50 | 50/50 |
+| all zeros (**state-blind**) | 41 | yes | 10/10 | 10/10 | 41/50 | 45/50 |
+| mean-pooled | 20 | yes | 10/10 | 10/10 | 34/50 | 34/50 |
+| mean-pooled | **441** | yes | 10/10 | 10/10 | 39/50 | 45/50 |
+| all zeros | 20 / 441 | yes | 10/10 / 10/10 | 10/10 / 10/10 | 29/50 / 38/50 | 34/50 / 41/50 |
 
 - Giving the heads the goal is **sufficient** to fix dense archive with the pooling untouched (10/10 vs 2/10, p = 7e-4; at N=20, 10/10 vs 0/10, p = 1e-5).
   This also adds a per-trajectory task label in training, so it is extra supervision as well as extra input.
-- Without the goal, removing the pooling does not improve first picks at all (18/50 both ways).
-- The published agent fails at N=20, below the preprint's N* of 22 for d=128, and the goal-conditioned pooled agent works at N=441, twenty times above it. Neither fits a (d, N) ceiling.
-- With the goal, a state-blind agent does about as well as the pooled one. The dense world always starts identical, so this benchmark, as built, cannot
+- Without the goal the score cannot tell pooled from unpooled: one fixed first pick can suit few of the five tasks. The published agent's first
+  pick is usually `MOVE config/settings.yaml`, whatever the goal. That is why the *config* task succeeds in 8/10 seeds.
+- The published agent already fails at N=20, below the preprint's N* of 22 for d=128, so the ceiling does not explain that failure. The goal-conditioned success at N=441
+  does not test the ceiling, because a state-blind agent succeeds there too.
+- With the goal, a state-blind agent scores close to the pooled one (41 vs 43, 29 vs 34, 38 vs 39). The dense world always starts identical, so this benchmark, as built, cannot
   detect a pooling ceiling. A valid test needs worlds that differ between episodes, a goal input, and a first-pick metric.
-- With the goal, unpooled (50/50) does beat pooled (43/50). State-blind also gets 45/50, so this small gap is not evidence of a ceiling either.
-- Deploy is the only two-step task. State-reading agents loop on step one because the binder writes `content_placeholder`, a file state never seen in training. Writing the demonstrated
-  text instead lifts unpooled deploy from 2/10 to 10/10 and pooled from 8/10 to 10/10.
+- With the goal, unpooled (50/50) does beat pooled (43/50). Seeing nothing gives 41/50, so this gap is not evidence of a ceiling either.
+- Deploy is the only task whose demonstration edits one file and then moves another. State-reading agents loop on the first step because the binder writes `content_placeholder`, a file state
+  never seen in training. Writing the demonstrated text instead lifts unpooled deploy from 2/10 to 10/10 and pooled from 8/10 to 10/10.
 - Goal input is not a cure-all: in the standard world, which has no archive demonstrations, it drops archive from 8/10 to 0/10.
 
 ## R4. Same pooled vector, different readers
@@ -94,7 +97,7 @@ Scene: N of K=128 keys, V=4 values each, random Gaussian codes, z = mean in R^d.
 
 **The preprint's threshold, tested on its own terms.** Codes are fresh Gaussians per scene. The reader knows the queried object's codes and a fraction f of the others'.
 
-| d | N | bound at f=0 (Prop. 5) | best linear reader, f=0 | f=0.5 | f=1 | discrete joint reader, f=1 |
+| d | N | bound at f=0 (Prop. 5) | ridge reader, f=0 | f=0.5 | f=1 | discrete joint reader, f=1 |
 |---|---|---|---|---|---|---|
 | 32 | 16 | 0.924 | 0.662 | 0.742 | 0.941 | 0.995 |
 | 64 | 32 | 0.919 | 0.655 | 0.742 | 0.932 | 1.000 |
@@ -102,9 +105,10 @@ Scene: N of K=128 keys, V=4 values each, random Gaussian codes, z = mean in R^d.
 | 32 | 32 | 0.731 | 0.542 | 0.596 | 0.695 | 0.652 |
 | 64 | 64 | 0.729 | 0.524 | 0.587 | 0.679 | 0.620 |
 
+- Ridge is close to, but not, the best f=0 reader, and the bound is loose at V=4.
 - No f=0 cell exceeds the bound in any of the 20 (d, N) pairs tested. Known codes break it: 0.995-1.000 where it allows 0.92.
-- So the equation is a true limit when distractors are unknown to the reader, and false when the reader has learned the dictionary, as the published agent has.
-- The published N* values do not solve the published equation: at d = 512, 1024, 2048, 4096 they are 71, 94, 142, 228 and the roots are 62.8, 109.9, 195.2, 350.5. (Values as quoted
+- So the equation is a true limit when distractors are unknown to the reader, and false when the reader knows the dictionary. The published agent's dictionary is fixed, so it could be learned.
+- The published N* values do not solve the published equation. They agree with its roots within about 18% up to d=512, then fall below them by 14%, 27% and 35% at d = 1024, 2048, 4096 (94, 142, 228 against 109.9, 195.2, 350.5). (Values as quoted
   on branch `claude/pooling-ceiling-alt`; we could not open the PDF.)
 
 ## R5. Learned encoders at equal memory

@@ -93,15 +93,15 @@ by it too (K*D >= N).
 
 ## 6. A limit that is specific to the mean
 
-If noise of fixed absolute variance s^2 per coordinate is added *after* the mean, and P is the per-coordinate variance of phi
-given the key, then I(v;Z) <= (d/2) log2(1 + P/(N s^2)). With Prop. 2 and ln(1+x) <= x, N^2 <= d P / (2 s^2 ln V) as eps -> 0. So N* grows at
+Let the values be independent and uniform, let independent Gaussian noise N(0, s^2 I_d) with fixed s be added *after* the mean, and let P be the variance of phi
+given the key, averaged over keys and coordinates. Then I(v;Z) <= (d/2) log2(1 + P/(N s^2)). With Prop. 2 and ln(1+x) <= x, N^2 <= d P / (2 s^2 ln V) as eps -> 0. So N* grows at
 most like sqrt(d) once d >> P ln V / s^2, provided P stays bounded as d grows. A sum gives (d/2) log2(1 + N P/s^2): the 1/N loss goes, but a ceiling of order d log d stays.
 Normalising before the noise removes the 1/N loss too, but leaves an O(d) ceiling. This is a true (d, N) ceiling, but its hypothesis has to be stated and
 justified for the agent. The published agent is deterministic and has no such noise.
 
 ## 7. The preprint's threshold is true for unknown distractors
 
-**Prop. 5.** Let every scene draw fresh codes phi(a,v) ~ N(0, s^2 I_d), all independent, and let the reader know the V codes of the
+**Prop. 5.** Let N >= 2, with values uniform and independent of the codes. Let every scene draw fresh codes phi(a,v) ~ N(0, s^2 I_d), all independent, and let the reader know the V codes of the
 queried object but not those of the other N-1. Then any reader of z has error eps with
 
     ln V - h(eps) - eps ln(V-1) <= (d/2) ln(1 + 1/(N-1)) <= d / (2(N-1)).
@@ -119,17 +119,18 @@ published agent's object dictionary is fixed. `src/known_fraction.py` and `src/k
 
 If phi(name, value) = alpha(name) + beta(value), including plain concatenation of the two, the pooled vector holds only the *counts*
 of values. No d and no reader can say which object has which value (proved on branch `claude/pooling-ceiling-alt`; our reviewer found
-no error in it). These codes are in the null set of Prop. 1. One slot per object is immune. This is the one regime we know of where slots
-beat pooling for a reason other than memory or reader cost. It does not describe the published encoder, which hashes a file's metadata jointly.
+no error in it). These codes are in the null set of Prop. 1. One slot per object is immune. This and section 7 are the two regimes we know of where slots
+can beat pooling for a reason other than memory or reader cost. It does not describe the published encoder, which hashes a file's metadata jointly.
 
 ## 9. Strongest claims that survive
 
-1. A fixed-size memory written before the query is known has a grounding ceiling in bits, for any reader. Pooling and slots share it at equal memory.
-2. For exact affine readers the ceiling is d >= N.
-3. With distractors the reader has never seen (Gaussian codes), d/(2(N-1)) >= ln V is necessary for every reader of a pooled vector.
+1. For independent uniform values, a fixed-size memory written before the query is known has a grounding ceiling in bits, for any reader. Pooling and slots have the same upper bound at equal memory.
+2. Affine readers with zero error on all V^N scenes need d >= N.
+3. For N >= 2, uniform values and fresh independent Gaussian codes, with the distractors' codes unknown to the reader, every reader of the pooled vector needs
+   (d/2) ln(1+1/(N-1)) >= ln V - h(eps) - eps ln(V-1). As eps -> 0 this requires d/(2(N-1)) >= ln V.
 4. With additive codes, pooling loses binding at every d.
-5. With fixed post-pool noise and bounded code power, a mean's ceiling grows at most like sqrt(d) for large d.
+5. With independent Gaussian post-pool noise of fixed variance, independent uniform values and bounded average code power, a mean's ceiling grows at most like sqrt(d) for large d.
 
 Slots help in case 3 by keeping distractors out of the target's slot, in case 4 by keeping pairs together, and for cheap readers by
-removing interference. In every case they need about one slot per object. An unconditional (d, N) ceiling, "pooling as such", and
+removing interference. In the constructions here that takes about one slot per object. An unconditional (d, N) ceiling, "pooling as such", and
 "slots escape" without a memory condition do not survive.
