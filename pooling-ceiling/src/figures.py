@@ -57,12 +57,13 @@ if os.path.exists(D+"trained.csv"):
     if os.path.exists(sa): T = pd.concat([T, pd.read_csv(sa)])
     lab = dict(pool_linear=("pooled, linear readout", C["lin"], "o-"), pool_mlp=("pooled, MLP readout", C["mlp"], "x-"), pool_iter=("pooled, iterative readout", C["joint"], "s-"),
         add_mlp=("pooled, additive code", C["add"], "v-"), max_mlp=("max-pooled, MLP", C["mx"], "<-"), slots4=("4 slots, given routing", C["slot2"], "d-"), slots16=("16 slots, given routing", C["slot"], "D-"))
-    fig, ax = plt.subplots(1, 3, figsize=(6.6, 2.25)); S_ = T[(T.D == 64) & (T.rho == 100)]
+    fig, ax = plt.subplots(1, 3, figsize=(6.6, 3.0)); S_ = T[(T.D == 64) & (T.rho == 100)]
     def line(a, ar, lb=None, **k):
         q = S_[S_.arch == ar].groupby("N").acc.agg(["mean", ci]).reset_index(); 
         if len(q): a.errorbar(q.N, q["mean"], q.ci, fmt=lab[ar][2], color=lab[ar][1], label=lb or lab[ar][0], lw=1, elinewidth=.6, **k)
     Ns = np.arange(1, 49)
     for ar in ("pool_iter", "pool_linear", "pool_mlp"): line(ax[0], ar)
+    if os.path.exists(D+"frozen.csv"): q = pd.read_csv(D+"frozen.csv"); q = q[(q.D == 64) & (q.model == "frozen_iter")].groupby("N").acc.mean(); ax[0].plot(q.index, q.values, "s", ms=5.5, mfc="none", color=C["joint"], label="iterative, encoder frozen")
     ax[0].plot(Ns, [th.mf_accuracy(64, n, 16, 100) for n in Ns], ":", color=C["lin"], label="matched filter, eq. (7)"); ax[0].plot(Ns, [th.fano_accuracy(64, n, 16, 100) for n in Ns], "k--", lw=.8, label="information ceiling")
     for ar in ("slots16", "slots4", "pool_linear"): line(ax[1], ar)
     ax[1].plot(Ns, [th.fano_accuracy(64, n, 16, 100) for n in Ns], "k--", lw=.8)
@@ -72,8 +73,8 @@ if os.path.exists(D+"trained.csv"):
     rg = np.random.default_rng(0); em = [np.mean([np.bincount(rg.integers(16, size=n), minlength=16).max()/n for _ in range(4000)]) for n in (1, 2, 4, 6, 8, 12, 16, 24, 32, 48)]
     for ar in ("add_mlp", "max_mlp"): line(ax[2], ar)
     ax[2].plot((1, 2, 4, 6, 8, 12, 16, 24, 32, 48), em, "k--", lw=.8, label="binding cap"); ax[2].axhline(1/16, color="k", lw=.5, ls=":")
-    for a, t in zip(ax, ("(a) Same state, three readouts", "(b) Slots at equal total width", "(c) Codes that lose binding")):
-        a.set_xscale("log", base=2); a.set(xlabel="objects $N$", ylim=(0, 1.04), title=t); a.legend(fontsize=5.3, labelspacing=.25, loc="lower left" if a is not ax[2] else "upper right")
+    for a, t in zip(ax, ("(a) Pooled state", "(b) Slots at equal total width", "(c) Codes that lose binding")):
+        a.set_xscale("log", base=2); a.set(xlabel="objects $N$", ylim=(0, 1.04), title=t); a.legend(fontsize=6, labelspacing=.25, loc="upper center", bbox_to_anchor=(.45, -.3))
     ax[0].set_ylabel("grounding accuracy"); fig.tight_layout(w_pad=1); fig.savefig(F+"trained.pdf"); plt.close(fig)
     rows = []
     for (ar, dd, rho), q in T.groupby(["arch", "D", "rho"]):
@@ -87,7 +88,7 @@ if os.path.exists(D+"trained.csv"):
         f.write("\\midrule $\\Nlin$ (random codes) & "+" & ".join(f"{th.n_lin(d_, 16, r_):.1f}" for r_, d_ in cols)+"\\\\\n$\\Nch$ & "+" & ".join(f"{th.n_ch(d_, 16, r_):.1f}" for r_, d_ in cols)+"\\\\\\bottomrule\\end{tabular}\n")
     e = pv.loc["pool_iter"]/pv.loc["pool_linear"]; e = e[[c for c in e.index if c[0] == 100. and c[1] in (32, 64, 128)]]; M["IterGainMin"], M["IterGainMax"] = f"{np.nanmin(e):.1f}", f"{np.nanmax(e):.1f}"
     for a_ in ("pool_linear", "pool_iter", "slots16"): M["Nsev"+a_.replace("_", "").replace("16", "")] = f"{pv.loc[a_, (100., 128)]:.0f}"
-    z = T.copy(); z["fano"] = [th.fano_accuracy(a_, b_, 16, c_) for a_, b_, c_ in zip(z.D, z.N, z.rho)]; z = z[z.arch != "saw16"]; M["TrainViol"] = f"{(z.acc-z.fano).max():.3f}"; M["TrainRuns"] = len(T.groupby(["arch", "D", "rho", "seed"]))
+    z = T.copy(); z.loc[z.arch == "saw16", "D"] *= 16; z["fano"] = [th.fano_accuracy(a_, b_, 16, c_) for a_, b_, c_ in zip(z.D, z.N, z.rho)]; M["TrainViol"] = f"{(z.acc-z.fano).max():.3f}"; M["TrainRuns"] = len(T.groupby(["arch", "D", "rho", "seed"]))
     for ar, nm in (("pool_linear", "Lin"), ("pool_iter", "Iter"), ("pool_mlp", "Mlp"), ("slots16", "SlotS"), ("slots4", "SlotF"), ("sa4", "SAf"), ("sa16", "SAs"), ("saw16", "SAw"), ("max_mlp", "Max"), ("add_mlp", "Add")):
         for n, w in ((2, "two"), (8, "eight"), (12, "twelve"), (16, "sixteen"), (24, "twentyfour"), (32, "thirtytwo")):
             q = S_[(S_.arch == ar) & (S_.N == n)].acc
@@ -112,9 +113,9 @@ if have("repair.csv") and have("agent.csv"):
         for n, w in ((2, "two"), (8, "eight"), (12, "twelve"), (16, "sixteen"), (24, "twentyfour"), (32, "thirtytwo"), (48, "fortyeight")): 
             for m_ in ("plan", "ground", "success"): M[f"A{ar.replace('_','').replace('16','')}{m_}{w}"] = f"{100*q.loc[n, m_]:.0f}"
     M["PlanMin"] = f"{100*G.groupby(['arch','N']).plan.mean().min():.0f}"
-    ax[1].set(title="(b) Plan (dotted), ground (solid)", ylabel="step accuracy"); ax[2].set(title="(c) Closed-loop task success", ylabel="success"); ax[2].legend(fontsize=5.5)
+    ax[1].set(title="(b) Plan (dotted), ground (solid)", ylabel="step accuracy"); ax[2].set(title="(c) Closed-loop task success", ylabel="success"); 
     for a in ax[1:]: a.set_xscale("log", base=2); a.set(xlabel="objects $N$", ylim=(0, 1.04))
-    fig.tight_layout(w_pad=1); fig.savefig(F+"agent.pdf"); plt.close(fig)
+    fig.tight_layout(w_pad=1); fig.legend(*ax[2].get_legend_handles_labels(), loc="lower center", ncol=4, fontsize=6.5, bbox_to_anchor=(.66, -.05)); fig.savefig(F+"agent.pdf", bbox_inches="tight"); plt.close(fig)
 
 # ---------- Fig 4: words
 if have("words.csv"):
