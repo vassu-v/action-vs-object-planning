@@ -14,6 +14,7 @@ python nnls_peak.py ../results/nnls_peak.json
 python known_fraction.py ../results/known_fraction.jsonl && python known_fraction.py ../results/known_fraction.jsonl show
 python known_all_icm.py ../results/known_all_icm.json
 python learned.py ../results/learned.jsonl 3 5000; python learned.py ../results/learned.jsonl 3 5000 split; python learned.py ../results/learned.jsonl 3 20000 long
+python learned.py ../results/learned.jsonl 3 20000 longq; python learned.py ../results/learned.jsonl 3 20000 wide
 python analyze_learned.py ../results/learned.jsonl
 ```
 

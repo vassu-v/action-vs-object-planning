@@ -116,7 +116,36 @@ Scene: N of K=128 keys, V=4 values each, random Gaussian codes, z = mean in R^d.
 
 ## R5. Learned encoders at equal memory
 
-PENDING
+Task: a scene of N distinct keys out of 32, each with one of 8 values. The encoder compresses the scene to d floats before the query is known; an MLP then answers "what value does key k have?". Chance is 12.5%.
+All codes and networks are trained end to end. Mean accuracy over 3 seeds. Full tables: `src/analyze_learned.py`; every number is a lower bound, since longer training can raise it.
+
+**Main grid, 5,000 steps** (mean pooling / slot attention with d/8 slots of 8 dims, so the same d floats):
+
+| d | N=4 | N=8 | N=16 | N=32 (all keys present) |
+|---|---|---|---|---|
+| 8 | .57 / .74 | .39 / .42 | .28 / .29 | .23 / .25 |
+| 16 | .82 / .89 | .58 / .63 | .40 / .42 | .30 / .45 |
+| 32 | .98 / .98 | .81 / .83 | .60 / .61 | .43 / .65 |
+| 64 | 1.00 / 1.00 | .97 / .96 | .85 / .85 | .66 / .82 |
+| 128 | 1.00 / 1.00 | 1.00 / .99 | .99 / .97 | .95 / .94 |
+
+**N=16, 20,000 steps:**
+
+| Encoder (memory = d floats) | d=32 | d=64 |
+|---|---|---|
+| mean, frozen random codes | .57 | .82 |
+| mean, learned codes | .60 | .90 |
+| slot attention, d/8 slots | .82 | .92 |
+| **mean pooling in 512 dims, then an MLP down to d** | **.91** | **1.00** |
+
+- **At equal memory, slots fall with N and rise with d just as pooling does.** They do not escape. With memory that grows with N (one 8- or 16-dim slot per object) accuracy stays at .98-1.00 up to N=32.
+- **Slots can still beat a plain d-dimensional mean at equal memory**, by up to 22 points. So "slots only win through memory" is also wrong.
+- **That advantage is not specific to slots.** Mean pooling in a wide space followed by a nonlinear compression to the same d floats beats slot attention at both sizes tested, in every seed. What a plain mean lacks here is
+  nonlinear compression, not object separation. This control was added after we saw the slot advantage. It has more parameters (432k against 129k) and was run at N=16 only, and slot attention may still be undertrained.
+- One narrow slot per object (N slots of d/N dims) is no better: at N=16 and d = 32, 64, 128 it gets .30, .80, .97 at 5,000 steps.
+- **Query before pooling.** A mean that sees the query first gets .95-1.00 up to N=16, even with d=8. At N=32 it was at or near chance after 5,000 steps (.13-.17 over 6 runs). That is a training failure: after 20,000 steps the six runs reach 0.79-1.00.
+  It re-reads all objects for every query, so its storage is not d floats.
+- An earlier version of this sweep was undertrained and was dropped (`results/learned_v1_dropped.jsonl`).
 
 ## R6. Controls run on the two partner branches
 
