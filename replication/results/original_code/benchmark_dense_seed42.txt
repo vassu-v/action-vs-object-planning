@@ -1,0 +1,12 @@
+EXPERIMENT C BENCHMARK
+Settings: Runs=1, Env=dense
+----------------------------------------
+Task            | Variant A  | Variant B 
+----------------------------------------
+log             | 100.0%     | 0.0%      
+summary         | 100.0%     | 0.0%      
+refactor        | 100.0%     | 0.0%      
+deploy          | 100.0%     | 0.0%      
+config          | 100.0%     | 100.0%    
+test            | 100.0%     | 0.0%      
+archive         | 100.0%     | 0.0%      
