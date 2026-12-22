@@ -24,7 +24,7 @@ def start(B, N, g):
     many = torch.rand(B, N, generator=g).argsort(1) < m + torch.randint(0, m+1, (B, 1), generator=g)
     return keys, torch.where(torch.where(lo[:, None], few, many), 0, y)
 def run(a):
-    arch, D, rho, seed, steps = a; torch.set_num_threads(1); torch.manual_seed(seed); g = torch.Generator().manual_seed(seed+7)
+    arch, D, rho, seed, steps = a; torch.set_num_threads(1); torch.set_flush_denormal(True); torch.manual_seed(seed); g = torch.Generator().manual_seed(seed+7)
     m = Agent(arch, D, rho); B = 256; opt = torch.optim.AdamW(m.parameters(), 3e-3, weight_decay=0)
     sch = torch.optim.lr_scheduler.OneCycleLR(opt, 1e-2 if arch == "pool_iter" else 6e-3, total_steps=steps); ix = torch.arange(B)
     for i in range(steps):

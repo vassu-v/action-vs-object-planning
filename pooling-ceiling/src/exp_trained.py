@@ -80,7 +80,7 @@ def make(arch, D, rho):
                 add_mlp=lambda: Pool(D, rho, "mlp", additive=True), max_mlp=lambda: Pool(D, rho, "mlp", op="max"))[arch]()
 
 def run(a):
-    arch, D, rho, seed, steps, Ns = a; torch.set_num_threads(1); torch.manual_seed(seed); g = torch.Generator().manual_seed(seed+7)
+    arch, D, rho, seed, steps, Ns = a; torch.set_num_threads(1); torch.set_flush_denormal(True); torch.manual_seed(seed); g = torch.Generator().manual_seed(seed+7)
     m = make(arch, D, rho); B = 256
     opt = torch.optim.AdamW(m.parameters(), lr=3e-3, weight_decay=0); sch = torch.optim.lr_scheduler.OneCycleLR(opt, 1e-3 if arch.startswith("sa") else 1e-2 if arch == "pool_iter" else 6e-3, total_steps=steps)
     t0 = time.time(); Nmax = max(Ns)
@@ -107,6 +107,7 @@ if __name__ == "__main__":
     archs = ["pool_linear", "pool_iter", "pool_mlp", "slots4", "slots16", "add_mlp", "max_mlp"]
     jobs = [(ar, D, rho, s, 4000, NS) for s in range(3) for ar in archs for D in (32, 64, 128) for rho in (10., 100.)]
     if "--sa" in sys.argv: jobs = [(ar, 64, 100., s, 8000, NS) for s in range(3) for ar in ("sa4", "sa16", "saw16")]
-    rows = []
+    rows = pd.read_csv(sys.argv[1]).to_dict('records') if os.path.exists(sys.argv[1]) else []   # resume
+    done = {(r['arch'], r['D'], r['rho'], r['seed']) for r in rows}; jobs = [j for j in jobs if j[:4] not in done]; print(len(jobs), 'jobs left', flush=True)
     with get_context("spawn").Pool(int(os.environ.get("P", "4"))) as p:
         for r in p.imap_unordered(run, jobs): rows += r; pd.DataFrame(rows).to_csv(sys.argv[1], index=False)
