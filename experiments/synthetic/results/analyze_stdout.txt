@@ -1,0 +1,387 @@
+          kind    d     M  measured  thm71_bound  thm71_applies  heuristic
+0     gaussian   16    64       NaN         0.41          False          1
+1     gaussian   16   256       NaN         0.32          False          1
+2     gaussian   16  1024       NaN         0.26          False          1
+3     gaussian   32    64      3.26         0.82          False          1
+4     gaussian   32   256      2.58         0.64          False          1
+5     gaussian   32  1024      2.20         0.52          False          1
+6     gaussian   64    64      5.00         1.65          False          3
+7     gaussian   64   256      4.33         1.28          False          2
+8     gaussian   64  1024      4.00         1.05          False          2
+9     gaussian  128    64      9.20         3.30          False          5
+10    gaussian  128   256      7.45         2.56          False          4
+11    gaussian  128  1024      6.40         2.10          False          4
+12    gaussian  256    64     16.50         6.60          False         10
+13    gaussian  256   256     12.67         5.13          False          8
+14    gaussian  256  1024     10.67         4.20          False          7
+15        hash   16    64       NaN         0.41          False          1
+16        hash   16   256       NaN         0.32          False          1
+17        hash   16  1024       NaN         0.26          False          1
+18        hash   32    64      3.53         0.82          False          1
+19        hash   32   256      2.88         0.64          False          1
+20        hash   32  1024      2.40         0.52          False          1
+21        hash   64    64      6.25         1.65          False          3
+22        hash   64   256      5.25         1.28          False          2
+23        hash   64  1024      3.83         1.05          False          2
+24        hash  128    64     11.30         3.30          False          5
+25        hash  128   256      7.38         2.56          False          4
+26        hash  128  1024      6.67         2.10          False          4
+27        hash  256    64     26.00         6.60          False         10
+28        hash  256   256     14.50         5.13          False          8
+29        hash  256  1024     11.40         4.20          False          7
+30  hash_tiled   64    64      5.50         1.65          False          3
+31  hash_tiled   64   256      4.44         1.28          False          2
+32  hash_tiled   64  1024      3.77         1.05          False          2
+33  hash_tiled  128    64      5.75         3.30          False          5
+34  hash_tiled  128   256      4.46         2.56          False          4
+35  hash_tiled  128  1024      3.74         2.10          False          4
+36  rademacher   16    64      2.35         0.41           True          1
+37  rademacher   16   256       NaN         0.32           True          1
+38  rademacher   16  1024       NaN         0.26           True          1
+39  rademacher   32    64      3.55         0.82           True          1
+40  rademacher   32   256      3.06         0.64           True          1
+41  rademacher   32  1024      2.59         0.52           True          1
+42  rademacher   64    64      5.36         1.65           True          3
+43  rademacher   64   256      4.67         1.28           True          2
+44  rademacher   64  1024      4.33         1.05           True          2
+45  rademacher  128    64     10.00         3.30           True          5
+46  rademacher  128   256      8.00         2.56           True          4
+47  rademacher  128  1024      6.89         2.10           True          4
+48  rademacher  256    64     16.00         6.60           True         10
+49  rademacher  256   256     13.75         5.13           True          8
+50  rademacher  256  1024     11.50         4.20           True          7
+paper N* (Cor.1): {16: 5.63, 32: 8.48, 64: 13.35, 128: 21.77, 256: 36.56}
+          kind         decoder  tau  n_cells  c_median     c_min     c_max  relerr_median  relerr_max  dt_cells_delta_le_1_8  dt_ratio_median  dt_ratio_min  dt_ratio_max  dt_ratio_allrange_median
+0     gaussian              mf  0.5        8  3.457955  2.367804  5.258144       0.233427    0.727496                      4         0.340873      0.207944      0.476539                  0.197836
+1     gaussian              mf  0.9        6  4.978815  4.033178  6.595177       0.193640    0.430087                      2         0.188630      0.146211      0.231049                  0.113081
+2     gaussian            nnls  0.5       10  1.410818  1.293507  1.528937       0.092014    0.290980                      5         0.858900      0.762462      0.990210                  0.757588
+3     gaussian            nnls  0.9        9  1.673400  1.481943  2.168211       0.144299    0.366326                      4         0.611317      0.487369      0.736469                  0.529487
+4     gaussian    nnls_simplex  0.5       11  1.113160  1.061119  1.398082       0.024966    0.081122                      6         1.172093      1.090263      1.281085                  1.155245
+5     gaussian    nnls_simplex  0.9       10  1.390848  1.231338  1.502057       0.123107    0.274946                      5         0.866434      0.779791      0.949745                  0.855604
+6     gaussian             omp  0.5       11  1.635261  1.100836  2.370767       0.206084    1.048029                      6         0.792020      0.563182      1.247665                  0.571846
+7     gaussian             omp  0.9        9  2.254919  1.802565  2.913534       0.118667    0.469628                      4         0.493558      0.422387      0.661226                  0.369678
+8         hash            mf_c  0.5        8  3.131423  2.201672  4.992629       0.270122    0.911868                      4         0.353369      0.216608      0.519860                  0.222024
+9         hash            mf_c  0.9        6  4.779915  3.872876  6.366759       0.203295    0.441679                      2         0.197114      0.151626      0.242602                  0.121713
+10        hash            nnls  0.5       11  1.137560  1.085665  1.401468       0.026440    0.063916                      6         1.162247      1.039721      1.191347                  1.063351
+11        hash            nnls  0.9        9  1.414678  1.200415  1.495934       0.085091    0.213800                      4         0.893093      0.747299      0.984021                  0.866434
+12        hash          nnls_c  0.5       11  1.359250  1.199428  1.550725       0.068775    0.808038                      6         0.967518      0.779791      1.117700                  0.779791
+13        hash          nnls_c  0.9        9  1.690917  1.472374  2.124018       0.177873    0.394737                      4         0.638995      0.519860      0.698562                  0.548742
+14        hash    nnls_simplex  0.5       11  1.083237  1.012877  1.393309       0.046474    0.101624                      6         1.220143      1.137195      1.378760                  1.140805
+15        hash    nnls_simplex  0.9       10  1.364195  1.208593  1.474831       0.099569    0.450275                      5         0.893510      0.841679      0.974738                  0.866434
+16        hash  nnls_simplex_c  0.5       11  1.087099  1.012877  1.393309       0.045931    0.101005                      6         1.216798      1.131461      1.378760                  1.131461
+17        hash  nnls_simplex_c  0.9       10  1.356522  1.208593  1.470420       0.053017    0.147613                      5         0.920586      0.841679      0.974738                  0.866434
+18        hash             omp  0.5       10  3.084523  1.616808  5.838500       0.379829    1.301009                      5         0.361642      0.204695      0.710476                  0.268440
+19        hash             omp  0.9        7  4.449106  3.188154  7.552063       0.295389    0.960114                      3         0.207944      0.138088      0.271232                  0.138088
+20        hash           omp_c  0.5       10  1.756875  1.397254  2.445234       0.196141    0.838684                      5         0.693147      0.541521      0.899758                  0.557767
+21        hash           omp_c  0.9        8  2.408021  2.016589  3.034028       0.190914    0.448019                      4         0.477094      0.389895      0.577623                  0.357404
+22  hash_tiled            mf_c  0.5        4  4.829468  3.027274  7.084419       0.380914    0.683418                      2         0.224148      0.121415      0.326882                  0.156827
+23  hash_tiled            mf_c  0.9        4  6.257731  3.612164  9.376152       0.420196    0.703936                      2         0.175256      0.086643      0.263869                  0.114969
+24  hash_tiled    nnls_simplex  0.5        4  1.658151  1.056743  2.283308       0.435997    0.859865                      2         0.836521      0.447658      1.225385                  0.718206
+25  hash_tiled    nnls_simplex  0.9        4  1.885492  1.293552  2.681610       0.506416    0.619272                      2         0.640680      0.337909      0.943450                  0.577416
+26  hash_tiled  nnls_simplex_c  0.5        4  1.669082  1.056743  2.283308       0.439151    0.832128                      2         0.834224      0.443063      1.225385                  0.712511
+27  hash_tiled  nnls_simplex_c  0.9        4  1.885492  1.293552  2.641978       0.491514    0.619272                      2         0.643929      0.344408      0.943450                  0.580665
+28  rademacher              mf  0.5        9  3.119587  2.061726  4.958844       0.298724    0.839242                      4         0.386498      0.223829      0.561578                  0.223829
+29  rademacher              mf  0.9        7  4.472011  3.046370  5.838500       0.248104    0.408163                      3         0.271483      0.166067      0.287291                  0.142343
+30  rademacher            nnls  0.5       10  1.348581  1.259756  1.497056       0.020570    0.080152                      5         0.896759      0.847868      1.022873                  0.809891
+31  rademacher            nnls  0.9        9  1.648794  1.503869  1.973729       0.090694    0.303703                      4         0.671486      0.584843      0.698562                  0.589175
+32  rademacher    nnls_simplex  0.5       11  1.099092  0.976098  1.395175       0.043054    0.143698                      6         1.228968      1.113987      1.359635                  1.132553
+33  rademacher    nnls_simplex  0.9       10  1.312028  1.216916  1.474831       0.072571    0.100728                      5         0.947662      0.841679      0.965455                  0.880875
+34  rademacher             omp  0.5        9  1.879486  1.470151  2.339506       0.144784    0.487902                      4         0.647118      0.552352      0.846742                  0.465138
+35  rademacher             omp  0.9        8  2.580689  2.173254  3.222267       0.136251    0.415990                      4         0.447915      0.334196      0.490979                  0.325944
+d                               16    32    64    128    256
+kind       decoder        M                                 
+gaussian   mf             64    NaN   3.3   5.0   9.2   16.5
+                          256   NaN   2.6   4.3   7.5   12.7
+                          1024  NaN   2.2   4.0   6.4   10.7
+           nnls           64    3.7  14.6  56.0  56.0   56.0
+                          256   2.2   6.5  15.8  54.1  224.0
+                          1024  NaN   4.6  10.6  26.4   69.5
+           nnls_simplex   64    6.7  18.4  56.0  56.0   56.0
+                          256   3.4   9.0  24.5  72.8  224.0
+                          1024  2.5   5.5  13.3  33.6   91.7
+           omp            64    3.3   6.7  15.7  35.0   56.0
+                          256   2.5   5.3  10.7  22.0   44.4
+                          1024  2.4   3.9   8.5  17.3   33.6
+hash       mf             64    NaN   NaN   NaN   2.4    2.8
+                          256   NaN   NaN   NaN   NaN    2.4
+                          1024  NaN   NaN   NaN   NaN    2.4
+           mf_c           64    NaN   3.5   6.2  11.3   26.0
+                          256   NaN   2.9   5.2   7.4   14.5
+                          1024  NaN   2.4   3.8   6.7   11.4
+           nnls           64    5.9  18.0  56.0  56.0   56.0
+                          256   3.4   8.0  24.5  73.2  224.0
+                          1024  2.3   5.5  13.3  34.9   92.3
+           nnls_c         64    4.3  13.3  56.0  56.0   56.0
+                          256   3.0   6.0  17.5  51.4  224.0
+                          1024  2.2   4.7  10.7  27.4   70.3
+           nnls_simplex   64    6.6  19.7  56.0  56.0   56.0
+                          256   3.6   9.2  24.4  74.1  224.0
+                          1024  2.7   5.9  13.4  35.0   93.3
+           nnls_simplex_c 64    6.5  19.7  56.0  56.0   56.0
+                          256   3.6   9.1  24.4  74.1  224.0
+                          1024  2.7   5.8  13.3  34.8   92.8
+           omp            64    2.5   3.7   6.7  12.3   19.3
+                          256   2.0   2.8   5.1   7.5   11.5
+                          1024  NaN   2.6   3.6   6.3    9.3
+           omp_c          64    3.3   6.4  12.0  19.4   24.5
+                          256   2.5   5.1  10.3  20.9   38.2
+                          1024  2.0   4.2   8.0  16.7   33.8
+hash_tiled mf_c           64    NaN   NaN   5.5   5.8    NaN
+                          256   NaN   NaN   4.4   4.5    NaN
+                          1024  NaN   NaN   3.8   3.7    NaN
+           nnls_simplex   64    NaN   NaN  56.0  56.0    NaN
+                          256   NaN   NaN  22.8  23.5    NaN
+                          1024  NaN   NaN  14.1  13.8    NaN
+           nnls_simplex_c 64    NaN   NaN  56.0  56.0    NaN
+                          256   NaN   NaN  22.7  23.5    NaN
+                          1024  NaN   NaN  14.1  13.6    NaN
+rademacher mf             64    2.3   3.5   5.4  10.0   16.0
+                          256   NaN   3.1   4.7   8.0   13.8
+                          1024  NaN   2.6   4.3   6.9   11.5
+           nnls           64    4.5  14.4  56.0  56.0   56.0
+                          256   2.6   6.9  17.7  56.8  224.0
+                          1024  2.0   4.7  10.7  26.1   69.2
+           nnls_simplex   64    6.5  19.0  56.0  56.0   56.0
+                          256   3.9   8.7  24.5  73.6  224.0
+                          1024  2.6   6.0  13.4  34.3   90.1
+           omp            64    2.7   6.7  14.7  32.7   56.0
+                          256   2.0   4.7  10.3  22.5   46.7
+                          1024  NaN   3.9   7.9  17.0   35.6
+      d    M       decoder  noise_ratio  nstar_set  set_lo  set_hi  censored  nstar_pos  pos_lo  pos_hi  fano_set  ml_ach_set  snr_at_fano  fano_pos
+0    64  256            mf         0.00       4.36    3.91    4.61     False       6.50    4.60    7.00       NaN         NaN          NaN       NaN
+1    64  256            mf         0.00       4.38    3.81    5.05     False       6.42    4.87    7.00     255.0       255.0      3921.57     255.0
+2    64  256            mf         0.00       4.00    3.67    4.50     False       6.00    4.47    7.18     255.0       119.0       435.73     255.0
+3    64  256            mf         0.01       4.47    4.10    5.06     False       6.00    4.67    7.46     255.0        57.0        39.22     255.0
+4    64  256            mf         0.03       4.26    3.85    4.50     False       6.56    4.62    7.80      77.0        29.0        14.43     255.0
+5    64  256            mf         0.10       4.23    3.72    4.67     False       5.58    5.10    6.27      29.0        12.0         3.45     255.0
+6    64  256            mf         0.30       3.29    2.91    3.63     False       4.57    3.76    5.45      11.0         4.0         1.01     255.0
+7    64  256  nnls_simplex         0.00      23.75   22.33   25.17     False      24.73   22.95   26.57       NaN         NaN          NaN       NaN
+8    64  256  nnls_simplex         0.00      24.38   22.89   25.33     False      24.60   22.91   25.68     255.0       255.0      3921.57     255.0
+9    64  256  nnls_simplex         0.00      24.00   22.86   25.40     False      25.43   23.81   26.80     255.0       119.0       435.73     255.0
+10   64  256  nnls_simplex         0.01      22.67   21.93   24.00     False      23.50   22.22   28.22     255.0        57.0        39.22     255.0
+11   64  256  nnls_simplex         0.03      19.25   18.67   20.19     False      20.92   19.43   22.44      77.0        29.0        14.43     255.0
+12   64  256  nnls_simplex         0.10      11.62   10.80   12.42     False      13.64   12.77   15.50      29.0        12.0         3.45     255.0
+13   64  256  nnls_simplex         0.30       5.26    4.86    5.52     False       6.17    5.71    7.29      11.0         4.0         1.01     255.0
+14  128  256            mf         0.00       6.53    6.00    7.14     False      10.00    6.94   13.20       NaN         NaN          NaN       NaN
+15  128  256            mf         0.00       7.33    6.40    8.29     False      12.80    9.27   14.67     255.0       255.0      3921.57     255.0
+16  128  256            mf         0.00       7.43    6.69    8.60     False      11.56   10.00   13.40     255.0       255.0       435.73     255.0
+17  128  256            mf         0.01       6.57    5.85    7.56     False      11.71    9.53   14.40     255.0       138.0        39.22     255.0
+18  128  256            mf         0.03       7.40    6.62    8.42     False      11.00    9.12   13.00     159.0        54.0         6.99     255.0
+19  128  256            mf         0.10       7.00    5.87    8.11     False       9.71    7.82   13.46      50.0        18.0         2.00     255.0
+20  128  256            mf         0.30       5.43    4.79    6.19     False       6.73    5.71    8.67      17.0         6.0         0.65     255.0
+21  128  256  nnls_simplex         0.00      73.23   69.60   76.92     False      75.43   70.86   80.00       NaN         NaN          NaN       NaN
+22  128  256  nnls_simplex         0.00      71.16   68.92   74.22     False      71.58   69.33   76.00     255.0       255.0      3921.57     255.0
+23  128  256  nnls_simplex         0.00      72.00   68.16   75.13     False      73.50   69.44   77.14     255.0       255.0       435.73     255.0
+24  128  256  nnls_simplex         0.01      63.56   60.97   66.29     False      67.76   64.00   71.54     255.0       138.0        39.22     255.0
+25  128  256  nnls_simplex         0.03      42.86   41.26   44.00     False      47.06   44.67   51.50     159.0        54.0         6.99     255.0
+26  128  256  nnls_simplex         0.10      18.40   17.06   19.33     False      23.38   21.75   25.46      50.0        18.0         2.00     255.0
+27  128  256  nnls_simplex         0.30       7.62    7.42    8.35     False       9.44    8.67   10.60      17.0         6.0         0.65     255.0
+28  256  256            mf         0.00      12.77   11.42   13.82     False      17.60   13.90   23.20       NaN         NaN          NaN       NaN
+29  256  256            mf         0.00      13.00   11.47   14.59     False      19.86   18.92   26.00     255.0       255.0      3921.57     255.0
+30  256  256            mf         0.00      13.08   12.00   14.17     False      15.80   14.73   22.67     255.0       255.0       435.73     255.0
+31  256  256            mf         0.01      13.50   11.81   14.78     False      21.50   17.37   25.33     255.0       255.0        39.22     255.0
+32  256  256            mf         0.03      12.75   11.18   14.20     False      18.00   15.00   21.23     250.0        82.0         4.44     255.0
+33  256  256            mf         0.10      12.33   10.83   14.14     False      16.00   13.87   18.44      81.0        26.0         1.23     255.0
+34  256  256            mf         0.30       8.71    7.61   10.00     False      12.00    9.68   13.13      26.0         9.0         0.43     255.0
+35  256  256  nnls_simplex         0.00     128.00  128.00  128.00      True     128.00  128.00  128.00       NaN         NaN          NaN       NaN
+36  256  256  nnls_simplex         0.00     128.00  128.00  128.00      True     128.00  128.00  128.00     255.0       255.0      3921.57     255.0
+37  256  256  nnls_simplex         0.00     128.00  128.00  128.00      True     128.00  128.00  128.00     255.0       255.0       435.73     255.0
+38  256  256  nnls_simplex         0.01     128.00  128.00  128.00      True     128.00  128.00  128.00     255.0       255.0        39.22     255.0
+39  256  256  nnls_simplex         0.03      75.00   72.00   77.87     False      84.92   78.09   94.23     250.0        82.0         4.44     255.0
+40  256  256  nnls_simplex         0.10      27.76   26.48   29.71     False      38.13   31.58   40.47      81.0        26.0         1.23     255.0
+41  256  256  nnls_simplex         0.30      11.57   10.67   12.40     False      13.85   13.24   16.00      26.0         9.0         0.43     255.0
+        kind    d    M   N      model  seed  steps  test_n     acc  acc_pos_from_support   plan
+0   gaussian   64  256   8    support     1   2000    2000  0.2875                0.6455  seeds
+1   gaussian   64  256   8   goalcond     1   2000    2000  0.5285                   NaN  seeds
+2   gaussian   64  256  16    support     1   2000    2000  0.0005                0.2910  seeds
+3   gaussian   64  256  16   goalcond     1   2000    2000  0.3615                   NaN  seeds
+4   gaussian  128  256   8    support     1   2000    2000  0.8905                0.9495  seeds
+5   gaussian  128  256   8   goalcond     1   2000    2000  0.6920                   NaN  seeds
+6   gaussian  128  256  16    support     1   2000    2000  0.2435                0.6430  seeds
+7   gaussian  128  256  16   goalcond     1   2000    2000  0.4585                   NaN  seeds
+8   gaussian   64  256   8    support     2   2000    2000  0.2930                0.6710  seeds
+9   gaussian   64  256   8   goalcond     2   2000    2000  0.5310                   NaN  seeds
+10  gaussian   64  256  16    support     2   2000    2000  0.0005                0.2780  seeds
+11  gaussian   64  256  16   goalcond     2   2000    2000  0.3660                   NaN  seeds
+12  gaussian  128  256   8    support     2   2000    2000  0.8840                0.9510  seeds
+13  gaussian  128  256   8   goalcond     2   2000    2000  0.6830                   NaN  seeds
+14  gaussian  128  256  16    support     2   2000    2000  0.2405                0.6625  seeds
+15  gaussian  128  256  16   goalcond     2   2000    2000  0.4670                   NaN  seeds
+16  gaussian   64  256   8    support     3   2000    2000  0.3130                0.6760  seeds
+17  gaussian   64  256   8   goalcond     3   2000    2000  0.5210                   NaN  seeds
+18  gaussian   64  256  16    support     3   2000    2000  0.0000                0.2850  seeds
+19  gaussian   64  256  16   goalcond     3   2000    2000  0.3550                   NaN  seeds
+20  gaussian  128  256   8    support     3   2000    2000  0.8940                0.9585  seeds
+21  gaussian  128  256   8   goalcond     3   2000    2000  0.6855                   NaN  seeds
+22  gaussian  128  256  16    support     3   2000    2000  0.2670                0.6720  seeds
+23  gaussian  128  256  16   goalcond     3   2000    2000  0.4660                   NaN  seeds
+0       hash   32   64   2    support     0   2000    2000  1.0000                1.0000   hash
+1       hash   32   64   4    support     0   2000    2000  0.9915                0.9970   hash
+2       hash   32   64   8    support     0   2000    2000  0.7990                0.9120   hash
+3       hash   32   64  12    support     0   2000    2000  0.3865                0.6995   hash
+4       hash   32   64  16    support     0   2000    2000  0.1225                0.5040   hash
+5       hash   32   64  24    support     0   2000    2000  0.0035                0.3345   hash
+6       hash   32   64  32    support     0   2000    2000  0.0010                0.3045   hash
+7       hash   32   64  48    support     0   2000    2000  0.1180                0.5425   hash
+8       hash   32  256   2    support     0   2000    2000  0.9985                0.9985   hash
+9       hash   32  256   4    support     0   2000    2000  0.4625                0.6980   hash
+10      hash   32  256   8    support     0   2000    2000  0.0015                0.2600   hash
+11      hash   32  256  12    support     0   2000    2000  0.0000                0.1715   hash
+12      hash   32  256  16    support     0   2000    2000  0.0000                0.1180   hash
+13      hash   32  256  24    support     0   2000    2000  0.0000                0.1005   hash
+14      hash   32  256  32    support     0   2000    2000  0.0000                0.0800   hash
+15      hash   32  256  48    support     0   2000    2000  0.0000                0.0715   hash
+16      hash   64   64   2    support     0   2000    2000  1.0000                1.0000   hash
+17      hash   64   64   4    support     0   2000    2000  1.0000                1.0000   hash
+18      hash   64   64   8    support     0   2000    2000  1.0000                1.0000   hash
+19      hash   64   64  12    support     0   2000    2000  0.9985                0.9995   hash
+20      hash   64   64  16    support     0   2000    2000  0.9940                0.9990   hash
+21      hash   64   64  24    support     0   2000    2000  0.9870                0.9950   hash
+22      hash   64   64  32    support     0   2000    2000  0.9900                0.9975   hash
+23      hash   64   64  48    support     0   2000    2000  0.9925                0.9970   hash
+24      hash   64  256   2    support     0   2000    2000  1.0000                1.0000   hash
+25      hash   64  256   4    support     0   2000    2000  0.9515                0.9730   hash
+26      hash   64  256   8    support     0   2000    2000  0.3250                0.6735   hash
+27      hash   64  256  12    support     0   2000    2000  0.0210                0.4065   hash
+28      hash   64  256  16    support     0   2000    2000  0.0000                0.2895   hash
+29      hash   64  256  24    support     0   2000    2000  0.0000                0.1890   hash
+30      hash   64  256  32    support     0   2000    2000  0.0000                0.1575   hash
+31      hash   64  256  48    support     0   2000    2000  0.0000                0.1225   hash
+32      hash  128   64   2    support     0   2000    2000  1.0000                1.0000   hash
+33      hash  128   64   4    support     0   2000    2000  1.0000                1.0000   hash
+34      hash  128   64   8    support     0   2000    2000  1.0000                1.0000   hash
+35      hash  128   64  12    support     0   2000    2000  1.0000                1.0000   hash
+36      hash  128   64  16    support     0   2000    2000  1.0000                1.0000   hash
+37      hash  128   64  24    support     0   2000    2000  1.0000                1.0000   hash
+38      hash  128   64  32    support     0   2000    2000  1.0000                1.0000   hash
+39      hash  128   64  48    support     0   2000    2000  1.0000                1.0000   hash
+40      hash  128  256   2    support     0   2000    2000  1.0000                1.0000   hash
+41      hash  128  256   4    support     0   2000    2000  0.9955                0.9975   hash
+42      hash  128  256   8    support     0   2000    2000  0.8915                0.9580   hash
+43      hash  128  256  12    support     0   2000    2000  0.5755                0.8165   hash
+44      hash  128  256  16    support     0   2000    2000  0.2330                0.6465   hash
+45      hash  128  256  24    support     0   2000    2000  0.0100                0.4405   hash
+46      hash  128  256  32    support     0   2000    2000  0.0005                0.3350   hash
+47      hash  128  256  48    support     0   2000    2000  0.0000                0.2430   hash
+48  gaussian  128  256   2  goalblind     0   2000    2000  0.5045                   NaN   hash
+49  gaussian  128  256   4  goalblind     0   2000    2000  0.2500                   NaN   hash
+50  gaussian  128  256   8  goalblind     0   2000    2000  0.1195                   NaN   hash
+51  gaussian  128  256  12  goalblind     0   2000    2000  0.0790                   NaN   hash
+52  gaussian  128  256  16  goalblind     0   2000    2000  0.0670                   NaN   hash
+53  gaussian  128  256  24  goalblind     0   2000    2000  0.0335                   NaN   hash
+54  gaussian  128  256  32  goalblind     0   2000    2000  0.0285                   NaN   hash
+55  gaussian  128  256  48  goalblind     0   2000    2000  0.0245                   NaN   hash
+56  gaussian   32  256   8  perobject     0   2000    2000  1.0000                   NaN   hash
+57  gaussian   32  256  32  perobject     0   2000    2000  1.0000                   NaN   hash
+58  gaussian   32  256  48  perobject     0   2000    2000  1.0000                   NaN   hash
+59  gaussian  128  256   8  perobject     0   2000    2000  1.0000                   NaN   hash
+60  gaussian  128  256  32  perobject     0   2000    2000  1.0000                   NaN   hash
+61  gaussian  128  256  48  perobject     0   2000    2000  1.0000                   NaN   hash
+62      hash   32  256   8  perobject     0   2000    2000  1.0000                   NaN   hash
+63      hash   32  256  32  perobject     0   2000    2000  1.0000                   NaN   hash
+64      hash   32  256  48  perobject     0   2000    2000  1.0000                   NaN   hash
+65      hash  128  256   8  perobject     0   2000    2000  1.0000                   NaN   hash
+66      hash  128  256  32  perobject     0   2000    2000  1.0000                   NaN   hash
+67      hash  128  256  48  perobject     0   2000    2000  1.0000                   NaN   hash
+0   gaussian   64  256   4    support     0  12000    2000  1.0000                1.0000   long
+1   gaussian   64  256   4   goalcond     0  12000    2000  0.9440                   NaN   long
+2   gaussian   64  256   8    support     0  12000    2000  0.8620                0.9425   long
+3   gaussian   64  256   8   goalcond     0  12000    2000  0.6300                   NaN   long
+4   gaussian   64  256  16    support     0  12000    2000  0.0240                0.4335   long
+5   gaussian   64  256  16   goalcond     0  12000    2000  0.3930                   NaN   long
+0   gaussian   32   64   2    support     0   2000    2000  1.0000                1.0000  gauss
+1   gaussian   32   64   2   goalcond     0   2000    2000  1.0000                   NaN  gauss
+2   gaussian   32   64   4    support     0   2000    2000  0.9905                0.9945  gauss
+3   gaussian   32   64   4   goalcond     0   2000    2000  0.9560                   NaN  gauss
+4   gaussian   32   64   8    support     0   2000    2000  0.8000                0.9175  gauss
+5   gaussian   32   64   8   goalcond     0   2000    2000  0.6960                   NaN  gauss
+6   gaussian   32   64  12    support     0   2000    2000  0.3775                0.6940  gauss
+7   gaussian   32   64  12   goalcond     0   2000    2000  0.5400                   NaN  gauss
+8   gaussian   32   64  16    support     0   2000    2000  0.1010                0.4865  gauss
+9   gaussian   32   64  16   goalcond     0   2000    2000  0.4620                   NaN  gauss
+10  gaussian   32   64  24    support     0   2000    2000  0.0060                0.3500  gauss
+11  gaussian   32   64  24   goalcond     0   2000    2000  0.4195                   NaN  gauss
+12  gaussian   32   64  32    support     0   2000    2000  0.0000                0.3185  gauss
+13  gaussian   32   64  32   goalcond     0   2000    2000  0.3865                   NaN  gauss
+14  gaussian   32   64  48    support     0   2000    2000  0.0950                0.5315  gauss
+15  gaussian   32   64  48   goalcond     0   2000    2000  0.4475                   NaN  gauss
+16  gaussian   32  256   2    support     0   2000    2000  0.9940                0.9965  gauss
+17  gaussian   32  256   2   goalcond     0   2000    2000  0.9985                   NaN  gauss
+18  gaussian   32  256   4    support     0   2000    2000  0.4400                0.6905  gauss
+19  gaussian   32  256   4   goalcond     0   2000    2000  0.6635                   NaN  gauss
+20  gaussian   32  256   8    support     0   2000    2000  0.0020                0.2740  gauss
+21  gaussian   32  256   8   goalcond     0   2000    2000  0.4560                   NaN  gauss
+22  gaussian   32  256  12    support     0   2000    2000  0.0000                0.1680  gauss
+23  gaussian   32  256  12   goalcond     0   2000    2000  0.3665                   NaN  gauss
+24  gaussian   32  256  16    support     0   2000    2000  0.0000                0.1345  gauss
+25  gaussian   32  256  16   goalcond     0   2000    2000  0.3170                   NaN  gauss
+26  gaussian   32  256  24    support     0   2000    2000  0.0000                0.0955  gauss
+27  gaussian   32  256  24   goalcond     0   2000    2000  0.2600                   NaN  gauss
+28  gaussian   32  256  32    support     0   2000    2000  0.0000                0.0855  gauss
+29  gaussian   32  256  32   goalcond     0   2000    2000  0.2375                   NaN  gauss
+30  gaussian   32  256  48    support     0   2000    2000  0.0000                0.0685  gauss
+31  gaussian   32  256  48   goalcond     0   2000    2000  0.1945                   NaN  gauss
+32  gaussian   64   64   2    support     0   2000    2000  1.0000                1.0000  gauss
+33  gaussian   64   64   2   goalcond     0   2000    2000  1.0000                   NaN  gauss
+34  gaussian   64   64   4    support     0   2000    2000  1.0000                1.0000  gauss
+35  gaussian   64   64   4   goalcond     0   2000    2000  1.0000                   NaN  gauss
+36  gaussian   64   64   8    support     0   2000    2000  1.0000                1.0000  gauss
+37  gaussian   64   64   8   goalcond     0   2000    2000  0.9935                   NaN  gauss
+38  gaussian   64   64  12    support     0   2000    2000  0.9990                1.0000  gauss
+39  gaussian   64   64  12   goalcond     0   2000    2000  0.9815                   NaN  gauss
+40  gaussian   64   64  16    support     0   2000    2000  0.9935                0.9970  gauss
+41  gaussian   64   64  16   goalcond     0   2000    2000  0.9665                   NaN  gauss
+42  gaussian   64   64  24    support     0   2000    2000  0.9935                0.9980  gauss
+43  gaussian   64   64  24   goalcond     0   2000    2000  0.9300                   NaN  gauss
+44  gaussian   64   64  32    support     0   2000    2000  0.9795                0.9940  gauss
+45  gaussian   64   64  32   goalcond     0   2000    2000  0.9085                   NaN  gauss
+46  gaussian   64   64  48    support     0   2000    2000  0.9905                0.9975  gauss
+47  gaussian   64   64  48   goalcond     0   2000    2000  0.9440                   NaN  gauss
+48  gaussian   64  256   2    support     0   2000    2000  1.0000                1.0000  gauss
+49  gaussian   64  256   2   goalcond     0   2000    2000  1.0000                   NaN  gauss
+50  gaussian   64  256   4    support     0   2000    2000  0.9610                0.9825  gauss
+51  gaussian   64  256   4   goalcond     0   2000    2000  0.7955                   NaN  gauss
+52  gaussian   64  256   8    support     0   2000    2000  0.3095                0.6755  gauss
+53  gaussian   64  256   8   goalcond     0   2000    2000  0.5400                   NaN  gauss
+54  gaussian   64  256  12    support     0   2000    2000  0.0250                0.3930  gauss
+55  gaussian   64  256  12   goalcond     0   2000    2000  0.4145                   NaN  gauss
+56  gaussian   64  256  16    support     0   2000    2000  0.0000                0.2680  gauss
+57  gaussian   64  256  16   goalcond     0   2000    2000  0.3630                   NaN  gauss
+58  gaussian   64  256  24    support     0   2000    2000  0.0000                0.1820  gauss
+59  gaussian   64  256  24   goalcond     0   2000    2000  0.2970                   NaN  gauss
+60  gaussian   64  256  32    support     0   2000    2000  0.0000                0.1285  gauss
+61  gaussian   64  256  32   goalcond     0   2000    2000  0.2510                   NaN  gauss
+62  gaussian   64  256  48    support     0   2000    2000  0.0000                0.1095  gauss
+63  gaussian   64  256  48   goalcond     0   2000    2000  0.2050                   NaN  gauss
+64  gaussian  128   64   2    support     0   2000    2000  1.0000                1.0000  gauss
+65  gaussian  128   64   2   goalcond     0   2000    2000  1.0000                   NaN  gauss
+66  gaussian  128   64   4    support     0   2000    2000  1.0000                1.0000  gauss
+67  gaussian  128   64   4   goalcond     0   2000    2000  1.0000                   NaN  gauss
+68  gaussian  128   64   8    support     0   2000    2000  1.0000                1.0000  gauss
+69  gaussian  128   64   8   goalcond     0   2000    2000  1.0000                   NaN  gauss
+70  gaussian  128   64  12    support     0   2000    2000  1.0000                1.0000  gauss
+71  gaussian  128   64  12   goalcond     0   2000    2000  0.9995                   NaN  gauss
+72  gaussian  128   64  16    support     0   2000    2000  1.0000                1.0000  gauss
+73  gaussian  128   64  16   goalcond     0   2000    2000  0.9990                   NaN  gauss
+74  gaussian  128   64  24    support     0   2000    2000  1.0000                1.0000  gauss
+75  gaussian  128   64  24   goalcond     0   2000    2000  0.9980                   NaN  gauss
+76  gaussian  128   64  32    support     0   2000    2000  1.0000                1.0000  gauss
+77  gaussian  128   64  32   goalcond     0   2000    2000  0.9970                   NaN  gauss
+78  gaussian  128   64  48    support     0   2000    2000  1.0000                1.0000  gauss
+79  gaussian  128   64  48   goalcond     0   2000    2000  0.9975                   NaN  gauss
+80  gaussian  128  256   2    support     0   2000    2000  1.0000                1.0000  gauss
+81  gaussian  128  256   2   goalcond     0   2000    2000  1.0000                   NaN  gauss
+82  gaussian  128  256   4    support     0   2000    2000  0.9990                0.9990  gauss
+83  gaussian  128  256   4   goalcond     0   2000    2000  0.9250                   NaN  gauss
+84  gaussian  128  256   8    support     0   2000    2000  0.8975                0.9630  gauss
+85  gaussian  128  256   8   goalcond     0   2000    2000  0.7025                   NaN  gauss
+86  gaussian  128  256  12    support     0   2000    2000  0.5670                0.8270  gauss
+87  gaussian  128  256  12   goalcond     0   2000    2000  0.5785                   NaN  gauss
+88  gaussian  128  256  16    support     0   2000    2000  0.2340                0.6775  gauss
+89  gaussian  128  256  16   goalcond     0   2000    2000  0.4700                   NaN  gauss
+90  gaussian  128  256  24    support     0   2000    2000  0.0155                0.4340  gauss
+91  gaussian  128  256  24   goalcond     0   2000    2000  0.3645                   NaN  gauss
+92  gaussian  128  256  32    support     0   2000    2000  0.0005                0.3145  gauss
+93  gaussian  128  256  32   goalcond     0   2000    2000  0.3130                   NaN  gauss
+94  gaussian  128  256  48    support     0   2000    2000  0.0000                0.2345  gauss
+95  gaussian  128  256  48   goalcond     0   2000    2000  0.2580                   NaN  gauss

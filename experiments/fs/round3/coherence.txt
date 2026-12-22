@@ -1,0 +1,13 @@
+d | names max|cos| mean|cos| | iid Gauss same shape | full dict M, max|cos| | dir-atom max|cos|
+64 | 0.527 0.1004 | 0.550 0.1003 | 741 0.533 | 0.462 | sqrt(2lnM/d)=0.454
+128 | 0.426 0.0705 | 0.386 0.0707 | 741 0.426 | 0.284 | sqrt(2lnM/d)=0.321
+256 | 0.310 0.0499 | 0.282 0.0498 | 741 0.310 | 0.226 | sqrt(2lnM/d)=0.227
+512 | 0.195 0.0352 | 0.217 0.0353 | 741 0.195 | 0.136 | sqrt(2lnM/d)=0.161
+
+energy shares of the pooled vector (d=256, 200 worlds per N) and effective sigma_n/sigma
+N= 2: names 0.07 content 0.07 meta 0.07 base+dirs 0.79 | effective sigma_n/sigma (content only) = 0.70 (1/sqrt(N) = 0.71) | distinct meta atoms 2.0 | sparsity OMP must resolve ~ 11
+N= 4: names 0.12 content 0.12 meta 0.13 base+dirs 0.64 | effective sigma_n/sigma (content only) = 0.50 (1/sqrt(N) = 0.50) | distinct meta atoms 3.8 | sparsity OMP must resolve ~ 15
+N=10: names 0.19 content 0.18 meta 0.23 base+dirs 0.40 | effective sigma_n/sigma (content only) = 0.31 (1/sqrt(N) = 0.32) | distinct meta atoms 8.7 | sparsity OMP must resolve ~ 26
+N=20: names 0.21 content 0.21 meta 0.33 base+dirs 0.24 | effective sigma_n/sigma (content only) = 0.22 (1/sqrt(N) = 0.22) | distinct meta atoms 15.0 | sparsity OMP must resolve ~ 42
+N=40: names 0.21 content 0.21 meta 0.47 base+dirs 0.11 | effective sigma_n/sigma (content only) = 0.16 (1/sqrt(N) = 0.16) | distinct meta atoms 22.7 | sparsity OMP must resolve ~ 70
+N=60: names 0.19 content 0.19 meta 0.55 base+dirs 0.07 | effective sigma_n/sigma (content only) = 0.13 (1/sqrt(N) = 0.13) | distinct meta atoms 26.7 | sparsity OMP must resolve ~ 94

@@ -1,0 +1,392 @@
+% ---------------------------------------------------------------------------
+% Theory snippets for the revised paper. Paste into the body; requires
+%   \usepackage{amsmath,amssymb,amsthm}
+% and theorem environments, e.g.
+%   \newtheorem{theorem}{Theorem}  \newtheorem{proposition}{Proposition}
+%   \newtheorem{lemma}{Lemma}      \newtheorem{corollary}{Corollary}
+%   \theoremstyle{remark}\newtheorem{remark}{Remark}
+% All logarithms are natural, so information is in nats.
+% Notation: [M]=\{1,\dots,M\}; \binom{M}{N}.
+% Citation keys are those of related/references.bib, except three marked at
+% the end of this file (BibTeX given there; add them to the .bib).
+% Round 1 review: see theory/derivations.md, "Round 1 changes".
+% ---------------------------------------------------------------------------
+
+\paragraph{Setting.}
+A \emph{codebook} $C=\{c_1,\dots,c_M\}\subset\mathbb{R}^d$ (the embeddings of
+all objects the agent can encounter) is known to the decoder; we also write
+$C$ for the $M\times d$ matrix with rows $c_j$. A snapshot contains a set
+$S\subset[M]$ with $|S|=N$, drawn uniformly; $N$ is known to the decoder
+unless stated otherwise. The agent observes the mean-pooled vector
+\begin{equation}\label{eq:pool}
+  z \;=\; \frac{1}{N}\sum_{j\in S} c_j + \eta \;=\; C^\top w_S + \eta,
+  \qquad w_S=\tfrac{1}{N}\mathbf{1}_S,\quad \eta\sim\mathcal{N}(0,\sigma_n^2 I_d),
+\end{equation}
+with $\sigma_n=0$ allowed; when $\sigma_n>0$ the noise is an \emph{absolute}
+floor added after pooling. Objects are indexed in a canonical order
+(increasing codebook index), and the position of a target $t\in S$ is
+$r(t,S)=|\{k\in S: k<t\}|$. We distinguish
+(T1) recovering $S$ from $z$;
+(T2) recovering $r(t,S)$ from $(z,t)$, i.e.\ goal-conditioned selection; and
+(T3) recovering $r(t,S)$ from $z$ alone, i.e.\ goal-blind selection.
+
+\paragraph{Relation to prior work.}
+Except for Proposition~\ref{prop:blind}, which is elementary, the results
+below are known and are stated for completeness with short proofs:
+generic injectivity in exact arithmetic
+\cite{amir2023neural,wang2026r2k}; Fano and union bounds for support
+recovery \cite{wainwright2009info,aldridge2019group,scarlett2017pooled};
+superposition capacity with dot-product read-out
+\cite{plate1995hrr,frady2018theory,clarkson2026capacity}; the for-each versus
+for-all split for linear read-out \cite{garg2026linear}; margin versions
+\cite{bangachev2026dimensionality}; and convex decoders
+\cite{donoho2005nonneg,bruckstein2008uniqueness,donoho2009counting}. Sums of
+embeddings were treated as compressed-sensing measurements by
+\cite{arora2018compressed,summersstay2018sets}. Our contribution is their
+application to grounding from a pooled agent state: the separation between
+goal-blind, goal-conditioned and per-object selectors, the identification of
+the noise model under which mean pooling has a cost, and the correction of
+the earlier $d$-and-$N$-only threshold.
+
+% ---------------------------------------------------------------------------
+\begin{proposition}[Per-object information under a Gaussian object model]\label{prop:gauss}
+Let $e_1,\dots,e_N\stackrel{\text{iid}}{\sim}\mathcal{N}(\mu,\sigma^2 I_d)$,
+$\eta\sim\mathcal{N}(0,\sigma_n^2 I_d)$ independent, and
+$z=\frac1N\sum_j e_j+\eta$. Then for every $i$, in nats and independently of
+$\mu$,
+\begin{equation}\label{eq:gauss-mi}
+  I(e_i;z) \;=\; \frac d2\log\!\Bigl(1+\frac{\sigma^2}{(N-1)\sigma^2+N^2\sigma_n^2}\Bigr).
+\end{equation}
+In particular, for $\sigma_n=0$,
+$I(e_i;z)=\frac d2\log\frac{N}{N-1}$ and
+$\frac{d}{2N}\le I(e_i;z)\le\frac{d}{2(N-1)}$.
+\end{proposition}
+\begin{proof}
+Conditionally on $e_i$, $z$ is Gaussian with covariance
+$\bigl(\frac{N-1}{N^2}\sigma^2+\sigma_n^2\bigr)I_d$; marginally its covariance is
+$\bigl(\frac{\sigma^2}{N}+\sigma_n^2\bigr)I_d$. Differential entropies do not
+depend on the means, hence
+$I(e_i;z)=h(z)-h(z\mid e_i)=\frac d2\log\frac{N\sigma^2+N^2\sigma_n^2}{(N-1)\sigma^2+N^2\sigma_n^2}$,
+which is \eqref{eq:gauss-mi}. The bounds follow from
+$\frac{x}{1+x}\le\log(1+x)\le x$ with $x=\frac1{N-1}$.
+\end{proof}
+
+\begin{remark}\label{rem:gauss}
+Proposition~\ref{prop:gauss} quantifies how much a single, previously unseen,
+continuous object vector can be recovered when the other $N-1$ objects are
+treated as noise (for $\sigma_n=0$ the MMSE estimate is $z$ itself, with
+per-coordinate error $\sigma^2(N-1)/N$). It is not a bound on grounding: with
+$\sigma_n=0$ the joint information $I(e_1,\dots,e_N;z)$ is infinite, and when
+objects come from a known finite vocabulary the other objects are decodable
+rather than noise (Proposition~\ref{prop:ident}).
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\begin{proposition}[Goal-blind selection ceiling]\label{prop:blind}
+Assume (A1) $t\perp z\mid S$, i.e.\ given the present set the observation
+carries no further information about the target. (This holds whenever
+$z=f(S)+\eta$ with $\eta$ independent of $(S,t)$ and the goal is not an input
+to the selector.) Then every decoder $g$, possibly randomised, satisfies
+\[
+  \Pr[g(z)=r(t,S)]\;\le\;\mathbb{E}_S\Bigl[\max_{r}\Pr\bigl(r(t,S)=r\mid S\bigr)\Bigr],
+\]
+and every list decoder $g_k$ returning $k$ positions satisfies
+$\Pr[r(t,S)\in g_k(z)]\le\mathbb{E}_S\bigl[\max_{|A|=k}\Pr(r(t,S)\in A\mid S)\bigr]$,
+for all $d$, $M$, $\sigma_n$. If moreover (A2) $t$ is uniform on $S$ given
+$S$, the two bounds equal $\mathbb{E}[1/N]$ and $\mathbb{E}[\min(1,k/N)]$.
+\end{proposition}
+\begin{proof}
+$\Pr[g(z)=r(t,S)]=\mathbb{E}_{S,z}\Pr[r(t,S)=g(z)\mid S,z]$. By (A1) the law
+of $r(t,S)$ given $(S,z)$ is its law given $S$, and $g(z)$ is fixed given $z$
+(or independent of $t$ given $z$), so the inner probability is at most
+$\max_r\Pr(r(t,S)=r\mid S)$; average over $S$. The list case is identical.
+Under (A2), $r(t,S)$ is uniform on $\{0,\dots,N-1\}$ given $S$.
+\end{proof}
+
+\begin{remark}
+The bound is a property of the task distribution and of where the goal enters
+the architecture, not of $d$ or of pooling. It is vacuous for $k\ge N$, and it
+is close to $1$ when the task distribution concentrates the target given the
+state (e.g.\ a fixed task list). The uniform $1/N$ law requires (A2). In our
+agent, (A1) holds for the argument network, which sees only the pooled
+vector, but its training and evaluation tasks target fixed named files, so
+(A2) fails; the relevant ceiling is the per-state task-frequency term, which
+must be measured before Proposition~\ref{prop:blind} can be said to explain
+any observed collapse.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\begin{proposition}[Noiseless identifiability; folklore, cf.\ \cite{amir2023neural,wang2026r2k}]\label{prop:ident}
+(a) If $C$ has a joint density on $\mathbb{R}^{M\times d}$ (e.g.\ iid
+Gaussian entries), then for every $d\ge1$, almost surely the map
+$S\mapsto C^\top\mathbf 1_S/|S|$ is injective on all nonempty subsets of
+$[M]$, jointly over all sizes; hence with $\sigma_n=0$, in exact arithmetic,
+$S$, $N$ and $r(t,S)$ are functions of $z$.
+(b) If the entries of $C$ take $L$ equally spaced values, injectivity on
+$N$-subsets requires
+\begin{equation}\label{eq:count}
+  d \;\ge\; \frac{\log\binom{M}{N}}{\log\bigl(N(L-1)+1\bigr)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+(a) Subsets $S\neq S'$ collide iff $C^\top v=0$ for
+$v=\mathbf 1_S/|S|-\mathbf 1_{S'}/|S'|$, which is nonzero (any index in
+$S\triangle S'$ gives a nonzero coordinate). For fixed $v\neq0$,
+$C\mapsto C^\top v$ is a surjective linear map
+$\mathbb{R}^{M\times d}\to\mathbb{R}^d$, so $C^\top v$ has a density and
+$\Pr[C^\top v=0]=0$; there are finitely many $v$.
+(b) $Nz$ has coordinates on an arithmetic progression with at most
+$N(L-1)+1$ values, so at most $(N(L-1)+1)^d$ distinct pooled vectors exist.
+\end{proof}
+
+\begin{remark}\label{rem:ident}
+Part (a) has no robustness: at $d=1$ the $\binom MN$ pooled values lie on a
+line, and for $M=1024$, $N=80$ we have $\log\binom MN=277.7$ nats ($400.6$
+bits), beyond float64 resolution. It also needs distinct codebook rows; an
+encoder that maps two objects to the same vector (as ours does for files with
+equal content, suffix and directory) makes $S$, and with unknown $N$ even
+$|S|$, unidentifiable, since the mean of $\{v\}$ equals the mean of $\{v,v\}$
+\cite{xu2019gin}. For the example above, \eqref{eq:count} requires $d\ge64$
+for Rademacher and $d\ge28$ for byte-valued codebooks. The content of
+Proposition~\ref{prop:ident} is negative: no ceiling on mean pooling can be
+information-theoretic without a noise, precision or margin assumption.
+\end{remark}
+
+\begin{proposition}[Minimum separation, uniform over all sets]\label{prop:sep}
+Let $C$ have iid $\mathcal N(0,\sigma^2)$ entries. For every $\varepsilon>0$,
+\[
+  \Pr\Bigl[\min_{S\neq S',\,|S|=|S'|=N}\bigl\|C^\top(w_S-w_{S'})\bigr\|\le\varepsilon\Bigr]
+  \;\le\;\tfrac12\binom MN^{2}\Bigl(\frac{e\,\varepsilon^2N^2}{2\sigma^2d}\Bigr)^{d/2}.
+\]
+On the complementary event, nearest-codeword decoding recovers every $S$
+under any perturbation with $\|\eta\|<\varepsilon/2$.
+\end{proposition}
+\begin{proof}
+If $|S\setminus S'|=k\ge1$, then $\|w_S-w_{S'}\|^2=2k/N^2$ and
+$\|C^\top(w_S-w_{S'})\|^2=(2k\sigma^2/N^2)\,\chi^2_d$. The Chernoff bound
+$\Pr[\chi^2_d\le sd]\le(se^{1-s})^{d/2}\le(se)^{d/2}$ ($0<s<1$; trivial for
+$s\ge1/e$) with $s=\varepsilon^2N^2/(2k\sigma^2d)\le\varepsilon^2N^2/(2\sigma^2d)$
+bounds each pair, and there are fewer than $\binom MN^2/2$ pairs. The
+decoding claim is the triangle inequality.
+\end{proof}
+The sharp margin version, $d=\Theta(k\log(n/k))$ for margin
+$\Theta(k^{-1/2})$, is due to \cite{bangachev2026dimensionality}.
+
+% ---------------------------------------------------------------------------
+\begin{lemma}[cf.\ \cite{wainwright2009info}]\label{lem:cap}
+If the entries of $C$ are iid with variance $\sigma^2$ and $\eta$ is
+Gaussian with $\sigma_n>0$, then
+\[
+  I(S;z\mid C)\;\le\;\frac d2\log\Bigl(1+\frac{\sigma^2(M-N)}{NM\sigma_n^2}\Bigr)
+  \;\le\;\frac d2\log\Bigl(1+\frac{\sigma^2}{N\sigma_n^2}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Gaussianity of $\eta$ gives $h(z\mid S,C)=\frac d2\log(2\pi e\sigma_n^2)$. With
+$\Sigma_C=\operatorname{Cov}(C^\top w_S\mid C)$, Gaussian maximum entropy and
+the AM--GM inequality give
+$h(z\mid C)\le\frac12\log\bigl((2\pi e)^d\det(\Sigma_C+\sigma_n^2I)\bigr)
+\le\frac d2\log\bigl(2\pi e(\operatorname{tr}\Sigma_C/d+\sigma_n^2)\bigr)$.
+Average over $C$ and apply Jensen. For a sample of
+$N$ out of $M$ values drawn without replacement the sample mean has variance
+$\frac{\sigma_{\mathrm{pop}}^2}{N}\frac{M-N}{M-1}$ and
+$\mathbb E\sigma_{\mathrm{pop}}^2=\sigma^2\frac{M-1}{M}$, so
+$\mathbb E\operatorname{tr}\Sigma_C=d\sigma^2\frac{M-N}{NM}$. Only second
+moments of $C$ are used.
+\end{proof}
+
+\begin{theorem}[Fano bound under an absolute post-pooling noise floor; standard, cf.\ \cite{wainwright2009info,aldridge2019group,scarlett2017pooled}]\label{thm:fano}
+Under the assumptions of Lemma~\ref{lem:cap}, any decoder with
+$\Pr[\hat S\neq S]\le\varepsilon$ satisfies
+\begin{equation}\label{eq:fano-set}
+  \frac d2\log\Bigl(1+\frac{\sigma^2(M-N)}{NM\sigma_n^2}\Bigr)\;\ge\;
+  (1-\varepsilon)\log\binom MN-\log2 .
+\end{equation}
+Consequently, with $\log\binom MN\ge N\log(M/N)$ and $\log(1+x)\le x$,
+\begin{equation}\label{eq:fano-sqrt}
+  (1-\varepsilon)\,N^2\log(M/N)\;\le\;\frac{d\sigma^2}{2\sigma_n^2}+N\log 2 ,
+\end{equation}
+and, for $N\lesssim\sigma^2/\sigma_n^2$,
+$(1-\varepsilon)N\log(M/N)\lesssim\frac d2\log\bigl(1+\sigma^2/(N\sigma_n^2)\bigr)$.
+\end{theorem}
+\begin{proof}
+Fano's inequality with $H(S)=\log\binom MN$ and Lemma~\ref{lem:cap}.
+\end{proof}
+
+\begin{remark}[Two regimes]\label{rem:regimes}
+Theorem~\ref{thm:fano} is an upper bound on the $N$ achievable with error at
+most $\varepsilon$; it does not by itself predict the achievable scaling.
+Inequality \eqref{eq:fano-sqrt} holds always but is tight only when the
+per-object SNR $\sigma^2/(N\sigma_n^2)$ is small, i.e.\ for
+$N\gg\sigma^2/\sigma_n^2$, where it gives the implicit bound
+$N^\star\lesssim\sqrt{d\sigma^2/\bigl(2(1-\varepsilon)\sigma_n^2\log(M/N^\star)\bigr)}$,
+i.e.\ $N^\star=O(\sqrt d)$ up to the logarithm. For
+$N\lesssim\sigma^2/\sigma_n^2$ the bound is linear in $d$ up to a log-SNR
+factor. The crossover is at $N\approx\sigma^2/\sigma_n^2$.
+\end{remark}
+
+\begin{proposition}[Achievability for the exhaustive ML decoder; standard union bound, cf.\ \cite{wainwright2009info}]\label{prop:ml}
+Let $C$ have iid $\mathcal N(0,\sigma^2)$ entries, $\sigma_n>0$, and let
+$\hat S_{\mathrm{ML}}$ be the $N$-subset whose pooled codeword is nearest to
+$z$. For every fixed $S$,
+\[
+  \Pr[\hat S_{\mathrm{ML}}\neq S]\;\le\;\frac12\sum_{k=1}^{\min(N,M-N)}
+  \binom Nk\binom{M-N}k\Bigl(1+\frac{k\sigma^2}{2N^2\sigma_n^2}\Bigr)^{-d/2},
+\]
+and this is at most $\delta\le\frac12$ whenever
+$\frac{d}{2N}\log\bigl(1+\frac{\sigma^2}{2N\sigma_n^2}\bigr)\ge\log\frac{NM}{\delta}$.
+\end{proposition}
+\begin{proof}
+For $S'$ with $|S'\setminus S|=k$ and
+$\Delta=C^\top(w_{S'}-w_S)$, ML prefers $S'$ only if
+$\langle\eta,\Delta\rangle\ge\|\Delta\|^2/2$, which given $C$ has probability
+$Q(\|\Delta\|/2\sigma_n)\le\frac12e^{-\|\Delta\|^2/8\sigma_n^2}$. Since
+$\|\Delta\|^2=(2k\sigma^2/N^2)\chi^2_d$ and
+$\mathbb E e^{-a\chi^2_d}=(1+2a)^{-d/2}$, averaging over $C$ gives the factor
+shown; there are $\binom Nk\binom{M-N}k$ such $S'$. For the second claim,
+concavity of $k\mapsto\log(1+ky)$ gives
+$\log(1+ky)\ge\frac kN\log(1+Ny)$ for $k\le N$, and
+$\binom Nk\binom{M-N}k\le(NM)^k$, so the sum is at most
+$\frac12\sum_k q^k\le q$ for
+$q=NM\bigl(1+\frac{\sigma^2}{2N\sigma_n^2}\bigr)^{-d/(2N)}\le\frac12$.
+\end{proof}
+
+\begin{remark}
+In the high-noise regime the sufficient condition reads
+$d\gtrsim4N^2(\sigma_n^2/\sigma^2)\log(NM/\delta)$, matching
+\eqref{eq:fano-sqrt} up to constants and $\log(NM)$ versus $\log(M/N)$; in
+the low-noise regime both bounds are linear in $d$ with a log-SNR factor. So
+the information limit is $\tilde\Theta(\sqrt d)$ exactly when
+$N\gg\sigma^2/\sigma_n^2$. The ML decoder is not computationally feasible;
+for the Lasso, a heuristic reading of the minimum-coefficient condition of
+\cite{wainwright2009lasso} with $\beta_{\min}=1/N$ suggests the same
+$N^2$ dependence.
+\end{remark}
+
+\begin{remark}[When mean pooling costs anything]\label{rem:noise-model}
+The $1/N$ attenuation of each object is a cost only relative to an absolute
+noise floor added after pooling, equivalently a finite absolute precision.
+With $N$ known, mean and sum pooling differ by the known scalar $N$. If the
+noise enters per object before pooling,
+$z=\frac1N\sum_{j\in S}(c_j+\eta_j)$, its variance is $\sigma_n^2/N$ and the
+per-object SNR does not decay with $N$; Fano then gives
+$N\log(M/N)\lesssim\frac d2\log(1+\sigma^2/\sigma_n^2)$, linear in $d$. If the
+noise is relative (rounding error, or a normalisation layer after pooling
+followed by a fixed-precision channel), the attenuation also disappears. Our
+agent mean-pools float32 vectors and adds no noise, so the absolute
+post-pooling model is an assumption about the deployment channel, not a
+property of the encoder.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\begin{theorem}[Correlate-and-select, for each fixed set; cf.\ \cite{plate1995hrr,frady2018theory,clarkson2026capacity}]\label{thm:mf}
+Let the entries of $C$ be iid uniform on $\{-1,+1\}$, $\sigma_n=0$, and let
+$\hat S$ be the $N$ indices with the largest scores $s_j=\langle c_j,Nz\rangle$.
+For every fixed $S$ (or $S$ drawn independently of $C$), over the draw of $C$,
+\[
+  \Pr[\hat S\neq S]\;\le\;(M-N)\,e^{-d/(8N)}+N\,e^{-d/(8(N-1))}\;\le\;M\,e^{-d/(8N)} .
+\]
+Consequently $d\ge 8N\log(M/\delta)$ guarantees exact recovery of that $S$
+with probability at least $1-\delta$. This is not a guarantee that holds
+simultaneously for all $N$-subsets.
+\end{theorem}
+\begin{proof}
+Let $y=Nz=\sum_{k\in S}c_k$. For $j\notin S$,
+$s_j=\sum_{m\le d}\sum_{k\in S}c_{jm}c_{km}$; conditionally on $c_j$ the $dN$
+products are iid uniform signs, so Hoeffding gives
+$\Pr[s_j\ge d/2]\le e^{-d/(8N)}$. For $j\in S$,
+$s_j=d+\sum_{m}\sum_{k\in S\setminus\{j\}}c_{jm}c_{km}$ and likewise
+$\Pr[s_j\le d/2]\le e^{-d/(8(N-1))}$ (read as $0$ for $N=1$). If none of these
+$M$ events occurs, the top-$N$ set is $S$; apply the union bound.
+\end{proof}
+
+\begin{proposition}[Correlate-and-select, uniformly over all sets]\label{prop:mf-unif}
+Under the codebook of Theorem~\ref{thm:mf}, if $d\ge8N^2\log(M^2/\delta)$,
+then with probability at least $1-\delta$ the matched filter recovers every
+$N$-subset exactly.
+\end{proposition}
+\begin{proof}
+Hoeffding and a union bound over pairs give
+$\max_{i\neq j}|\langle c_i,c_j\rangle|<d/(2N)$ with probability at least
+$1-M^2e^{-d/(8N^2)}$. On this event, for every $S$, $s_j<d/2$ for $j\notin S$
+and $s_j>d-(N-1)d/(2N)>d/2$ for $j\in S$.
+\end{proof}
+
+\begin{remark}[For each versus for all]
+Garg, Kleinberg and Peng \cite{garg2026linear} show that linear read-outs
+that must decode \emph{every} $k$-sparse input need $\tilde\Theta(k^2\log m)$
+dimensions, against about $k\log(m/k)$ for nonlinear decoding. The matched
+filter is a linear-score decoder, so Theorem~\ref{thm:mf}'s
+$d\sim N\log M$ might seem to contradict this. It does not: Theorem~\ref{thm:mf}
+holds for each fixed $S$, where the $N$ interferers add with random signs and
+grow like $\sqrt N$, whereas a uniform guarantee must survive the worst $S$,
+where they can align; that requires coherence below about $1/(2N)$ and hence
+$d\gtrsim N^2\log M$ (Proposition~\ref{prop:mf-unif} for sufficiency,
+\cite{garg2026linear} for necessity). The same split separates the weak and
+strong thresholds of \cite{donoho2009counting}. Theorem~\ref{thm:mf} is proved
+for Rademacher entries only; for other bounded centred entries the signal
+term $\sum_m c_{jm}^2$ needs its own concentration step.
+\end{remark}
+
+\begin{remark}[Mean offset; heuristic]
+For a codebook $c_j=\mu\mathbf 1+u_j$ with $\mu\neq0$ (e.g.\ hashed bytes in
+$[0,1]$), $s_j$ contains the term $N\mu\langle u_j,\mathbf 1\rangle$, whose
+spread $N|\mu|\sigma\sqrt d$ exceeds the signal $\sigma^2 d$ unless
+$d\gtrsim(\mu/\sigma)^2N^2\log M$. Subtracting the known codebook mean from
+both $C$ and $z$ (exact, since $z-\bar c=\frac1N\sum_{j\in S}(c_j-\bar c)$)
+removes it. This is a scaling argument, not a theorem.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\begin{proposition}[Convex decoders; cited]\label{prop:convex}
+The pooled vector is $z=C^\top w_S$ with $w_S\ge0$, $N$-sparse and
+$\mathbf 1^\top w_S=1$. When the row space of the system contains a strictly
+positive vector (e.g.\ after appending the constraint $\mathbf 1^\top w=1$),
+a sufficiently sparse nonnegative solution is the unique feasible nonnegative
+solution, so nonnegative least squares returns it
+\cite{donoho2005nonneg,bruckstein2008uniqueness}. For Gaussian $C$ this holds
+for most supports (the weak, for-each threshold; the strong, all-supports
+threshold is smaller) when $N/d<\rho_W(d/M)$, with
+$\rho_W(\delta)\sim 1/(2\log(1/\delta))$ as $\delta\to0$
+\cite{donoho2009counting}, i.e.\
+$N^\star\approx d/\bigl(2\log(M/d)\bigr)$ for $d\ll M$; and there is no
+$N$-ceiling when $d\ge M$ and $C$ has full rank. $\ell_1$ minimisation
+recovers all $N$-sparse vectors when $d\ge C_0N\log(eM/N)$
+\cite{candes2005decoding,donoho2006compressed}. Orthogonal matching pursuit
+succeeds with high probability for each fixed support when $d\ge KN\log M$
+for a moderate constant $K$ \cite{tropp2007omp}.
+\end{proposition}
+
+% ---------------------------------------------------------------------------
+\begin{proposition}[What post-pooling capacity can and cannot do]\label{prop:dpi}
+Let $A^\star(z)=\max_g\Pr[g(z)=\text{target}]$ be the Bayes accuracy of the
+pooled vector. Every post-pooling network, of any width or depth, has accuracy
+at most $A^\star(z)$. This is a ceiling only together with an upper bound on
+$A^\star(z)$: Proposition~\ref{prop:blind} (goal-blind selection; $1/N$ under
+uniform targets) or Theorem~\ref{thm:fano} (absolute noise floor). In the
+noiseless goal-conditioned case, in exact arithmetic with a continuous
+codebook with distinct rows, $A^\star(z)=1$ for all $N$
+(Proposition~\ref{prop:ident}); for codebooks with $L$-level entries,
+$A^\star<1$ once \eqref{eq:count} fails. Any shortfall of a trained network
+below $A^\star(z)$ is a learning problem, not a representational one.
+\end{proposition}
+
+% ---------------------------------------------------------------------------
+% Citation keys used above that are NOT yet in related/references.bib.
+% Fields below are from memory and have NOT been checked against the
+% publishers in this revision; verify before adding to the .bib.
+% @article{donoho2005nonneg, author={Donoho, David L. and Tanner, Jared},
+%   title={Sparse nonnegative solution of underdetermined linear equations by linear programming},
+%   journal={Proc. Natl. Acad. Sci. USA}, volume={102}, number={27}, pages={9446--9451}, year={2005}}
+% @article{bruckstein2008uniqueness, author={Bruckstein, Alfred M. and Elad, Michael and Zibulevsky, Michael},
+%   title={On the uniqueness of nonnegative sparse solutions to underdetermined systems of equations},
+%   journal={IEEE Trans. Inf. Theory}, volume={54}, number={11}, pages={4813--4820}, year={2008}}
+% @article{donoho2009counting, author={Donoho, David L. and Tanner, Jared},
+%   title={Counting faces of randomly projected polytopes when the projection radically lowers dimension},
+%   journal={J. Amer. Math. Soc.}, volume={22}, number={1}, pages={1--53}, year={2009}}
+% All other keys (amir2023neural, wang2026r2k, wainwright2009info,
+% wainwright2009lasso, aldridge2019group, scarlett2017pooled, plate1995hrr,
+% frady2018theory, clarkson2026capacity, garg2026linear,
+% bangachev2026dimensionality, arora2018compressed, summersstay2018sets,
+% xu2019gin, candes2005decoding, donoho2006compressed, tropp2007omp) are in
+% related/references.bib; see the comments there for which fields were verified.

@@ -1,0 +1,3 @@
+ctl d=128 seed=4 588s
+ctl d=256 seed=4 600s
+ctl d=512 seed=4 761s

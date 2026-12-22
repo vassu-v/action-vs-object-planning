@@ -1,0 +1,463 @@
+{
+ "trace_match_with_baseline_mixed300": "140/140",
+ "successes_out_of_10": {
+  "standard/log": 7,
+  "standard/summary": 0,
+  "standard/archive": 7,
+  "standard/refactor": 0,
+  "standard/deploy": 0,
+  "standard/config": 0,
+  "standard/test": 0,
+  "dense/log": 0,
+  "dense/summary": 0,
+  "dense/archive": 1,
+  "dense/refactor": 1,
+  "dense/deploy": 0,
+  "dense/config": 8,
+  "dense/test": 0
+ },
+ "identical_first_choice": {
+  "standard": {
+   "seeds_all_tasks_same_first_choice": "10/10",
+   "per_seed": [
+    "('WRITE', \"['file', 'docs/todo.txt']\")",
+    "('WRITE', \"['file', 'docs/todo.txt']\")",
+    "('RUN', \"['file', 'scripts/sum.py']\")",
+    "('RUN', \"['file', 'scripts/sum.py']\")",
+    "('WRITE', \"['file', 'docs/notes.txt']\")",
+    "('RUN', \"['file', 'scripts/sum.py']\")",
+    "('RUN', \"['file', 'scripts/sum.py']\")",
+    "('RUN', \"['file', 'scripts/sum.py']\")",
+    "('RUN', \"['file', 'scripts/sum.py']\")",
+    "('RUN', \"['file', 'scripts/sum.py']\")"
+   ]
+  },
+  "dense": {
+   "seeds_all_tasks_same_first_choice": "10/10",
+   "per_seed": [
+    "('MOVE', \"['file', 'config/settings.yaml']\")",
+    "('MOVE', \"['file', 'config/settings.yaml']\")",
+    "('MOVE', \"['file', 'config/settings.yaml']\")",
+    "('MOVE', \"['file', 'config/settings.yaml']\")",
+    "('MOVE', \"['file', 'tests/test_main.py']\")",
+    "('MOVE', \"['file', 'config/settings.yaml']\")",
+    "('MOVE', \"['file', 'config/settings.yaml']\")",
+    "('MOVE', \"['file', 'config/settings.yaml']\")",
+    "('MOVE', \"['file', 'config/settings.yaml']\")",
+    "('MOVE', \"['file', 'src/main.py']\")"
+   ]
+  }
+ },
+ "step1": {
+  "dense/archive": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 10,
+   "ties_total": 200,
+   "ncands": 530
+  },
+  "dense/config": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 10,
+   "ties_total": 200,
+   "ncands": 530
+  },
+  "dense/deploy": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 10,
+   "ties_total": 200,
+   "ncands": 530
+  },
+  "dense/log": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 10,
+   "ties_total": 200,
+   "ncands": 530
+  },
+  "dense/refactor": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 10,
+   "ties_total": 200,
+   "ncands": 530
+  },
+  "dense/summary": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 10,
+   "ties_total": 200,
+   "ncands": 530
+  },
+  "dense/test": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 10,
+   "ties_total": 200,
+   "ncands": 530
+  },
+  "standard/archive": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 3,
+   "ties_total": 16,
+   "ncands": 242
+  },
+  "standard/config": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 3,
+   "ties_total": 16,
+   "ncands": 242
+  },
+  "standard/deploy": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 3,
+   "ties_total": 16,
+   "ncands": 242
+  },
+  "standard/log": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 3,
+   "ties_total": 16,
+   "ncands": 242
+  },
+  "standard/refactor": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 3,
+   "ties_total": 16,
+   "ncands": 242
+  },
+  "standard/summary": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 3,
+   "ties_total": 16,
+   "ncands": 242
+  },
+  "standard/test": {
+   "n": 10,
+   "any_goal_term": 0,
+   "chosen_has_goal_term": 0,
+   "tie_at_best": 3,
+   "ties_total": 16,
+   "ncands": 242
+  }
+ },
+ "ties_overall": {
+  "episodes": 140,
+  "with_tie": 91,
+  "median_tied": 20,
+  "max_tied": 20
+ },
+ "dense_move_effects": [
+  {
+   "seed": 0,
+   "max_log_prob": 0.0,
+   "top": [
+    [
+     "dir:bin",
+     1.0
+    ],
+    [
+     "file:bin/app.exe",
+     1.0
+    ],
+    [
+     "dir:web",
+     0.9978
+    ],
+    [
+     "dir:assets",
+     0.0
+    ]
+   ],
+   "logs_in_move_slate": [
+    "logs/server.log",
+    "logs/error.log"
+   ],
+   "run_slate": [
+    "tests/test_main.py"
+   ]
+  },
+  {
+   "seed": 1,
+   "max_log_prob": 0.0,
+   "top": [
+    [
+     "dir:bin",
+     1.0
+    ],
+    [
+     "dir:web",
+     1.0
+    ],
+    [
+     "file:bin/app.exe",
+     1.0
+    ],
+    [
+     "file:docs/todo.txt",
+     0.0001
+    ]
+   ],
+   "logs_in_move_slate": [
+    "logs/server.log",
+    "logs/error.log"
+   ],
+   "run_slate": [
+    "tests/test_main.py"
+   ]
+  },
+  {
+   "seed": 2,
+   "max_log_prob": 0.0,
+   "top": [
+    [
+     "dir:bin",
+     1.0
+    ],
+    [
+     "file:bin/app.exe",
+     1.0
+    ],
+    [
+     "dir:web",
+     0.9984
+    ],
+    [
+     "dir:logs",
+     0.2333
+    ]
+   ],
+   "logs_in_move_slate": [
+    "logs/server.log",
+    "logs/error.log"
+   ],
+   "run_slate": [
+    "tests/test_main.py"
+   ]
+  },
+  {
+   "seed": 3,
+   "max_log_prob": 0.0,
+   "top": [
+    [
+     "dir:bin",
+     1.0
+    ],
+    [
+     "file:bin/app.exe",
+     1.0
+    ],
+    [
+     "dir:web",
+     0.9986
+    ],
+    [
+     "file:docs/todo.txt",
+     0.0001
+    ]
+   ],
+   "logs_in_move_slate": [
+    "logs/server.log",
+    "logs/error.log"
+   ],
+   "run_slate": [
+    "tests/test_main.py"
+   ]
+  },
+  {
+   "seed": 4,
+   "max_log_prob": 0.0,
+   "top": [
+    [
+     "dir:bin",
+     1.0
+    ],
+    [
+     "dir:web",
+     1.0
+    ],
+    [
+     "file:bin/app.exe",
+     1.0
+    ],
+    [
+     "dir:assets",
+     0.0
+    ]
+   ],
+   "logs_in_move_slate": [
+    "logs/error.log",
+    "logs/server.log"
+   ],
+   "run_slate": [
+    "tests/test_main.py"
+   ]
+  },
+  {
+   "seed": 5,
+   "max_log_prob": 0.0,
+   "top": [
+    [
+     "dir:bin",
+     1.0
+    ],
+    [
+     "file:bin/app.exe",
+     1.0
+    ],
+    [
+     "dir:web",
+     0.9997
+    ],
+    [
+     "dir:assets",
+     0.0
+    ]
+   ],
+   "logs_in_move_slate": [
+    "logs/server.log",
+    "logs/error.log"
+   ],
+   "run_slate": [
+    "tests/test_main.py"
+   ]
+  },
+  {
+   "seed": 6,
+   "max_log_prob": 0.0,
+   "top": [
+    [
+     "dir:bin",
+     1.0
+    ],
+    [
+     "file:bin/app.exe",
+     1.0
+    ],
+    [
+     "dir:web",
+     0.9997
+    ],
+    [
+     "dir:logs",
+     0.0002
+    ]
+   ],
+   "logs_in_move_slate": [
+    "logs/error.log",
+    "logs/server.log"
+   ],
+   "run_slate": [
+    "tests/test_main.py"
+   ]
+  },
+  {
+   "seed": 7,
+   "max_log_prob": 0.0,
+   "top": [
+    [
+     "dir:bin",
+     1.0
+    ],
+    [
+     "file:bin/app.exe",
+     1.0
+    ],
+    [
+     "dir:web",
+     0.9939
+    ],
+    [
+     "dir:logs",
+     0.0045
+    ]
+   ],
+   "logs_in_move_slate": [
+    "logs/error.log",
+    "logs/server.log"
+   ],
+   "run_slate": [
+    "tests/test_main.py"
+   ]
+  },
+  {
+   "seed": 8,
+   "max_log_prob": 0.0,
+   "top": [
+    [
+     "dir:bin",
+     1.0
+    ],
+    [
+     "file:bin/app.exe",
+     1.0
+    ],
+    [
+     "dir:web",
+     0.9894
+    ],
+    [
+     "dir:assets",
+     0.0
+    ]
+   ],
+   "logs_in_move_slate": [
+    "logs/server.log",
+    "logs/error.log"
+   ],
+   "run_slate": [
+    "tests/test_main.py"
+   ]
+  },
+  {
+   "seed": 9,
+   "max_log_prob": 0.0,
+   "top": [
+    [
+     "dir:bin",
+     1.0
+    ],
+    [
+     "file:bin/app.exe",
+     1.0
+    ],
+    [
+     "dir:web",
+     0.9999
+    ],
+    [
+     "dir:logs",
+     0.001
+    ]
+   ],
+   "logs_in_move_slate": [
+    "logs/server.log",
+    "logs/error.log"
+   ],
+   "run_slate": [
+    "tests/test_main.py"
+   ]
+  }
+ ]
+}

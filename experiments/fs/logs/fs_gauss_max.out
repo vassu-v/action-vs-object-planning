@@ -1,0 +1,10 @@
+d=64 seed=0 data 1s train 51s eval 33s
+d=256 seed=0 data 1s train 70s eval 41s
+d=64 seed=1 data 1s train 45s eval 32s
+d=256 seed=1 data 1s train 66s eval 42s
+d=64 seed=2 data 1s train 49s eval 31s
+d=256 seed=2 data 1s train 65s eval 32s
+d=64 seed=3 data 1s train 44s eval 31s
+d=256 seed=3 data 1s train 63s eval 44s
+d=64 seed=4 data 1s train 40s eval 26s
+d=256 seed=4 data 1s train 63s eval 36s

@@ -1,0 +1,79 @@
+method,metric,d_range,n_seeds,slope,lo,hi,n_pos
+OMP (dict + N),kappa,all d (32-512),3,0.1576,0.1540,0.1603,3
+OMP (dict + N),kappa,d<=128 (32-128),3,0.0856,0.0690,0.0943,3
+OMP (dict + N),kappa,d>=128 (128-512),3,0.2211,0.2139,0.2319,3
+OMP (dict + N),top1,all d (32-512),3,0.1282,0.1271,0.1294,3
+OMP (dict + N),top1,d<=128 (32-128),3,0.0548,0.0462,0.0596,3
+OMP (dict + N),top1,d>=128 (128-512),3,0.1981,0.1913,0.2077,3
+OMP (dict, no N),kappa,all d (32-512),3,0.1455,0.1441,0.1472,3
+OMP (dict, no N),kappa,d<=128 (32-128),3,0.0656,0.0630,0.0684,3
+OMP (dict, no N),kappa,d>=128 (128-512),3,0.2165,0.2085,0.2263,3
+OMP (dict, no N),top1,all d (32-512),3,0.1117,0.1104,0.1137,3
+OMP (dict, no N),top1,d<=128 (32-128),3,0.0353,0.0337,0.0385,3
+OMP (dict, no N),top1,d>=128 (128-512),3,0.1856,0.1788,0.1933,3
+set dec. 600 + rank (N given),kappa,all d (32-512),3,0.0024,0.0004,0.0039,3
+set dec. 600 + rank (N given),kappa,d<=128 (32-128),3,0.0010,-0.0055,0.0057,2
+set dec. 600 + rank (N given),kappa,d>=128 (128-512),3,0.0030,-0.0032,0.0136,1
+set dec. 600 + rank (N given),top1,all d (32-512),3,0.0021,-0.0008,0.0037,2
+set dec. 600 + rank (N given),top1,d<=128 (32-128),3,-0.0010,-0.0029,-0.0000,0
+set dec. 600 + rank (N given),top1,d>=128 (128-512),3,0.0035,-0.0010,0.0077,2
+set dec. 20k + rank (N given),kappa,all d (32-512),3,0.1007,0.0986,0.1037,3
+set dec. 20k + rank (N given),kappa,d<=128 (32-128),3,0.0633,0.0565,0.0765,3
+set dec. 20k + rank (N given),kappa,d>=128 (128-512),3,0.1382,0.1280,0.1441,3
+set dec. 20k + rank (N given),top1,all d (32-512),3,0.0780,0.0750,0.0812,3
+set dec. 20k + rank (N given),top1,d<=128 (32-128),3,0.0413,0.0327,0.0529,3
+set dec. 20k + rank (N given),top1,d>=128 (128-512),3,0.1176,0.1087,0.1231,3
+set dec. 100k + rank (N given),kappa,all d (32-256),3,0.0946,0.0878,0.1009,3
+set dec. 100k + rank (N given),kappa,d<=128 (32-128),3,0.0692,0.0519,0.0828,3
+set dec. 100k + rank (N given),kappa,d>=128 (128-256),3,0.1468,0.1204,0.1908,3
+set dec. 100k + rank (N given),top1,all d (32-256),3,0.0721,0.0671,0.0756,3
+set dec. 100k + rank (N given),top1,d<=128 (32-128),3,0.0478,0.0346,0.0567,3
+set dec. 100k + rank (N given),top1,d>=128 (128-256),3,0.1224,0.1019,0.1596,3
+set dec. 20k + rank (N inferred),kappa,all d (32-512),3,0.0784,0.0739,0.0850,3
+set dec. 20k + rank (N inferred),kappa,d<=128 (32-128),3,0.0290,0.0165,0.0439,3
+set dec. 20k + rank (N inferred),kappa,d>=128 (128-512),3,0.1171,0.1158,0.1188,3
+set dec. 20k + rank (N inferred),top1,all d (32-512),3,0.0590,0.0554,0.0631,3
+set dec. 20k + rank (N inferred),top1,d<=128 (32-128),3,0.0176,0.0106,0.0260,3
+set dec. 20k + rank (N inferred),top1,d>=128 (128-512),3,0.0936,0.0923,0.0942,3
+set dec. 100k + rank (N inferred),kappa,all d (32-256),3,0.0769,0.0728,0.0851,3
+set dec. 100k + rank (N inferred),kappa,d<=128 (32-128),3,0.0432,0.0260,0.0532,3
+set dec. 100k + rank (N inferred),kappa,d>=128 (128-256),3,0.1436,0.1191,0.1670,3
+set dec. 100k + rank (N inferred),top1,all d (32-256),3,0.0557,0.0517,0.0608,3
+set dec. 100k + rank (N inferred),top1,d<=128 (32-128),3,0.0272,0.0183,0.0317,3
+set dec. 100k + rank (N inferred),top1,d>=128 (128-256),3,0.1154,0.0962,0.1288,3
+slot head 600 (slot_orig),kappa,all d (32-512),5,0.0101,0.0061,0.0149,5
+slot head 600 (slot_orig),kappa,d<=128 (32-128),5,0.0090,0.0021,0.0162,4
+slot head 600 (slot_orig),kappa,d>=128 (128-512),5,0.0097,0.0029,0.0172,4
+slot head 600 (slot_orig),top1,all d (32-512),5,0.0082,0.0052,0.0112,5
+slot head 600 (slot_orig),top1,d<=128 (32-128),5,0.0058,0.0019,0.0098,4
+slot head 600 (slot_orig),top1,d>=128 (128-512),5,0.0094,0.0033,0.0162,5
+slot head 20k (slot_big),kappa,all d (32-512),5,0.0127,0.0052,0.0192,4
+slot head 20k (slot_big),kappa,d<=128 (32-128),5,0.0096,-0.0056,0.0279,2
+slot head 20k (slot_big),kappa,d>=128 (128-512),5,0.0105,-0.0021,0.0204,4
+slot head 20k (slot_big),top1,all d (32-512),5,0.0111,0.0068,0.0149,5
+slot head 20k (slot_big),top1,d<=128 (32-128),5,0.0094,-0.0008,0.0217,4
+slot head 20k (slot_big),top1,d>=128 (128-512),5,0.0083,0.0006,0.0148,4
+goal-cond. slot head 20k (slotg_big),kappa,all d (32-512),5,0.0220,0.0188,0.0259,5
+goal-cond. slot head 20k (slotg_big),kappa,d<=128 (32-128),5,0.0232,0.0093,0.0355,5
+goal-cond. slot head 20k (slotg_big),kappa,d>=128 (128-512),5,0.0231,0.0087,0.0374,5
+goal-cond. slot head 20k (slotg_big),top1,all d (32-512),5,0.0179,0.0146,0.0215,5
+goal-cond. slot head 20k (slotg_big),top1,d<=128 (32-128),5,0.0192,0.0106,0.0271,5
+goal-cond. slot head 20k (slotg_big),top1,d>=128 (128-512),5,0.0192,0.0062,0.0312,4
+slot head 100k (slot_big5x),kappa,all d (64-256),3,0.0330,0.0198,0.0426,3
+slot head 100k (slot_big5x),kappa,d<=128 (64-128),3,0.0109,-0.0086,0.0320,2
+slot head 100k (slot_big5x),kappa,d>=128 (128-256),3,0.0551,0.0303,0.0817,3
+slot head 100k (slot_big5x),top1,all d (64-256),3,0.0260,0.0192,0.0317,3
+slot head 100k (slot_big5x),top1,d<=128 (64-128),3,0.0122,-0.0077,0.0250,2
+slot head 100k (slot_big5x),top1,d>=128 (128-256),3,0.0397,0.0192,0.0615,3
+goal-cond. slot head 100k (slotg_big5x),kappa,all d (64-256),3,0.0376,0.0226,0.0514,3
+goal-cond. slot head 100k (slotg_big5x),kappa,d<=128 (64-128),3,0.0216,-0.0034,0.0562,2
+goal-cond. slot head 100k (slotg_big5x),kappa,d>=128 (128-256),3,0.0536,0.0333,0.0809,3
+goal-cond. slot head 100k (slotg_big5x),top1,all d (64-256),3,0.0285,0.0154,0.0423,3
+goal-cond. slot head 100k (slotg_big5x),top1,d<=128 (64-128),3,0.0154,-0.0019,0.0365,2
+goal-cond. slot head 100k (slotg_big5x),top1,d>=128 (128-256),3,0.0417,0.0192,0.0577,3
+OMP, original run (5 seeds),kappa,all d (32-512),5,0.1575,0.1540,0.1610,5
+OMP, original run (5 seeds),kappa,d<=128 (32-128),5,0.0845,0.0744,0.0945,5
+OMP, original run (5 seeds),kappa,d>=128 (128-512),5,0.2220,0.2172,0.2274,5
+OMP, original run (5 seeds),top1,all d (32-512),5,0.1282,0.1260,0.1305,5
+OMP, original run (5 seeds),top1,d<=128 (32-128),5,0.0542,0.0483,0.0602,5
+OMP, original run (5 seeds),top1,d>=128 (128-512),5,0.1990,0.1940,0.2037,5

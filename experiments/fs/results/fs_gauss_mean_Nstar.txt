@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/claude/action-vs-object-planning/experiments/fs/analyze.py", line 207, in <module>
+    sweep("fs_gauss_mean", "fs_gauss_mean*.jsonl")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/action-vs-object-planning/experiments/fs/analyze.py", line 155, in sweep
+    ax.errorbar(q.N, q.rate, yerr=[q.rate - q.ci_lo, q.ci_hi - q.rate], marker="o", ms=3,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                capsize=2, color=colors[d], label=f"d={d}")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/matplotlib/_api/deprecation.py", line 477, in wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/matplotlib/__init__.py", line 1531, in inner
+    return func(
+        ax,
+        *map(cbook.sanitize_sequence, args),
+        **{k: cbook.sanitize_sequence(v) for k, v in kwargs.items()})
+  File "/usr/local/lib/python3.13/dist-packages/matplotlib/axes/_axes.py", line 4232, in errorbar
+    raise ValueError(
+        f"'{dep_axis}err' must not contain negative values")
+ValueError: 'yerr' must not contain negative values
