@@ -1,4 +1,4 @@
-\begin{thebibliography}{25}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -152,6 +152,22 @@ Joel~A. Tropp and Anna~C. Gilbert.
 \newblock \emph{IEEE Transactions on Information Theory}, 53\penalty0
   (12):\penalty0 4655--4666, 2007.
 \newblock \doi{10.1109/TIT.2007.909108}.
+
+\bibitem[Vinyals et~al.(2015)Vinyals, Fortunato, and
+  Jaitly]{vinyals2015pointer}
+Oriol Vinyals, Meire Fortunato, and Navdeep Jaitly.
+\newblock Pointer networks.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~28, pp.\  2692--2700, 2015.
+
+\bibitem[Vinyals et~al.(2019)Vinyals, Babuschkin, Czarnecki, Mathieu, Dudzik,
+  Chung, Choi, Powell, Ewalds, Georgiev, et~al.]{vinyals2019grandmaster}
+Oriol Vinyals, Igor Babuschkin, Wojciech~M. Czarnecki, Micha{\"e}l Mathieu,
+  Andrew Dudzik, Junyoung Chung, David~H. Choi, Richard Powell, Timo Ewalds,
+  Petko Georgiev, et~al.
+\newblock Grandmaster level in {StarCraft II} using multi-agent reinforcement
+  learning.
+\newblock \emph{Nature}, 575\penalty0 (7782):\penalty0 350--354, 2019.
 
 \bibitem[Wagstaff et~al.(2019)Wagstaff, Fuchs, Engelcke, Posner, and
   Osborne]{wagstaff2019limitations}

@@ -54,7 +54,7 @@ and should be read as rough; with n = 1 none is given. κ(N) = (top-1 − 1/N)/(
 * Effect: negligible for the slot heads. Switching from 0..N+1 to 1..N changes pooled κ by at
   most 0.003 (rows below), because the trained heads almost never put mass on the base-file
   slots. The old r1 logs store only correctness, so they cannot be re-masked; the h256 replicate
-  stands in for them. For the two-stage learned rank the 1..N mask adds 0.015–0.021.
+  stands in for them. For the two-stage learned rank the 1..N mask adds 0.013–0.021.
 
 | A | slot head h256 b20k, mask mN | 128 | 5 | 0.023 [-0.002, 0.048] | -0.03 | 0.11 | 0.04 | 0.04 | 0.00 |
 | A | slot head h256 b20k, mask mN | 256 | 5 | 0.061 [0.030, 0.092] | 0.25 | 0.07 | 0.03 | 0.07 | 0.01 |

@@ -393,7 +393,7 @@ and 0.3 NNLS reaches or slightly exceeds the union-bound value (the bound is
 conservative); at 0.01 and 0.03 it falls short of it (42.9 against 54 at
 $d=128$, 0.03), so there NNLS leaves information in $z$ unused. The matched
 filter is nearly insensitive to noise in this range: its limit is interference
-from the other objects. The SNR $\sigma^2/(N\sigma_n^2)$ at the Fano limit is below 1 only in
+from the other objects. The SNR $\sigma^2/(N\sigma_n^2)$ at the Fano limit is at most 1 only in
 the $\sigma_n/\sigma=0.3$ row (1.0, 0.65, 0.43), the only row in the $\sqrt d$
 regime of Remark~\ref{rem:regimes}.
 
@@ -484,8 +484,7 @@ when the best normalised atom--residual correlation drops below
 $0.75\sqrt{2\ln M/d}$ (capped at $\min(127,d-1)$ atoms), and counts as present
 every selected distractor atom whose coefficient exceeds half that of the
 target atom; the constant 0.75 was chosen from $\{0.75,1,1.25\}$ on 135
-worlds from a separate random stream. Recomputed OMP matches the logged OMP on
-520 of 520 episodes ($d=32$, seed 0).
+worlds from a separate random stream.
 
 \paragraph{Learned readouts.} All MLPs have two hidden ReLU layers and are
 trained with Adam (learning rate $10^{-3}$): 600 episodes with 700 full-batch
@@ -509,7 +508,7 @@ or 100\,000 episodes with 15\,000 steps of 256.
   set decoder and the rank head are trained jointly with the sum of the
   cross-entropy and set losses. Rank heads see the decoded set only, which
   contains the target's identity as its one target-pool name; they are not
-  given the name order or $N$.
+  given the name order, and $N$ enters only through the output mask.
 \item \emph{Pointer heads} (3000 training episodes, 5 seeds): score each of
   the $N+2$ present files' embeddings against a query computed from $z$, from
   $z$ and a learned constant, or from a learned constant alone. The
@@ -517,41 +516,48 @@ or 100\,000 episodes with 15\,000 steps of 256.
   The constant is the same in every episode, so it carries no goal.
 \end{itemize}
 
-\paragraph{Output masks.} The round-3 controls restrict every position output
-to the $N$ document slots, the same $N$ the fixed rank step uses. The earlier
-slot heads (marked [r1] in Table~\ref{tab:named}) were scored over all $N+2$
-present files, including the two base files. Re-scoring the new slot heads
-both ways changes pooled $\kappa$ by at most 0.003, because trained heads put
-almost no mass on the base-file slots; for the two-stage rank head the
-$N$-slot mask adds 0.015 to 0.021. Since $\kappa$ uses chance $1/N$, the
-$N+2$ mask is slightly conservative against the [r1] slot heads.
+\paragraph{Output masks.} The controls restrict every position output to the
+$N$ document slots, the same $N$ the fixed rank step uses. The earlier width-256
+slot heads (marked $^\ast$ in Table~\ref{tab:named}) were scored over all $N+2$
+present files, including the two base files. Re-scoring the newer heads both
+ways changes pooled $\kappa$ by at most 0.003 for slot heads and 0.005 with the
+set loss, because trained heads put almost no mass on the base-file slots. For
+rank heads the $N$-slot mask adds more: 0.010 to 0.012 end to end, 0.013 to
+0.021 for the two-stage head, and up to 0.027 for the other rank heads. Since
+$\kappa$ uses chance $1/N$, the $N+2$ mask is slightly conservative against the
+earlier slot heads.
 
 \paragraph{Statistics and replicates.} Pooled $\kappa$ is computed per
 training seed, and intervals are $\bar x\pm t_{n-1}s/\sqrt n$ at 95\%; slopes
 are fitted per seed on $\log_2d$ over $d=128$, 256 and 512 and summarised the
-same way. These intervals are approximate with $n=3$ to 5. The width-512 set
+same way. For OMP the seed selects the evaluation worlds, since OMP is not
+trained. These intervals are approximate with $n=3$ to 5. The width-512 set
 decoder at 20\,000 episodes was run twice with different initialisation seeds:
-an earlier run [r2] (3 seeds) gave 0.125, 0.254 and 0.401 at $d=128$, 256 and
-512, and the controls' run [r3] (5 seeds) gave 0.140, 0.260 and 0.364. At
-$d=512$ the two differ by more than either interval, so the intervals understate
-the variation between runs. The main text uses [r3] wherever it compares with
-the controls, and [r2] only in Fig.~\ref{fig:main}a, which needs $d\le64$.
+run 1 (3 seeds) gave 0.125, 0.254 and 0.401 at $d=128$, 256 and 512, and run 2
+(5 seeds, the run with the controls) gave 0.140, 0.260 and 0.364. At $d=512$
+the two differ by more than either interval, so the intervals understate the
+variation between runs. The main text and Fig.~\ref{fig:main} use run 2; only
+the $d\le64$ points of Fig.~\ref{fig:main}a come from run 1, which is the only
+run with those dimensions.
 
 \paragraph{Above chance at small $d$.} At $d=32$ and 64 every readout of $z$ has
-pooled $\kappa\le0.073$. The intervals of four exclude 0: the set decoder
-with $N$ given at $d=64$ (20\,000 episodes, 0.053; 100\,000 episodes, 0.073),
-the 100\,000-episode set decoder at $d=32$ (0.025), and the goal-conditioned
-slot head at $d=64$ (0.021). OMP knowing $N$ has interval
-$[0.000,0.033]$ at $d=64$. The 600-episode slot head is above chance at
-$d=256$ and 512 ($\kappa=0.024$ and 0.031).
+pooled $\kappa\le0.073$. By the stated rule five intervals exclude 0: the set
+decoder with $N$ given at $d=64$ (20\,000 episodes, 0.053; 100\,000 episodes,
+0.073), the 100\,000-episode set decoder at $d=32$ (0.025), the
+goal-conditioned slot head at $d=64$ (0.021), and OMP knowing $N$ at $d=64$
+(0.017, interval $[0.0001,0.033]$). We make no claim for $d\le64$ on effect
+size: these values are small, and the two set-decoder runs disagree by more
+than their intervals. The 600-episode slot head is above chance at $d=256$ and
+512 ($\kappa=0.024$ and 0.031).
 
 \begin{table}[h]
 \centering\small
 \caption{Named world: pooled $\kappa$, mean $\pm$ half-width of the 95\%
 t-interval over $n$ training seeds (largest $n$ in the row). $^\dagger$One
-seed, no interval. [r1], [r2], [r3]: runs from the first, second and third
-round of experiments; [r1] slot heads are scored over the $N+2$ present files,
-all other position outputs over the $N$ document slots. Pointers are trained
+seed, no interval. Run 1, run 2: two runs of the set decoder with different
+initialisation seeds. $^\ast$Earlier slot heads, scored over the $N+2$ present
+files; all other position outputs are scored over the $N$ document slots. For
+OMP the seed selects the evaluation worlds. Pointers are trained
 on 3000 episodes and score objects.}
 \label{tab:named}
 \setlength{\tabcolsep}{3pt}
@@ -582,31 +588,32 @@ readout & 2 & 4 & 10 & 20 & 60 & 2 & 4 & 10 & 20 & 60\\
 \end{table}
 
 \paragraph{What the slot heads learn.} The 20\,000-episode slot head of width
-256 [r1] fits its training sets increasingly well with $d$ (training top-1
+256 ($^\ast$ in Table~\ref{tab:named}) fits its training sets increasingly well with $d$ (training top-1
 0.29, 0.44, 0.61 and 0.92 for $d=32$ to 256, and 1.00 at $d=512$) while its
 held-out $\kappa$ stays at or below 0.053. The width-512 slot head reaches a
 training top-1 of about 1.00 on the first 4000 training episodes at $d=128$,
-with held-out $\kappa=0.015$. Wider heads memorise more and generalise no
-better.
+with held-out $\kappa=0.015$. The wider head fits more of its training set
+without generalising better.
 
 \paragraph{Pointer heads.} A query from $z$ alone and a query from $z$ plus
 the constant agree within 0.02 at every $d$ (Table~\ref{tab:named}). The
 constant query alone is lower at $d=128$ (0.331 against 0.434) and $d=256$
-(0.570 against 0.675) and no lower at $d=512$ and $d\le64$. So a query that
-depends on $z$ adds about 0.1 at $d=128$ and 256, presumably by matching the
-specific target name present, and nothing at $d=512$, where a fixed template
+(0.570 against 0.675) and within 0.02 of it at $d=512$ (0.837 against 0.856) and at $d\le64$. So a query that
+depends on $z$ adds about 0.1 at $d=128$ and 256 and nothing measurable at $d=512$, where a fixed template
 of the 40 target-pool names already separates the target.
 
 \paragraph{Why this world is harder than a synthetic codebook.} The name
 dictionary has the coherence of an iid Gaussian matrix of the same shape (mean
 $|\cos|$ 0.1004, 0.0705, 0.0499, 0.0352 against 0.1003, 0.0707, 0.0498, 0.0353
 for $d=64$ to 512), and the full 741-atom OMP dictionary has the same maximum
-coherence as the names alone. Three features of the world matter instead,
-measured at $d=256$ over 200 worlds per $N$.
+coherence as the names alone. We measured three other features of the world
+at $d=256$ over 200 worlds per $N$; they suggest an explanation, which we did
+not test by ablation.
 \begin{itemize}
-\item \emph{Content acts as noise after pooling.} Content is a fresh Gaussian
-  per file with the same energy as the name. Relative to the names, it is noise
-  at $\sigma_n/\sigma=1/\sqrt N$ (measured 0.70, 0.31 and 0.13 at $N=2$, 10
+\item \emph{Content as per-object noise.} Content is a fresh Gaussian per file
+  with the same energy as the name, so it is noise added before pooling with
+  SNR 1 relative to the names. For a decoder that knows only names this matches
+  the synthetic post-pooling convention at $\sigma_n/\sigma=1/\sqrt N$ (measured 0.70, 0.31 and 0.13 at $N=2$, 10
   and 60), at or beyond the noisiest synthetic setting (0.3,
   Table~\ref{tab:noise}) for $N\le11$, the range that contains OMP's
   $\kappa=0.5$ points at $d=128$ and 256 (4.8 and 9.8).
@@ -619,14 +626,16 @@ measured at $d=256$ over 200 worlds per $N$.
   from 741, against $N$ from 64 to 1024 in the synthetic grid, and the position
   task needs the exact set of distractors.
 \end{itemize}
-The boundary at $d=128$ therefore reflects how this world was built. We did not
-run ablations without contents or with centred metadata.
+Our hypothesis is that these features, not the names, set the boundary at
+$d=128$. Per-object noise lowers the level of recovery but does not create the
+$\sqrt d$ regime of Remark~\ref{rem:regimes}. We did not run ablations without
+contents or with centred metadata.
 
 \paragraph{Compute.} CPU only, one torch thread per process, at most three
-processes: about 1 hour 15 minutes of wall time for the first-step dumps,
-ablations, named world, data scaling and traces, plus the set-decoder and
+processes: about 1 hour 15 minutes of wall time for the experiments on the
+original agent and the first named-world runs, plus the first set-decoder and
 OMP-without-$N$ runs, and about 1 hour 10 minutes (about 3 CPU-hours) for the
-round-3 controls.
+controls.
 
 \subsection{The original agent}
 

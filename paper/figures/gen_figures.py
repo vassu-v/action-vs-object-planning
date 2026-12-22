@@ -133,18 +133,33 @@ def plot_rows(ax, R, spec, ds, dx=1.0):
 
 
 def panel_readouts(ax, R):
-    """Readouts of the same pooled z, d = 32..512 (seed counts in the paper's caption)."""
+    """Readouts of z, d = 32..512 (seed counts in the paper's caption).
+    The set decoder uses the round-3 run (5 seeds) at d >= 128, the run the text quotes; the earlier
+    round-2 run (3 seeds) is drawn only at d = 32, 64 (grey, unconnected), where round 3 has no cells.
+    The pointer reads each object's embedding, not only z, and is drawn for reference only."""
     spec = [("OMP (dict + N)", "OMP, knows $N$", "s", C["omp"], "-", True),
             ("OMP (dict, no N)", "OMP, infers $N$", "s", C["omp"], ":", False),
-            ("set dec. h512 20k + fixed rank, N given [r2]", "set decoder + fixed rank", "o", C["nnls"], "-", True),
-            ("set dec. h512 20k + fixed rank, N inferred [r2]", "same, $N$ inferred", "o", C["nnls"], ":", False),
+            ("set dec. h512 b20k + fixed rank, N given", "set decoder + fixed rank", "o", C["nnls"], "-", True),
+            ("set dec. h512 b20k + fixed rank, N inferred", "same, $N$ inferred", "o", C["nnls"], ":", False),
             ("slot head h256 20k, mask N+2 [r1]", "slot head", "v", C["slot"], "-", True),
-            ("goal-cond. slot head h256 20k, mask N+2 [r1]", "goal-cond. slot head", ">", C["slotg"], "-", True),
-            ("pointer, pooled-only query (ptr_p)", "pointer, query from $z$", "D", C["mlp"], "--", False)]
+            ("goal-cond. slot head h256 20k, mask N+2 [r1]", "goal-cond. slot head", ">", C["slotg"], "-", True)]
     plot_rows(ax, R, spec, [32, 64, 128, 256, 512], dx=1.015)
+    early = [("set dec. h512 20k + fixed rank, N given [r2]", True), ("set dec. h512 20k + fixed rank, N inferred [r2]", False)]
+    for key, filled in early:
+        pts = [R[(key, d)] for d in (32, 64)]
+        x = np.array([p["d"] for p in pts], float); y = np.array([p["pk"] for p in pts])
+        lo = np.array([p["lo"] for p in pts]); hi = np.array([p["hi"] for p in pts])
+        ax.errorbar(x * (1.0 if filled else 1.03), y, yerr=[y - lo, hi - y], color=C["nnls"], alpha=0.55,
+                    marker="o", mfc=C["nnls"] if filled else "white", ls="none", capsize=1.5, elinewidth=0.7)
+    key = "pointer, pooled-only query (ptr_p)"
+    pts = [R[(key, d)] for d in [32, 64, 128, 256, 512]]
+    x = np.array([p["d"] for p in pts], float); y = np.array([p["pk"] for p in pts])
+    lo = np.array([p["lo"] for p in pts]); hi = np.array([p["hi"] for p in pts])
+    ax.errorbar(x, y, yerr=[y - lo, hi - y], color=C["old"], marker="D", mfc="white", ls="--", lw=0.9,
+                label="pointer (also sees\neach object)", capsize=1.5, elinewidth=0.7)
     kappa_axis(ax, [32, 64, 128, 256, 512], (26, 620), (-0.09, 0.92))
     ax.set_ylabel(r"pooled $\kappa$ (0 = chance, 1 = perfect)")
-    ax.set_title("(a) readouts of the same pooled $z$", loc="left")
+    ax.set_title("(a) readouts of $z$ (pointer for reference)", loc="left")
     ax.legend(loc="upper left", fontsize=5.8, handlelength=1.8, labelspacing=0.22)
 
 

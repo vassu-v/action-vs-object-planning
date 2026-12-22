@@ -34,3 +34,6 @@ Each round: who reviewed, what they found, what changed.
 - Blind reviewer: 4/10. Careful controls; but the failure looks like MLP inductive bias for a counting function; target is not a real external goal; pointer result standard (cite pointer networks, entity-based RL); about half the length restates known theory; "content acts as noise" untested; lab-notebook labels.
 - Second opinion: everything flagged in round 3 fixed; F3ML short track once the author rewrites it; further AI iteration has low value; next TMLR experiment: pooled frozen features from a pretrained object-centric or ViT model on a CLEVR-style task.
 - Decision: stop the review loop after a final wording and number fix pass. Scores have levelled (6 and 4); remaining issues need the author or new settings.
+
+### Final pass
+- Headline narrowed to MLP heads failing to learn an arbitrary name-order position; numbers fixed (43–51%, mask 0.013–0.021, Fig. 1a matches text); pointer networks cited (flagged for hand check); content-as-noise called a hypothesis; lab labels removed. Main text 4 pages, 18 total, builds clean.
