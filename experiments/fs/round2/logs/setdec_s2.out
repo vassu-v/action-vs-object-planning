@@ -1,0 +1,4 @@
+setdec d=32 seed=2 479s
+setdec d=64 seed=2 544s
+setdec d=128 seed=2 601s
+setdec d=256 seed=2 886s
