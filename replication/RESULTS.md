@@ -33,7 +33,7 @@ environment on the rebuilt networks: 42 of 42 task outcomes agreed (one rebuild 
 | Archive, width 1600 at depth 2 | 0% | 2/3 |
 
 - The archive gap replicates (Fisher p = 0.02). A separate 10-seed run of the original code on branch `claude/pooling-ceiling-alt` gives the same picture (80% and 20%).
-- "Statistical gravity" does not replicate: 300 vs 500 goes the wrong way (p = 0.37). 100 vs 1000 is p = 0.14, so a mild decline is not excluded.
+- "Statistical gravity" does not replicate: 300 vs 500 goes the wrong way (p = 0.37). 100 vs 1000 is p = 0.14, and 100 vs 300 is p = 0.02 (unadjusted), so some decline is possible.
 - Training is not bit-reproducible between processes. Directory order in a Python set changes the order of a float sum, and training amplifies it. In 20 repeated goal-blind runs, 19 gave the same
   archive outcome; pooled seed 7 flipped, so the dense 2/10 was 1/10 on the repeat. Fixing `PYTHONHASHSEED` gave identical repeats (`repeat_seed7.txt`, one pair). Differences of one seed mean nothing here.
 - The width claim cannot be judged from 3 seeds. The 75M-parameter run was not attempted.
@@ -131,13 +131,13 @@ All networks are trained end to end, 3 seeds. Accuracies are lower bounds, since
 | d/8 slots, flattened into an MLP | 129k | 60,000 | 0.95 (0.93-0.96) | 0.99 (0.98-1.00) |
 | d/8 slots, read by query attention | 186k | 20,000 | 0.91 (0.88-0.92) | 1.00 (1.00-1.00) |
 
-- **At equal memory and similar size, slot attention beats mean pooling clearly**: .91 against .60-.62 at d=32, where the plain mean gains almost nothing from 4x more training. This supports the paper's practical advice.
+- **At equal memory, slot attention beats mean pooling clearly**: .82 against .62 at d=32 with matched parameters (129k and 131k), and .91 with the better slot reader (186k). Meanwhile the plain mean gains almost nothing from 4x more training at d=32. This supports the paper's practical advice.
 - **Slots are not necessary.** Pooling at width 512 and compressing to the same d floats matches them, but needs over twice the parameters. At width 80 it gains nothing over a plain mean. So pooled width or network size matters here, not only the memory kept (we did not separate the two).
   The width-512 arm does not contradict a ceiling stated in *pooled width*.
 - **No information ceiling is reached here.** The values in a scene hold 48 bits and the state has 32 or 64 floats. The differences come from what each encoder and reader learn, not from the d-float budget.
 - Four 8-dim slots hold 16 objects at .91, so the advantage is not one-object-per-slot separation.
 
-**Wider grid, 5,000 steps** (plain learned mean / d/8 slots, flattened). This understates slots: at N=16, d=32 they go from .61 to .82 to .94 with more training.
+**Wider grid, 5,000 steps** (plain learned mean / d/8 slots, flattened). This understates slots: at N=16, d=32 they go from .61 to .82 to .95 with more training.
 
 | d | N=4 | N=8 | N=16 | N=32 (all keys present) |
 |---|---|---|---|---|
@@ -147,7 +147,7 @@ All networks are trained end to end, 3 seeds. Accuracies are lower bounds, since
 | 64 | 1.00 / 1.00 | 0.97 / 0.96 | 0.85 / 0.84 | 0.66 / 0.82 |
 | 128 | 1.00 / 1.00 | 1.00 / 0.99 | 0.99 / 0.97 | 0.95 / 0.94 |
 
-- With fixed memory, slots also lose accuracy from N=4 to N=16, so they do not escape. At N=32 they hold up better than a plain mean for d = 16 to 64.
+- With fixed memory, slots also lose accuracy from N=4 to N=16 on this short schedule. That is not evidence of a ceiling: with longer training 64 floats reach 1.00 at N=16. At N=32 they hold up better than a plain mean for d = 16 to 64.
 - At d=8 there is a single slot, so its attention is uniform. It still gets .74 against .57 at N=4, again without object separation.
 - With one full slot per object (8 or 16 dims each, read by query attention) accuracy is .98-1.00 up to N=32. Its memory grows with N, to 256-512 floats.
 - One narrow slot per object (N slots of d/N dims) is no better than d/8 slots at 5,000 steps: at N=16, .30 against .61 at d=32 and .80 against .84 at d=64.
@@ -159,7 +159,10 @@ layer-normalised, which costs them 2 degrees of freedom. An undertrained first v
 
 ## R6. Controls run on the two partner branches
 
-Commits checked: `fd0e8db` (v2) and `dc67283` (alt). Both infer from a repaired agent's success that the pooled vector is not what blocks grounding. Neither reran its repaired agent with that vector removed,
+**Status.** This section tests `fd0e8db` (v2) and `dc67283` (alt). Since then `v2` (`4e1d019`) ran its own goal-only control with the same result, withdrew the pointer inference, corrected its reading of the dense failures, and added a
+test with a varying target and names in the embedding. We read that test but did not rerun it. `alt` (`f959cd0`) has begun a state-removed run; its text still says "The pooled state had carried most of the needed information".
+
+At those commits both infer from a repaired agent's success that the pooled vector is not what blocks grounding. Neither reran its repaired agent with that vector removed,
 so we did, with their own code and zeros in its place in training and test. (`v2` also has a per-object scorer that never sees the pooled vector and scores at least 99%, which already points the same way.)
 
 **`claude/pooling-ceiling-v2`: "a pooled-query pointer does not collapse"** (`src/v2_blind_pointer.py`, 5 seeds x 30 scenes per N). Target picked first, over N = 2 to 60:
