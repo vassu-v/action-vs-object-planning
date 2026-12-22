@@ -25,6 +25,8 @@ for s in range(3):
 if SET == "controls":
     J = [dict(exp="blind", rep="none", goal=g, d=128, n_std=100, n_dense=200, seed=s) for s in S for g in (False, True)]
     J += [dict(exp="bigN", rep="mean", goal=True, d=128, n_std=100, n_dense=200, seed=s, extra=e) for s in range(5) for e in (100, 400)]
+if SET == "small":
+    J = [dict(exp="smallN", rep="mean", goal=g, d=128, n_std=100, n_dense=200, seed=s, extra=-1) for s in S for g in (False, True)]
 if __name__ == "__main__":
     J.sort(key=lambda c: c.get("width", 256))
     with mp.Pool(4) as p, open(OUT, "w") as f:

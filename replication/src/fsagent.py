@@ -4,7 +4,7 @@ Semantics follow the published code; the knobs let us change one thing at a time
   rep        'mean'  : mean-pooled hash embedding (paper)
              'full'  : no pooling; every known object keeps its own slot (lossless control)
              'none'  : the state vector is all zeros (state-blind control)
-  extra      number of never-used distractor files added to the dense world
+  extra      number of never-used distractor files added to the dense world (-1: trim it to task-relevant objects)
   goal_heads False   : policy/file/dir/effect heads never see the goal (paper)
              True    : the goal one-hot is appended to the heads' input
   d          embedding size, produced exactly as the OBJECT_DIM patch does (truncate / zero-pad)
@@ -32,11 +32,15 @@ DENSE = dict(STD, **{
  "web/about.html": "<html>About Us</html>\n", "web/contact.html": "<html>Contact</html>\n",
  "web/style.css": "body { color: red; }\n", "assets/logo.png": "PNG_DATA\n", "assets/icon.ico": "ICON_DATA\n"})
 
+KEEP = {"src/main.py", "logs/error.log", "logs/server.log", "bin/app.exe", "config/settings.yaml", "tests/test_main.py"}
 
 class World:
     def __init__(self, dense, extra=0):
         self.dirs = set(DENSE_DIRS if dense else STD_DIRS)
         self.files = dict(DENSE if dense else STD)
+        if extra < 0:                     # trimmed dense world: task-relevant objects only, 20 in total (< the published N* = 22)
+            if dense: self.files = {p: c for p, c in DENSE.items() if p in STD or p in KEEP}; self.dirs -= {"assets", "include"}
+            return
         if dense: self.files.update({f"data/extra_{i:04d}.dat": f"filler {i}\n" for i in range(extra)})
 
     def act(self, t, a):
