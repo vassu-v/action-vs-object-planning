@@ -1,0 +1,320 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2027_conference,times}
+
+\input{math_commands.tex}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{What Limits Object Grounding\\from a Mean-Pooled Agent State?}
+
+% Anonymous submission: author block is replaced by "Anonymous authors" while
+% \iclrfinalcopy stays commented out.
+\author{Anonymous authors}
+
+\begin{document}
+
+\maketitle
+\lhead{Under review at the F3ML workshop, ICLR 2027}
+
+\begin{abstract}
+An agent that mean-pools the embeddings of the $N$ objects in its state into
+one vector $z\in\mathbb{R}^d$ must still name one object as an action
+argument. A previously posted analysis argued that this fails beyond the root $N^\star$
+of $d/(2(N-1))=\ln N$, whatever network reads $z$. We find that claim
+unsupported and separate three limits. A selector that never receives the goal is capped by how
+predictable the target is from the set of present objects ($1/N$ for uniformly
+drawn targets), at every $d$. When objects come from a known vocabulary of $M$
+embeddings, $z$ is a linear measurement of an $N$-sparse indicator, and known
+support-recovery results apply: the threshold depends on $M$ and on the
+decoder. At $d=128$, $M=256$, the $N$ up to which half of all sets are recovered
+exactly is 7.5 for a matched filter, 22.0 for orthogonal matching pursuit (OMP)
+and 72.8 for nonnegative least squares with a sum constraint. Averaging has a cost specific to pooling
+only under an absolute noise floor added after pooling. In a filesystem agent, OMP reads the target's position from the pooled vector
+up to $N_{50}=21.9$ at $d=512$, while the trained argument head stays at
+$N_{50}\approx2$ for every $d$ from 32 to 512. The agent's
+original failures trace to a goal-blind argument network, a reward that sees the
+goal only through filename substrings, and score ties.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Agents and world models often compress a scene into one state vector, such as
+the mean of per-object embeddings, and then choose an action and the object it
+acts on. How large can $N$ be before naming that object from the pooled vector
+fails, and what sets that number?
+
+A previously posted analysis (citation withheld for anonymous review) gave a
+specific answer. With Gaussian object embeddings, a single object contributes
+about $d/(2(N-1))$ nats to $z$, against $\ln N$ nats needed to name it, so
+selection should fail beyond the root $N^\star$ of $d/(2(N-1))=\ln N$ ($8.5$,
+$13.4$, $21.8$, $36.6$ for $d=32,64,128,256$). The analysis stated that this
+ceiling is independent of the capacity, depth and training of the post-pooling
+network, and supported it with a filesystem agent whose object selection
+collapsed as files were added.
+
+We rebuilt the theory and reran the agent; the formula does not describe a
+limit of the pooled vector. Our contributions:
+\begin{itemize}
+\item We separate three questions that the earlier analysis merged: whether the
+  selector receives the goal (an architectural limit, independent of $d$;
+  Prop.~\ref{prop:blind}), whether $z$ determines the target and how robustly
+  (a support-recovery problem with known thresholds; Sec.~\ref{sec:recovery}),
+  and whether a trained head realises what $z$ supports (a learning question).
+\item Over a known vocabulary, measured thresholds depend on $M$ and on the
+  decoder by an order of magnitude (Sec.~\ref{sec:syn}), in line with
+  compressed-sensing results \citep{donoho2009counting,garg2026linear}. A
+  pooling-specific cost appears only under an absolute noise floor added after
+  pooling, where the information limit grows like $\sqrt d$ once
+  $N\gg\sigma^2/\sigma_n^2$ (Thm.~\ref{thm:fano}).
+\item In the filesystem agent, an explicit decoder recovers the target's position
+from $z$ with a threshold that roughly doubles per doubling of $d$, while the
+trained slot head stays near chance; its original successes and failures are
+set by goal-blind choices and score ties (Sec.~\ref{sec:fs}).
+\end{itemize}
+None of the bounds is new (proofs and attributions in
+Appendix~\ref{app:proofs}); what is new is the diagnosis, the correction
+(Sec.~\ref{sec:correction}) and measurements on the same pooled vectors.
+
+\section{Setting}\label{sec:setting}
+
+A codebook $C=\{c_1,\dots,c_M\}\subset\mathbb{R}^d$ holds the embeddings of
+all objects the agent can encounter; we also write $C$ for the $M\times d$
+matrix with rows $c_j$. A state contains a set $S\subset[M]$, $|S|=N$, and the
+agent observes
+\begin{equation}\label{eq:pool}
+  z=\frac1N\sum_{j\in S}c_j+\eta=C^\top w_S+\eta,\qquad w_S=\tfrac1N\one_S,
+  \quad \eta\sim\mathcal N(0,\sigma_n^2I_d),
+\end{equation}
+with $\sigma_n=0$ allowed. Objects carry a canonical order (in the agent, by
+path name) and the target $t\in S$ has position $r(t,S)$. We distinguish set
+recovery (T1: output $S$ from $z$), goal-conditioned selection (T2: output
+$r(t,S)$ from $(z,t)$) and goal-blind selection (T3: output $r(t,S)$ from $z$
+alone). T1 implies T2. Unless stated otherwise, explicit decoders know $C$ and
+$N$; learned decoders know neither. All logarithms are natural.
+
+\section{Three limits on selection from a pooled vector}\label{sec:theory}
+
+\paragraph{Goal-blind selection.} If the component that chooses the object
+never sees the goal, $z$ can help only through what the present set says
+about the target.
+
+\begin{proposition}[Goal-blind ceiling]\label{prop:blind}
+Assume $t\perp z\mid S$. Then every decoder $g$, possibly randomised, satisfies
+$\Pr[g(z)=r(t,S)]\le\mathbb E_S\bigl[\max_r\Pr(r(t,S)=r\mid S)\bigr]$ for all
+$d$, $M$ and $\sigma_n$; a list decoder of size $k$ satisfies the same bound
+with $\max_{|A|=k}\Pr(r(t,S)\in A\mid S)$. If $t$ is uniform on $S$ given $S$,
+the bounds equal $\mathbb E[1/N]$ and $\mathbb E[\min(1,k/N)]$.
+\end{proposition}
+
+The bound concerns the task distribution and where the goal enters, not
+pooling; it is vacuous when the state reveals the task or when $k\ge N$.
+
+\paragraph{Goal-conditioned readout is support recovery.}\label{sec:recovery}
+With $\sigma_n=0$, $z=C^\top w_S$ and $w_S$ is a nonnegative $N$-sparse vector
+on the simplex. In exact arithmetic nothing is lost:
+
+\begin{proposition}[Noiseless identifiability; folklore, cf.\ \citealp{amir2023neural,wang2026r2k}]\label{prop:ident}
+(a) If $C$ has a joint density on $\mathbb{R}^{M\times d}$, then for every
+$d\ge1$, almost surely $S\mapsto C^\top\one_S/|S|$ is injective on all nonempty
+subsets of $[M]$. (b) If the entries of $C$ take $L$ equally spaced values,
+injectivity on $N$-subsets requires $d\ge\log\binom MN/\log(N(L-1)+1)$.
+\end{proposition}
+
+Part (a) has no robustness (at $d=1$ the pooled values lie on a line) and needs
+distinct codebook rows, which the agent's encoder does not guarantee. Its
+content is negative: a ceiling on mean pooling cannot be information-theoretic
+without a noise, precision or margin assumption. With such assumptions, or with
+efficient decoders, the thresholds are the known ones for support recovery. For
+Gaussian $C$, nonnegative least squares (NNLS) returns $w_S$ for most supports
+when $N/d<\rho_W(d/M)$, which gives $N^\star\approx d/(2\log(M/d))$ for $d\ll M$
+and no ceiling when $d\ge M$
+\citep{donoho2005nonneg,bruckstein2008uniqueness,donoho2009counting};
+$\ell_1$ recovery of all $N$-sparse vectors needs $d\gtrsim N\log(eM/N)$
+\citep{candes2005decoding,donoho2006compressed}; OMP needs
+$d\gtrsim KN\log M$ for each fixed support \citep{tropp2007omp}. The matched
+filter (score $\langle c_j,z\rangle$, keep the top $N$) recovers a fixed $S$
+once $d\ge8N\log(M/\delta)$ for Rademacher codebooks
+(Thm.~\ref{thm:mf}), the classical superposition capacity
+\citep{plate1995hrr,frady2018theory,clarkson2026capacity}; a guarantee for all
+$S$ at once needs $d\gtrsim N^2\log M$, which is necessary for any linear
+readout \citep{garg2026linear}; margin versions are in
+\citet{bangachev2026dimensionality}. All of these depend on $M$ and on the
+decoder, not on $d$ and $N$ alone.
+
+\paragraph{Noise after pooling.} Pooling attenuates each object by $1/N$. This
+is a cost only relative to an absolute noise floor added after pooling.
+
+\begin{theorem}[Fano bound; standard, cf.\ \citealp{wainwright2009info,scarlett2017pooled}]\label{thm:fano}
+Let the entries of $C$ be iid with variance $\sigma^2$ and $\eta$ Gaussian with
+$\sigma_n>0$. Any decoder with $\Pr[\hat S\ne S]\le\varepsilon$ satisfies
+$\frac d2\log\bigl(1+\frac{\sigma^2(M-N)}{NM\sigma_n^2}\bigr)\ge(1-\varepsilon)\log\binom MN-\log2$.
+\end{theorem}
+
+For $N\gg\sigma^2/\sigma_n^2$ this forces $N^\star=O(\sqrt d)$ up to a
+logarithm; below that crossover the bound is linear in $d$ up to a log-SNR
+factor. A union bound for the exhaustive maximum-likelihood decoder matches it
+in both regimes (Prop.~\ref{prop:ml}). If the noise enters each object before
+pooling, or is relative (rounding, a normalisation layer), the $1/N$
+attenuation disappears and so does the $\sqrt d$ regime
+(Remark~\ref{rem:noise-model}). The agent we study adds no noise to $z$.
+
+\paragraph{Learned readout.} A post-pooling network of any size is bounded by
+the Bayes accuracy of $z$, which is a ceiling only with Prop.~\ref{prop:blind}
+or Thm.~\ref{thm:fano}; otherwise a head that falls short has a learning
+problem (Prop.~\ref{prop:dpi}).
+
+\section{Experiments}\label{sec:exp}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_thresholds.pdf}
+\vspace{-1.5em}
+\caption{Thresholds against $d$ (log scales). (a) Gaussian codebook, $M=256$,
+noiseless; $N^\star$ is the largest $N$ with at least 50\% exact set recovery.
+Bars: 95\% cluster-bootstrap CIs over 5 codebooks $\times$ 8 sets; open triangle:
+no failure on the grid ($N<M$). The MLP sees neither $C$ nor $N$ (one seed;
+seed SD $\le0.015$ in Appendix~\ref{app:syn}). (b) Named filesystem world:
+$N$ at which top-1 selection of the target crosses 0.5 (logistic fit in
+$\log N$, bootstrap over 5 training seeds). Dashed: the earlier formula.}
+\label{fig:thresholds}
+\vspace{-0.6em}
+\end{figure}
+
+\subsection{Synthetic codebooks}\label{sec:syn}
+
+Gaussian, Rademacher and hash-like codebooks, $d\in\{16,\dots,256\}$,
+$M\in\{64,256,1024\}$, $N$ on a 30-point grid, 40 trials per cell (5
+codebooks $\times$ 8 sets). Decoders: matched filter, OMP, and NNLS with the
+constraint $\sum_jw_j=1$ that every mean-pooled vector satisfies
+(Appendix~\ref{app:syn}).
+
+\paragraph{Thresholds depend on the decoder and on $M$.}
+Fig.~\ref{fig:thresholds}a and Table~\ref{tab:full} show the spread. At $d=128$,
+$M=256$ the decoders reach $N^\star=7.5$, 22.0 and 72.8, against 21.8 from the
+earlier formula; at $d\ge M$ NNLS recovers every set ($N<M$) while the matched
+filter stops at 9.2. Moving from $M=64$ to $1024$ lowers $N^\star$ by a factor
+1.25 to 3.4 at fixed decoder and $d$. The NNLS thresholds follow
+$d=c\,N^\star\log(M/N^\star)$ with $c=1.11$ (range 1.06 to 1.40 over 11 cells;
+median relative error of the one-constant prediction 0.03), and for
+$d/M\le1/8$ they are 1.17 times (1.09 to 1.28) the Donoho--Tanner small-$\delta$
+value $d/(2\log(M/d))$. The same constants for OMP and the matched filter are
+1.64 and 3.46, with poorer fits (median relative errors 0.21 and 0.23). Rademacher and centred hash codebooks change NNLS thresholds by $-3\%$
+to $+16\%$.
+
+
+\paragraph{Absolute post-pooling noise.} With $\sigma_n/\sigma=0.3$, NNLS
+thresholds are 5.3, 7.6 and 11.6 for $d=64,128,256$ (factors 1.43 and 1.53 per
+doubling, near $\sqrt2$ plus a logarithm); at $\sigma_n/\sigma=0.03$, which is
+below the crossover, the factors are 2.22 and 1.75. NNLS sits a factor 2.1 to
+4.0 below the Fano limit (Fig.~\ref{fig:noise}). The $\sqrt d$ behaviour is
+therefore real but confined to a noise model the agent does not have.
+
+\paragraph{Learned decoders fall short of $z$.} A two-layer MLP trained to
+output $S$ from $z$ reaches $N^\star=3.8$, 6.8 and 12.8 at $d=32,64,128$
+($M=256$), against 9.0, 24.5 and 72.8 for NNLS on the same vectors. More
+training moves it: at $d=64$, 12\,000 instead of 2000 steps raise $N^\star$ to
+11.5; at $d=128$, $N=16$, exact recovery rises from 0.246 (SD 0.014, 4 seeds)
+to 0.99 (1 seed). The MLP lacks the side information NNLS uses ($C$, $N$, the
+constraints), so the gap mixes side information with training budget; either
+way it is not a property of $z$.
+
+\subsection{A filesystem agent}\label{sec:fs}
+
+The agent hashes each file's content and metadata into an embedding,
+mean-pools, and chooses an action with a policy network and a file with an
+argument network that maps $z$ to logits over sorted file slots. The goal
+enters only a hand-written scorer that re-ranks the ten best candidates. We retrained it with 10 seeds and logged every step-1 candidate
+(Appendix~\ref{app:fs}).
+
+\paragraph{Original environments.} The goal-dependent part of the score is
+exactly 0 for every step-1 candidate in all 140 (seed, environment, task)
+cases: the scorer rewards a goal only when the chosen file's key contains
+\texttt{logs}, \texttt{tmp} or \texttt{docs} and the effect model fires on it.
+Within each seed the first choice is the same for all seven tasks (10/10 seeds,
+both environments), and 91 of 140 first steps are decided by ties, 20-way in
+the dense environment. A task succeeds exactly in the seeds whose goal-blind
+first choice happens to be right; the Summary task is unreachable for this
+agent. The encoder also caps the informative coordinates at 64 for any nominal
+$d$, so the earlier $d$-sweep cannot have come from it.
+
+\paragraph{Names embedded, target varying.} To test the pooled-vector claim
+fairly, we add a path-name term to each file's embedding and draw the target's
+name per episode from a pool disjoint from the distractors, so its slot is a
+function of the present set. OMP over the known name vectors, reading $z$ only,
+reaches $N_{50}=1.4$, 1.9, 5.4, 11.2 and 21.9 for $d=32$ to 512
+(Fig.~\ref{fig:thresholds}b). The original slot head stays at $N_{50}=1.5$ to
+2.2 at every $d$, with a top-1 gain of $+0.008$ per doubling of $d$ (5/5 seeds
+positive) against $+0.095$ for OMP. A goal-conditioned slot head behaves the same. With 20\,000 episodes the head memorises its training sets; with
+100\,000 it no longer memorises but its pooled top-1 at $d=256$ moves only from
+0.160 to 0.181, against 0.398 for OMP.  At the planner level, the $N$ at which identity success halves
+grows from 7.3 to 11.4 over $d=32$ to 256 (the earlier formula predicts a
+factor 4.3).
+
+\section{What changes in the earlier analysis}\label{sec:correction}
+
+The earlier per-object formula is correct as an upper bound on $I(e_i;z)$ for
+iid Gaussian objects ($\frac d2\log\frac N{N-1}\le\frac d{2(N-1)}$ nats;
+Prop.~\ref{prop:gauss}), and its first equation contains an algebra error. That
+quantity treats the other $N-1$ objects as unknown noise, which is what a
+matched filter choosing among $N$ candidates does; a probe of exactly that kind
+follows the formula's $d$-scaling ($\times4.1$ against $\times4.3$ from $d=32$
+to 256). It is not a ceiling on grounding over a known vocabulary, where the
+other objects are decodable. The ``independent of capacity, depth and
+training'' claim is data processing, which bounds a network by the Bayes
+accuracy of $z$, here 1 in exact arithmetic. The agent's collapse
+comes from the goal-blind argument head and its learning problem, not from
+the capacity of $z$ (claim-by-claim status in Appendix~\ref{app:correction}).
+
+\paragraph{Related work and limitations.} Sums of embeddings were treated as
+compressed-sensing measurements before
+\citep{arora2018compressed,summersstay2018sets}; single-vector limits are
+debated for retrieval
+\citep{weller2026limitations,wang2026r2k,bangachev2026dimensionality} and set
+functions \citep{wagstaff2019limitations,amir2023neural}. Vision-language
+policies that encode the instructed target but act on a default object
+\citep{jiang2026encoded} show the same gap between what a representation holds
+and what the policy uses. Keeping a set of tokens instead of one vector is the usual remedy
+\citep{li2026streamstwm,dey2026lostslots}. Limits: our explicit decoders know
+$C$ and $N$ and assume equal weights; both controlled worlds are our
+construction; the learned heads were trained on modest budgets with 1 to 5
+seeds; and we did not measure the per-state task-frequency ceiling of the
+original agent, so Prop.~\ref{prop:blind} describes a mechanism there, not a
+measured cause.
+
+\section*{AI usage disclosure}
+This statement does not count toward the page limit. AI assistants (Anthropic
+Claude models, run as autonomous coding and research agents) were used
+extensively in every stage of this work: drafting and checking the proofs,
+including adversarial review of the derivations; writing, running and
+analysing all experiment code (synthetic decoders, MLP training, retraining and
+instrumenting the filesystem agent); literature search and bibliography
+checking; and drafting this manuscript, its figures and its tables. Three
+bibliography entries (\texttt{donoho2005nonneg},
+\texttt{bruckstein2008uniqueness}, \texttt{donoho2009counting}) were added from
+memory and have not been checked against their publishers. The human author is
+responsible for all claims, numbers and citations in this paper.
+\todo{author to confirm or rewrite this statement in their own words, and to
+state which proofs, experiments and references they checked themselves.}
+
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+
+\newpage
+\appendix
+\input{appendix.tex}
+
+\end{document}

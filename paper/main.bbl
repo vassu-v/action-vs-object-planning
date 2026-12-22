@@ -1,0 +1,198 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aldridge et~al.(2019)Aldridge, Johnson, and
+  Scarlett]{aldridge2019group}
+Matthew Aldridge, Oliver Johnson, and Jonathan Scarlett.
+\newblock Group testing: An information theory perspective.
+\newblock \emph{Foundations and Trends in Communications and Information
+  Theory}, 15\penalty0 (3--4), 2019.
+\newblock URL \url{https://arxiv.org/abs/1902.06002}.
+\newblock arXiv:1902.06002.
+
+\bibitem[Amir et~al.(2023)Amir, Gortler, Avni, Ravina, and Dym]{amir2023neural}
+Tal Amir, Steven Gortler, Ilai Avni, Ravina Ravina, and Nadav Dym.
+\newblock Neural injective functions for multisets, measures and graphs via a
+  finite witness theorem.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, pp.\  42516--42551, 2023.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/84b686f7cc7b7751e9aaac0da74f755a-Abstract.html}.
+
+\bibitem[Arora et~al.(2018)Arora, Khodak, Saunshi, and
+  Vodrahalli]{arora2018compressed}
+Sanjeev Arora, Mikhail Khodak, Nikunj Saunshi, and Kiran Vodrahalli.
+\newblock A compressed sensing view of unsupervised text embeddings,
+  bag-of-n-grams, and {LSTM}s.
+\newblock In \emph{International Conference on Learning Representations}, 2018.
+\newblock URL \url{https://www.iclr.cc/virtual/2018/poster/96}.
+
+\bibitem[Bangachev et~al.(2026)Bangachev, Bresler, Kogan, and
+  Polyanskiy]{bangachev2026dimensionality}
+Kiril Bangachev, Guy Bresler, Jonathan Kogan, and Yury Polyanskiy.
+\newblock Is dimensionality a barrier for retrieval models?
+\newblock \emph{arXiv preprint arXiv:2605.23556}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.23556}.
+\newblock NeurIPS 2026 spotlight according to the first author's homepage.
+
+\bibitem[Bruckstein et~al.(2008)Bruckstein, Elad, and
+  Zibulevsky]{bruckstein2008uniqueness}
+Alfred~M. Bruckstein, Michael Elad, and Michael Zibulevsky.
+\newblock On the uniqueness of nonnegative sparse solutions to underdetermined
+  systems of equations.
+\newblock \emph{IEEE Transactions on Information Theory}, 54\penalty0
+  (11):\penalty0 4813--4820, 2008.
+
+\bibitem[Cand{\`e}s \& Tao(2005)Cand{\`e}s and Tao]{candes2005decoding}
+Emmanuel~J. Cand{\`e}s and Terence Tao.
+\newblock Decoding by linear programming.
+\newblock \emph{IEEE Transactions on Information Theory}, 51\penalty0
+  (12):\penalty0 4203--4215, 2005.
+\newblock \doi{10.1109/TIT.2005.858979}.
+\newblock arXiv:math/0502327.
+
+\bibitem[Clarkson et~al.(2026)Clarkson, Ubaru, and Yang]{clarkson2026capacity}
+Kenneth~L. Clarkson, Shashanka Ubaru, and Elizabeth Yang.
+\newblock Capacity analysis of vector symbolic architectures.
+\newblock \emph{Journal of Artificial Intelligence Research}, 86, 2026.
+\newblock URL \url{https://jair.org/index.php/jair/article/view/18335}.
+
+\bibitem[Dey et~al.(2026)Dey, Sahdev, Kashyap, and Babu]{dey2026lostslots}
+Priyam Dey, Aditya Sahdev, Omkar~M. Kashyap, and R.~Venkatesh Babu.
+\newblock Lost in the slots: Revisiting object-centric representations in the
+  era of foundation models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2026.
+\newblock URL \url{https://neurips.cc/virtual/2026/poster/151025}.
+\newblock arXiv:2611.38775.
+
+\bibitem[Donoho(2006)]{donoho2006compressed}
+David~L. Donoho.
+\newblock Compressed sensing.
+\newblock \emph{IEEE Transactions on Information Theory}, 52\penalty0
+  (4):\penalty0 1289--1306, 2006.
+\newblock \doi{10.1109/TIT.2006.871582}.
+
+\bibitem[Donoho \& Tanner(2005)Donoho and Tanner]{donoho2005nonneg}
+David~L. Donoho and Jared Tanner.
+\newblock Sparse nonnegative solution of underdetermined linear equations by
+  linear programming.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 102\penalty0
+  (27):\penalty0 9446--9451, 2005.
+
+\bibitem[Donoho \& Tanner(2009)Donoho and Tanner]{donoho2009counting}
+David~L. Donoho and Jared Tanner.
+\newblock Counting faces of randomly projected polytopes when the projection
+  radically lowers dimension.
+\newblock \emph{Journal of the American Mathematical Society}, 22\penalty0
+  (1):\penalty0 1--53, 2009.
+
+\bibitem[Frady et~al.(2018)Frady, Kleyko, and Sommer]{frady2018theory}
+E.~Paxon Frady, Denis Kleyko, and Friedrich~T. Sommer.
+\newblock A theory of sequence indexing and working memory in recurrent neural
+  networks.
+\newblock \emph{Neural Computation}, 30\penalty0 (6):\penalty0 1449--1513,
+  2018.
+\newblock \doi{10.1162/neco_a_01084}.
+
+\bibitem[Garg et~al.(2026)Garg, Kleinberg, and Peng]{garg2026linear}
+Nikhil Garg, Jon Kleinberg, and Kenny Peng.
+\newblock How many features can a language model store under the linear
+  representation hypothesis?
+\newblock In \emph{Proceedings of the Thirty Ninth Annual Conference on
+  Learning Theory}, volume 336 of \emph{Proceedings of Machine Learning
+  Research}, pp.\  5358--5376, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v336/garg26a.html}.
+
+\bibitem[Jiang et~al.(2026)Jiang, Cao, He, Deng, Wu, Sun, Wang, Zhang, Zheng,
+  Song, Luo, and Luo]{jiang2026encoded}
+Shaohan Jiang, Jiahang Cao, Qiduo He, Fengting Deng, Kun Wu, Jingkai Sun, Jiaxu
+  Wang, Qiang Zhang, Qihao Zheng, Chunfeng Song, Ping Luo, and Andrew~F. Luo.
+\newblock Encoded but not in control: Revealing the grounding gap in
+  vision-language robot policies.
+\newblock \emph{arXiv preprint arXiv:2610.06235}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.06235}.
+
+\bibitem[Li et~al.(2026)Li, Chen, Zhou, Zhao, Yue, and Zhao]{li2026streamstwm}
+Xingdong Li, Junyu Chen, Jiaxiang Zhou, Fangming Zhao, Xiaofei Yue, and Ziming
+  Zhao.
+\newblock Fast world models without losing sight of objects.
+\newblock \emph{arXiv preprint arXiv:2612.20875}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.20875}.
+
+\bibitem[Plate(1995)]{plate1995hrr}
+Tony~A. Plate.
+\newblock Holographic reduced representations.
+\newblock \emph{IEEE Transactions on Neural Networks}, 6\penalty0 (3):\penalty0
+  623--641, 1995.
+\newblock \doi{10.1109/72.377968}.
+
+\bibitem[Scarlett \& Cevher(2017)Scarlett and Cevher]{scarlett2017pooled}
+Jonathan Scarlett and Volkan Cevher.
+\newblock Phase transitions in the pooled data problem.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+\newblock URL
+  \url{https://papers.nips.cc/paper/6641-phase-transitions-in-the-pooled-data-problem}.
+\newblock arXiv:1710.06766.
+
+\bibitem[Summers-Stay et~al.(2018)Summers-Stay, Sutor, and
+  Li]{summersstay2018sets}
+Douglas Summers-Stay, Peter Sutor, and Dandan Li.
+\newblock Representing sets as summed semantic vectors.
+\newblock \emph{arXiv preprint arXiv:1809.08823}, 2018.
+\newblock URL \url{https://arxiv.org/abs/1809.08823}.
+
+\bibitem[Tropp \& Gilbert(2007)Tropp and Gilbert]{tropp2007omp}
+Joel~A. Tropp and Anna~C. Gilbert.
+\newblock Signal recovery from random measurements via orthogonal matching
+  pursuit.
+\newblock \emph{IEEE Transactions on Information Theory}, 53\penalty0
+  (12):\penalty0 4655--4666, 2007.
+\newblock \doi{10.1109/TIT.2007.909108}.
+
+\bibitem[Wagstaff et~al.(2019)Wagstaff, Fuchs, Engelcke, Posner, and
+  Osborne]{wagstaff2019limitations}
+Edward Wagstaff, Fabian Fuchs, Martin Engelcke, Ingmar Posner, and Michael~A.
+  Osborne.
+\newblock On the limitations of representing functions on sets.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of \emph{Proceedings of Machine Learning Research}, pp.\
+   6487--6494, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/wagstaff19a.html}.
+
+\bibitem[Wainwright(2009)]{wainwright2009info}
+Martin~J. Wainwright.
+\newblock Information-theoretic limits on sparsity recovery in the
+  high-dimensional and noisy setting.
+\newblock \emph{IEEE Transactions on Information Theory}, 55\penalty0
+  (12):\penalty0 5728--5741, 2009.
+\newblock arXiv:math/0702301.
+
+\bibitem[Wang et~al.(2026)Wang, Yin, Liu, Tong, Song, Wong, and
+  See]{wang2026r2k}
+Zihao Wang, Hang Yin, Lihui Liu, Hanghang Tong, Yangqiu Song, Ginny Wong, and
+  Simon See.
+\newblock $\mathbb{R}^{2k}$ is theoretically large enough for embedding-based
+  top-$k$ retrieval.
+\newblock \emph{arXiv preprint arXiv:2601.20844}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2601.20844}.
+
+\bibitem[Weller et~al.(2026)Weller, Boratko, Naim, and
+  Lee]{weller2026limitations}
+Orion Weller, Michael Boratko, Iftekhar Naim, and Jinhyuk Lee.
+\newblock On the theoretical limitations of embedding-based retrieval.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2508.21038}.
+\newblock arXiv:2508.21038.
+
+\bibitem[Xu et~al.(2019)Xu, Hu, Leskovec, and Jegelka]{xu2019gin}
+Keyulu Xu, Weihua Hu, Jure Leskovec, and Stefanie Jegelka.
+\newblock How powerful are graph neural networks?
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1810.00826}.
+
+\end{thebibliography}
