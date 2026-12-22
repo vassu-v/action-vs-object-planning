@@ -100,7 +100,7 @@ Comparing \eqref{eq:nch} and \eqref{eq:nlin},
 \begin{equation}\label{eq:gap}
  \Nch/\Nlin=(1+1/\rho)\log(1+\rho),
 \end{equation}
-which tends to 1 as $\rho\to0$ and grows like $\log\rho$. How much of this gap can an efficient decoder use? For equal-norm codes the answer is known and sobering. Approximate message passing (AMP) estimates all handles together and subtracts their contributions, but as $V\to\infty$ its threshold for equal-power superposition codes tends to $\Nlin$ \citep{barbier2017amp}. Its advantage is a finite-$V$ effect. Evaluating its state evolution at $\rho=100$, we find that AMP keeps 70\% accuracy up to \nSEfour, \nSEsixteen{} and \nSEbig{} times $\Nlin$ for $V=4$, $16$ and $1024$. Efficient decoding beyond a factor of about two requires changing the \emph{encoder}, for example through unequal norms \citep{joseph2014fast,rush2017amp}. The following simple version suffices to reach the order of $\Nch$.
+which tends to 1 as $\rho\to0$ and grows like $\log\rho$. How much of this gap can an efficient decoder use? For equal-norm codes the answer is known and sobering. Approximate message passing (AMP) estimates all handles together and subtracts their contributions, but as $V\to\infty$ its threshold for equal-power superposition codes tends to $\Nlin$ \citep{barbier2017amp}. Its advantage is a finite-$V$ effect. Evaluating its state evolution at $\rho=100$, we find that AMP keeps 70\% accuracy up to \nSEfour, \nSEsixteen{} and \nSEbig{} times $\Nlin$ for $V=4$, $16$ and $1024$. For AMP, a gain that survives large $V$ requires changing the \emph{encoder}, for example through unequal norms \citep{joseph2014fast,rush2017amp}. The following simple version suffices to reach the order of $\Nch$ when $NV$ is polynomial in $V$.
 
 \begin{theorem}[Efficient decoding with graded norms]\label{thm:sic}
 Fix $A$, known to the decoder, and order its objects $1,\dots,N$. Pool $\sum_j\sqrt{P_j}\,\phi(j,x_j)$ with $\phi$ i.i.d.\ $\mathcal N(0,I_d)$, unit noise, $\sum_jP_j=\rho$, and $P_j$ chosen so that $P_j=s\bigl(1+\sum_{i>j}P_i\bigr)$ with $1+s=(1+\rho)^{1/N}$. Decode objects in order by the nearest code, subtracting each decoded code before the next. This takes $O(dNV)$ operations and has block error at most
@@ -113,7 +113,7 @@ Hence block error $\delta$ is achieved with $N=\Bigl\lfloor\log(1+\rho)\big/\log
 The recursion gives $1+\sum_{i\ge j}P_i=(1+s)\bigl(1+\sum_{i>j}P_i\bigr)$, hence $1+\rho=(1+s)^N$. Suppose objects before $j$ are correct. The residual is $\sqrt{P_j}\phi(j,x_j)$ plus Gaussian noise of variance $P_j/s$ per coordinate that is independent of the codes of $j$. As in Theorem~\ref{thm:achieve} with one object and SNR $s$, each rival wins with probability at most $(1+s/2)^{-d/2}$. Apply a union bound over $V-1$ rivals and over the first object decoded wrongly.
 \end{proof}
 
-Graded pooling is still a permutation-invariant sum, so it is still pooling. The theorem needs an agreed order of the objects, which a fixed list of names supplies when all of them are present.
+For a fixed list of names, graded pooling is still a sum of per-object codes. The theorem needs an agreed order of the objects, which a fixed list of names supplies when all of them are present.
 
 \begin{corollary}[Fixed noise after an unnormalised mean]\label{cor:fixed}
 Let $\gamma=1/N$ with $\sigma^2/\sigma_w^2=P$ fixed, so $\rho=P/N$, and let $u=d/(2\log V)$. The two scales then solve $N=u\log(1+P/N)$ and $N(N+P)=uP$. If $u/P\to\infty$, both are asymptotic to $\sqrt{uP}=\sqrt{dP/(2\log V)}$ and their ratio tends to $1$.

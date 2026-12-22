@@ -1,13 +1,14 @@
 """Builds every figure, table and numeric macro in the paper from data/*.csv. Nothing is typed by hand."""
 import os, sys, json, math, numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from scipy.stats import t as tq           # Student-t 95% intervals over seeds
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import theory as th
 D = H+"/../data/"; F = H+"/../figs/"; P = H+"/../paper/"
 plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "font.family": "serif", "mathtext.fontset": "cm",
     "legend.frameon": False, "axes.titlesize": 8, "pdf.fonttype": 42, "lines.linewidth": 1.3, "lines.markersize": 3.5})
 C = dict(lin="#0072B2", joint="#D55E00", mlp="#999999", slot="#009E73", slot2="#66C2A5", add="#CC79A7", mx="#E69F00", bound="#000000")
 M = {}
-def ci(x): x = np.asarray(x, float); return 1.96*x.std(ddof=1)/len(x)**.5 if len(x) > 1 else 0
+def ci(x): x = np.asarray(x, float); return tq.ppf(.975, len(x)-1)*x.std(ddof=1)/len(x)**.5 if len(x) > 1 else 0
 def cross(N, a, lvl):                       # log-interpolated N at which accuracy first falls below lvl
     for i in range(1, len(N)):
         if a[i] < lvl <= a[i-1]: return math.exp(np.interp(-lvl, [-a[i-1], -a[i]], [math.log(N[i-1]), math.log(N[i])]))
@@ -73,7 +74,7 @@ if os.path.exists(D+"trained.csv"):
     rg = np.random.default_rng(0); em = [np.mean([np.bincount(rg.integers(16, size=n), minlength=16).max()/n for _ in range(4000)]) for n in (1, 2, 4, 6, 8, 12, 16, 24, 32, 48)]
     for ar in ("add_mlp", "max_mlp"): line(ax[2], ar)
     ax[2].plot((1, 2, 4, 6, 8, 12, 16, 24, 32, 48), em, "k--", lw=.8, label="binding cap"); ax[2].axhline(1/16, color="k", lw=.5, ls=":")
-    for a, t in zip(ax, ("(a) Pooled state", "(b) Slots at equal total width", "(c) Codes that lose binding")):
+    for a, t in zip(ax, ("(a) Pooled state", "(b) Slots at equal total width", "(c) Other pooling codes")):
         a.set_xscale("log", base=2); a.set(xlabel="objects $N$", ylim=(0, 1.04), title=t); a.legend(fontsize=6, labelspacing=.25, loc="upper center", bbox_to_anchor=(.45, -.3))
     ax[0].set_ylabel("grounding accuracy"); fig.tight_layout(w_pad=1); fig.savefig(F+"trained.pdf"); plt.close(fig)
     rows = []
@@ -133,7 +134,10 @@ if have("words.csv"):
             for (d, v), w_ in zip(z, ("a", "b", "c", "d")): M[f"W{e}{n}{w_}"] = f"{v:.1f}"
     ax[2].plot([32, 64, 128, 300], [th.n_lin(d, 16, 100) for d in (32, 64, 128, 300)], "k:", lw=.8, label=r"$N_{\rm mf}$"); ax[2].legend(fontsize=5.5, loc="upper left")
     ax[2].set_xscale("log", base=2); ax[2].set_yscale("log"); ax[2].set(xlabel="dimension kept", ylabel="$N$ at 70% accuracy", title="(c) Similar words")
-    M["Wcount"] = "10{,}079"; M["WPR"] = f"{W[(W.emb=='raw')&(W.D==300)].pr.mean():.0f}"
+    M["Wcount"] = "10{,}079";   # from exp_words.py
+    L = [1-float(M[f"Wwhitened{n}{w}"])/float(M[f"Wgaussian{n}{w}"]) for n in ("mf", "amp") for w in "abcd"]; M["WlossLo"], M["WlossHi"] = f"{100*min(L):.0f}", f"{100*max(L):.0f}"
+    M["WrawLossD"], M["WrawLossC"] = (f"{100*(1-float(M['Wrawmf'+w])/float(M['Wwhitenedmf'+w])):.0f}" for w in "dc")
+    M["WPR"] = f"{W[(W.emb=='raw')&(W.D==300)].pr.mean():.0f}"
     fig.tight_layout(w_pad=1); fig.savefig(F+"words.pdf"); plt.close(fig)
 
 if have("frozen.csv"):
