@@ -28,3 +28,9 @@ Each round: who reviewed, what they found, what changed.
 
 ### Round 3 fixes (experiments)
 - Controls at d=128/256/512, 5 seeds, 20k episodes: width explains at most 0.05 κ; the 640-label auxiliary loss has no measurable effect; replacing the fixed rank step with a learned one keeps 43–51% of κ, end-to-end training falls to slot-head level, and a learned rank on the TRUE set reaches only κ≈0.35. The gap is the output format (learning to rank hashed names), not width or labels. Pointer heads: pooled-only query κ .434/.675/.856; "goal-only" was a constant query and is renamed. Filesystem world is harder because file content acts as post-pooling noise at σn/σ = 1/√N and names carry only 7–21% of pooled energy. See experiments/fs/round3/RESULTS.md.
+
+## Round 4 (Dec 22): draft v3
+- Full reviewer: 6/10. Round-3 M2 and M4 resolved, M3 mostly, M1 (authorship rule, unverified refs) author-only. 36 spot checks plus all 105 table cells: two small number errors. Headline broader than evidence: shows an MLP failing to learn an arbitrary name order, not that position outputs fail in general.
+- Blind reviewer: 4/10. Careful controls; but the failure looks like MLP inductive bias for a counting function; target is not a real external goal; pointer result standard (cite pointer networks, entity-based RL); about half the length restates known theory; "content acts as noise" untested; lab-notebook labels.
+- Second opinion: everything flagged in round 3 fixed; F3ML short track once the author rewrites it; further AI iteration has low value; next TMLR experiment: pooled frozen features from a pretrained object-centric or ViT model on a CLEVR-style task.
+- Decision: stop the review loop after a final wording and number fix pass. Scores have levelled (6 and 4); remaining issues need the author or new settings.
