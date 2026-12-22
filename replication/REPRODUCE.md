@@ -1,10 +1,12 @@
 # Commands
 
-Python 3.13, `pip install torch numpy scipy`. Run from `replication/src` with `OMP_NUM_THREADS=1`. Sweeps use 4 processes. About 4 CPU-hours for the filesystem and decoder parts, and about 8 for the learned part.
+Python 3.13, `pip install torch numpy scipy`. Run from `replication/src` with `OMP_NUM_THREADS=1`. Sweeps use 4 processes. Set `PYTHONHASHSEED=0` for repeatable filesystem runs (the committed runs did not, see RESULTS R2). About 4 CPU-hours for the filesystem and decoder parts, and about 8 for the learned part.
 
 ```bash
 python run_fs.py ../results/fs.jsonl                 && python analyze_fs.py ../results/fs.jsonl && python first_pick.py ../results/fs.jsonl
 python pooled_vs_not_small.py ../results/fs_traces.jsonl
+python v2_blind_pointer.py <v2 checkout>/experiments/fs/fsexp > ../results/v2_blind_pointer.jsonl
+for s in 0 1 2; do python alt_blind_repair.py <alt checkout> ../results/alt_blind_repair.jsonl $s; done
 python decoders.py ../results/decoders.jsonl         && python analyze_dec.py ../results/decoders.jsonl
 RIDGE=0 python decoders.py ../results/decoders_ridge0.jsonl
 python check_formulas.py ../results/decoders.jsonl
