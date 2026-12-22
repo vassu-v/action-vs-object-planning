@@ -4,6 +4,7 @@
   slot_matched slot attention with d/8 slots of 8 dims: total memory = d floats
   slot_big     slot attention with N slots of d dims: memory grows with N (N*d floats)
   slot_split   slot attention with N slots of d/N dims: total memory = d floats, one slot per object possible
+  mean_wide    mean pooling in 512 dims, then an MLP that compresses to R^d: memory d floats, no slots, but nonlinear compression like slot attention has
   mean_query   mean pooling into R^d, but the per-object map sees the query (still identity-agnostic)
 Every scene is trained on Q queries at once (one for mean_query, which must re-encode per query), which gives fixed-memory encoders far more signal per step.
 A first version (one query per scene, K=128, 4000 steps) was dropped: mean_learned scored below mean_frozen, i.e. it was undertrained."""
@@ -28,6 +29,7 @@ class Net(nn.Module):
         super().__init__(); s.enc = enc; s.qe = nn.Embedding(K, 64)
         if enc == "mean_frozen": s.register_buffer("E", torch.randn(K, V, d)); s.norm = nn.LayerNorm(d)
         elif enc == "mean_learned": s.E = nn.Parameter(torch.randn(K, V, d)); s.norm = nn.LayerNorm(d)
+        elif enc == "mean_wide": s.E = nn.Parameter(torch.randn(K, V, 512)); s.n0 = nn.LayerNorm(512); s.cmp = mlp(512, 256, d); s.norm = nn.LayerNorm(d)
         else: s.E = nn.Parameter(torch.randn(K, V, 64))
         if enc == "mean_query": s.phi = mlp(128, h, d); s.norm = nn.LayerNorm(d)
         if enc.startswith("slot"):
@@ -39,6 +41,7 @@ class Net(nn.Module):
         qe = s.qe(q)
         n = q.shape[1]                                             # q: (B, Q)
         if s.enc in ("mean_frozen", "mean_learned"): z = s.norm(s.E[k, v].mean(1))
+        elif s.enc == "mean_wide": z = s.norm(s.cmp(s.n0(s.E[k, v].mean(1))))
         else:
             x = s.E[k, v]
             if s.enc == "mean_query":
@@ -76,6 +79,8 @@ if __name__ == "__main__":
         J = [c for c in J if c["d"] in (32, 64) and c["N"] == 16 and c["enc"] in ("mean_frozen", "mean_learned", "slot_matched")]
     if len(sys.argv) > 4 and sys.argv[4] == "longq":  # is mean_query's failure at N=32 a training failure?
         J = [c for c in J if c["N"] == 32 and c["enc"] == "mean_query"]
+    if len(sys.argv) > 4 and sys.argv[4] == "wide":   # is the slot advantage due to slots, or to nonlinear compression?
+        J = [dict(enc="mean_wide", d=d, N=16, seed=s, steps=steps) for s in seeds for d in (32, 64)]
     J = [c for c in J if key(c) not in done]
     with mp.Pool(4) as p, open(out, "a") as f:
         for r in p.imap_unordered(job, J): f.write(json.dumps(r) + "\n"); f.flush()
