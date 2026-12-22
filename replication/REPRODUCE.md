@@ -1,6 +1,6 @@
 # Commands
 
-Python 3.13, `pip install torch numpy scipy`. Run from `replication/src` with `OMP_NUM_THREADS=1`. Sweeps use 4 processes. Set `PYTHONHASHSEED=0` for repeatable filesystem runs (the committed runs did not, see RESULTS R2). About 4 CPU-hours for the filesystem and decoder parts, and about 8 for the learned part.
+Python 3.13, `pip install torch numpy scipy`. Run from `replication/src` with `OMP_NUM_THREADS=1`. Sweeps use 4 processes. Set `PYTHONHASHSEED=0` for repeatable filesystem runs (the committed runs did not, see RESULTS R2). About 4 CPU-hours for the filesystem and decoder parts, and about 20 for the learned part.
 
 ```bash
 python run_fs.py ../results/fs.jsonl                 && python analyze_fs.py ../results/fs.jsonl && python first_pick.py ../results/fs.jsonl
@@ -15,6 +15,7 @@ python known_fraction.py ../results/known_fraction.jsonl && python known_fractio
 python known_all_icm.py ../results/known_all_icm.json
 python learned.py ../results/learned.jsonl 3 5000; python learned.py ../results/learned.jsonl 3 5000 split; python learned.py ../results/learned.jsonl 3 20000 long
 python learned.py ../results/learned.jsonl 3 20000 longq; python learned.py ../results/learned.jsonl 3 20000 wide
+python learned.py ../results/learned.jsonl 3 20000 w80; python learned.py ../results/learned.jsonl 3 20000 attn; python learned.py ../results/learned.jsonl 3 60000 slotlong
 python analyze_learned.py ../results/learned.jsonl
 ```
 

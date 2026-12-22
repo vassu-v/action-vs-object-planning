@@ -116,38 +116,46 @@ Scene: N of K=128 keys, V=4 values each, random Gaussian codes, z = mean in R^d.
 
 ## R5. Learned encoders at equal memory
 
-**UNDER REVISION:** review found this section unfair to slots (readout, scope of the wide-pooling control). Fairness runs are in progress; do not cite yet.
+Task: a scene of N distinct keys out of 32, each with one of 8 values. The encoder compresses the scene to d floats before the query is known; the reader then answers "what value does key k have?". Chance is .125.
+All networks are trained end to end, 3 seeds. Accuracies are lower bounds, since longer training can raise them. Full tables: `src/analyze_learned.py`.
 
-Task: a scene of N distinct keys out of 32, each with one of 8 values. The encoder compresses the scene to d floats before the query is known; an MLP then answers "what value does key k have?". Chance is 12.5%.
-All codes and networks are trained end to end. Mean accuracy over 3 seeds. Full tables: `src/analyze_learned.py`; every number is a lower bound, since longer training can raise it.
+**N=16, contested sizes, longer training.** Memory is d floats for every row. Mean (range over seeds).
 
-**Main grid, 5,000 steps** (mean pooling / slot attention with d/8 slots of 8 dims, so the same d floats):
+| Encoder | parameters at d=32 | steps | d=32 | d=64 |
+|---|---|---|---|---|
+| plain mean, frozen random codes | - | 20,000 | 0.57 (0.57-0.57) | 0.82 (0.81-0.82) |
+| plain mean, learned codes | 103k | 20,000 | 0.60 (0.60-0.60) | 0.90 (0.89-0.91) |
+| mean at width 80, then MLP down to d | 131k | 20,000 | 0.62 (0.61-0.62) | 0.90 (0.88-0.91) |
+| mean at width 512, then MLP down to d | 432k | 20,000 | 0.91 (0.88-0.92) | 1.00 (1.00-1.00) |
+| d/8 slots, flattened into an MLP | 129k | 20,000 | 0.82 (0.80-0.84) | 0.92 (0.91-0.92) |
+| d/8 slots, flattened into an MLP | 129k | 60,000 | 0.95 (0.93-0.96) | 0.99 (0.98-1.00) |
+| d/8 slots, read by query attention | 186k | 20,000 | 0.91 (0.88-0.92) | 1.00 (1.00-1.00) |
+
+- **At equal memory and similar size, slot attention beats mean pooling clearly**: .91 against .60-.62 at d=32, where the plain mean gains almost nothing from 4x more training. This supports the paper's practical advice.
+- **Slots are not necessary.** Pooling at width 512 and compressing to the same d floats matches them, but needs over twice the parameters. At width 80 it gains nothing over a plain mean. So pooled width or network size matters here, not only the memory kept (we did not separate the two).
+  The width-512 arm does not contradict a ceiling stated in *pooled width*.
+- **No information ceiling is reached here.** The values in a scene hold 48 bits and the state has 32 or 64 floats. The differences come from what each encoder and reader learn, not from the d-float budget.
+- Four 8-dim slots hold 16 objects at .91, so the advantage is not one-object-per-slot separation.
+
+**Wider grid, 5,000 steps** (plain learned mean / d/8 slots, flattened). This understates slots: at N=16, d=32 they go from .61 to .82 to .94 with more training.
 
 | d | N=4 | N=8 | N=16 | N=32 (all keys present) |
 |---|---|---|---|---|
-| 8 | .57 / .74 | .39 / .42 | .28 / .29 | .23 / .25 |
-| 16 | .82 / .89 | .58 / .63 | .40 / .42 | .30 / .45 |
-| 32 | .98 / .98 | .81 / .83 | .60 / .61 | .43 / .65 |
-| 64 | 1.00 / 1.00 | .97 / .96 | .85 / .85 | .66 / .82 |
-| 128 | 1.00 / 1.00 | 1.00 / .99 | .99 / .97 | .95 / .94 |
+| 8 | 0.57 / 0.74 | 0.39 / 0.42 | 0.28 / 0.29 | 0.23 / 0.25 |
+| 16 | 0.82 / 0.89 | 0.57 / 0.63 | 0.40 / 0.42 | 0.30 / 0.45 |
+| 32 | 0.98 / 0.98 | 0.81 / 0.83 | 0.60 / 0.61 | 0.43 / 0.65 |
+| 64 | 1.00 / 1.00 | 0.97 / 0.96 | 0.85 / 0.84 | 0.66 / 0.82 |
+| 128 | 1.00 / 1.00 | 1.00 / 0.99 | 0.99 / 0.97 | 0.95 / 0.94 |
 
-**N=16, 20,000 steps:**
-
-| Encoder (memory = d floats) | d=32 | d=64 |
-|---|---|---|
-| mean, frozen random codes | .57 | .82 |
-| mean, learned codes | .60 | .90 |
-| slot attention, d/8 slots | .82 | .92 |
-| **mean pooling in 512 dims, then an MLP down to d** | **.91** | **1.00** |
-
-- **At equal memory, slots fall with N and rise with d just as pooling does.** They do not escape. With memory that grows with N (one 8- or 16-dim slot per object) accuracy stays at .98-1.00 up to N=32.
-- **Slots can still beat a plain d-dimensional mean at equal memory**, by up to 22 points. So "slots only win through memory" is also wrong.
-- **That advantage is not specific to slots.** Mean pooling in a wide space followed by a nonlinear compression to the same d floats beats slot attention at both sizes tested, in every seed. What a plain mean lacks here is
-  nonlinear compression, not object separation. This control was added after we saw the slot advantage. It has more parameters (432k against 129k) and was run at N=16 only, and slot attention may still be undertrained.
-- One narrow slot per object (N slots of d/N dims) is no better: at N=16 and d = 32, 64, 128 it gets .30, .80, .97 at 5,000 steps.
-- **Query before pooling.** A mean that sees the query first gets .95-1.00 up to N=16, even with d=8. At N=32 it was at or near chance after 5,000 steps (.13-.17 over 6 runs). That is a training failure: after 20,000 steps the six runs reach 0.79-1.00.
+- With fixed memory, slots also lose accuracy from N=4 to N=16, so they do not escape. At N=32 they hold up better than a plain mean for d = 16 to 64.
+- At d=8 there is a single slot, so its attention is uniform. It still gets .74 against .57 at N=4, again without object separation.
+- With one full slot per object (8 or 16 dims each, read by query attention) accuracy is .98-1.00 up to N=32. Its memory grows with N, to 256-512 floats.
+- One narrow slot per object (N slots of d/N dims) is no better than d/8 slots at 5,000 steps: at N=16, .30 against .61 at d=32 and .80 against .84 at d=64.
+- **Query before pooling.** A mean that sees the query first gets .95-1.00 up to N=16, even with d=8. At N=32 its six runs were at or near chance after 5,000 steps (.13-.17) and reach .79-1.00 after 20,000, so that was a training failure.
   It re-reads all objects for every query, so its storage is not d floats.
-- An earlier version of this sweep was undertrained and was dropped (`results/learned_v1_dropped.jsonl`).
+
+Caveats. The long runs cover N=16 only. The wide-pooling, width-80, query-attention and 60,000-step arms were added after seeing earlier results, partly at reviewers' request. The reader networks differ between arms. The mean arms are
+layer-normalised, which costs them 2 degrees of freedom. An undertrained first version of the sweep was dropped (`results/learned_v1_dropped.jsonl`).
 
 ## R6. Controls run on the two partner branches
 

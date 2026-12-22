@@ -132,6 +132,6 @@ can beat pooling for a reason other than memory or reader cost. It does not desc
 5. With independent Gaussian post-pool noise of fixed variance, independent uniform values and bounded average code power, a mean's ceiling grows at most like sqrt(d) for large d.
 
 Slots help in case 3 by keeping distractors out of the target's slot, in case 4 by keeping pairs together, and for cheap readers by
-removing interference. In the constructions here that takes about one slot per object. In trained models (RESULTS R5) slots also beat a plain d-dimensional mean at equal memory,
-but wide pooling followed by a nonlinear compression to d floats beats both. An unconditional (d, N) ceiling, "pooling as such", and
+removing interference. In the constructions here that takes about one slot per object. In trained models (RESULTS R5: N=16, d=32 and 64) slot attention beats mean pooling at equal
+memory and similar parameter count. Pooling at width 512 and then compressing matches it, so slots are useful but not necessary. An unconditional (d, N) ceiling, "pooling as such", and
 "slots escape" without a memory condition do not survive.
